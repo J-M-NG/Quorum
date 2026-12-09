@@ -895,3 +895,84 @@ div.jm-payoff-matrix {
     transition: none;
   }
 }
+
+/* Main landmark focus reset */
+#main-content:focus {
+  outline: none;
+}
+
+#main-content:focus-visible {
+  outline: var(--jm-focus-width) solid var(--jm-colour-focus);
+  outline-offset: var(--jm-focus-gap);
+}
+
+/* Wave 4 Field Notebook */
+.jm-notebook__spark {
+  width: 100%;
+  max-width: 24rem;
+  height: auto;
+  display: block;
+}
+
+.jm-notebook__spark-line {
+  fill: none;
+  stroke: var(--jm-colour-accent);
+  stroke-width: 2.5;
+}
+
+.jm-notebook__spark-grid {
+  stroke: var(--jm-hairline);
+  stroke-width: 1;
+}
+
+.jm-notebook__io {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--jm-space-4);
+  width: 100%;
+  max-width: var(--jm-measure);
+  min-width: 0;
+}
+
+.jm-notebook__file {
+  box-sizing: border-box;
+  font-family: var(--jm-font-family);
+  font-size: var(--jm-font-size-sm);
+  color: var(--jm-colour-text);
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--jm-space-2) 0;
+}
+
+.jm-notebook__file:focus-visible {
+  outline: var(--jm-focus-width) solid var(--jm-colour-focus);
+  outline-offset: var(--jm-focus-gap);
+}
+
+.jm-notebook__file:disabled,
+.jm-notebook__file[aria-disabled="true"] {
+  background-color: var(--jm-colour-disabled-background);
+  color: var(--jm-colour-disabled-text);
+  border-color: var(--jm-colour-border);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+@media (max-width: 639px) {
+  .jm-header__nav {
+    gap: var(--jm-space-2) var(--jm-space-3);
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .jm-header__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: var(--jm-space-1) 0;
+    min-width: 0;
+  }
+}
+

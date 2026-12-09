@@ -1,4 +1,4 @@
-export type AppView = 'play' | 'guide';
+export type AppView = 'play' | 'notebook' | 'guide';
 
 export interface HeaderProps {
   activeView: AppView;
@@ -27,6 +27,16 @@ export function Header({
             }}
           >
             Play
+          </a>
+          <a
+            href="#notebook"
+            aria-current={activeView === 'notebook' ? 'page' : undefined}
+            onClick={(event) => {
+              event.preventDefault();
+              onSelectView('notebook');
+            }}
+          >
+            Notebook
           </a>
           <a
             href="#guide"

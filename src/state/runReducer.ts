@@ -13,7 +13,7 @@ import type {
   RunState,
 } from '../engine';
 
-export type AppView = 'play' | 'guide';
+export type AppView = 'play' | 'notebook' | 'guide';
 
 export interface AppState {
   view: AppView;
