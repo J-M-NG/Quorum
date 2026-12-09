@@ -29,12 +29,16 @@ const ALL_OBJECTIVES: readonly ObjectiveId[] = [
   'reciprocator',
   'rawlsian',
   'egoist',
+  'virtue-steward',
+  'opportunist',
 ];
 
 const LENS_LABELS: Record<LensId, string> = {
   'quarterly-board': 'Quarterly Board',
   'loss-aversion': 'Loss Aversion',
   'regulatory-capture': 'Regulatory Capture',
+  overconfidence: 'Overconfidence',
+  'institutional-inertia': 'Institutional Inertia',
 };
 
 const OBJECTIVE_LABELS: Record<ObjectiveId, string> = {
@@ -44,6 +48,8 @@ const OBJECTIVE_LABELS: Record<ObjectiveId, string> = {
   reciprocator: 'Reciprocator',
   rawlsian: 'Rawlsian',
   egoist: 'Egoist',
+  'virtue-steward': 'Virtue Steward',
+  opportunist: 'Opportunist',
 };
 
 const MODIFIER_SUMMARIES: Record<ModifierId, string> = {
@@ -55,6 +61,14 @@ const MODIFIER_SUMMARIES: Record<ModifierId, string> = {
     'Reputation spillover links trust erosion to broader strategic penalties.',
   'shadow-of-the-future':
     'Shadow of the future increases patience credit for sustained cooperative trust.',
+  'exit-option':
+    'Exit option cushions unilateral exploitation drag by preserving a credible walk-away floor.',
+  'third-party-audit':
+    'Third-party audit penalises defective conduct and rewards verified cooperative compliance.',
+  'capital-lock-in':
+    'Capital lock-in credits resilient returns while penalising severe stranded-asset losses.',
+  'winner-takes-most':
+    'Winner-takes-most amplifies mandate swings whenever one side opens a clear payoff lead.',
 };
 
 const REGIME_SHIFT_SUMMARIES: Record<RegimeShiftId, string> = {
@@ -174,7 +188,7 @@ function buildChannelCheckFinding(
     candidates[j] = tmp;
   }
 
-  const eliminatedObjectives = candidates.slice(0, 3);
+  const eliminatedObjectives = candidates.slice(0, 4);
   const eliminatedLabels = eliminatedObjectives
     .map((id) => OBJECTIVE_LABELS[id])
     .join(', ');
@@ -184,7 +198,8 @@ function buildChannelCheckFinding(
     if (
       trueObjective === 'deontologist' ||
       trueObjective === 'reciprocator' ||
-      trueObjective === 'utilitarian'
+      trueObjective === 'utilitarian' ||
+      trueObjective === 'virtue-steward'
     ) {
       behaviouralClue =
         'Counterparty desk briefings emphasise joint durability or baseline conduct norms rather than zero-sum advantage.';
@@ -200,7 +215,7 @@ function buildChannelCheckFinding(
   return {
     kind: 'channel-check',
     roundUsed: state.currentRound,
-    headline: 'Channel check rules out 3 strategic objectives',
+    headline: 'Channel check rules out 4 strategic objectives',
     evidence: `Eliminated profiles: ${eliminatedLabels}. Behavioural clue: ${behaviouralClue}`,
     eliminatedObjectives,
   };

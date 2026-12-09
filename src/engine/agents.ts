@@ -77,6 +77,18 @@ export const OBJECTIVE_META: Record<ObjectiveId, ObjectiveMeta> = {
     shortDesc:
       'Maximises own expected absolute payoff regardless of counterparty losses.',
   },
+  'virtue-steward': {
+    id: 'virtue-steward',
+    name: 'Virtue Steward',
+    shortDesc:
+      'Prioritises systemic legitimacy, institutional trust, and proportional restraint over extractive gain.',
+  },
+  opportunist: {
+    id: 'opportunist',
+    name: 'Opportunist',
+    shortDesc:
+      'Builds cooperative credibility in early rounds before pivoting sharply to unilateral extraction.',
+  },
 };
 
 export const LENS_META: Record<LensId, LensMeta> = {
@@ -97,6 +109,18 @@ export const LENS_META: Record<LensId, LensMeta> = {
     name: 'Regulatory Capture',
     shortDesc:
       'Tilts toward structural concentration gains and entrenched market power.',
+  },
+  overconfidence: {
+    id: 'overconfidence',
+    name: 'Overconfidence',
+    shortDesc:
+      'Overweights best-case upside, discounts worst-case downside, and tilts toward assertive plays.',
+  },
+  'institutional-inertia': {
+    id: 'institutional-inertia',
+    name: 'Institutional Inertia',
+    shortDesc:
+      'Favours repeating the prior round posture through organisational habit unless overridden.',
   },
 };
 
@@ -277,6 +301,7 @@ function scoreObjective(
   stats: ActionStats,
   archetype: ArchetypeDefinition,
   rounds: RoundRecord[],
+  round: number,
 ): number {
   const cat = stats.action.category;
 
@@ -335,6 +360,46 @@ function scoreObjective(
 
     case 'egoist':
       return 1.4 * stats.expectedOwn + 0.2 * stats.maxOwn;
+
+    case 'virtue-steward': {
+      const restraintBonus =
+        cat === 'cooperative' ? 4.5 : cat === 'mixed' ? 3.5 : -4.0;
+      const concentrationPenalty =
+        -0.45 * Math.max(0, stats.expectedConcentration);
+      const predationPenalty =
+        cat === 'defective' ? -0.6 * Math.max(0, stats.expectedEdge) : 0;
+      return (
+        restraintBonus +
+        0.55 * stats.expectedTrustStability +
+        0.25 * stats.expectedJoint +
+        0.3 * stats.expectedCellMin +
+        concentrationPenalty +
+        predationPenalty
+      );
+    }
+
+    case 'opportunist': {
+      const recentRounds = rounds.slice(-2);
+      const repeatedPlayerCoop =
+        recentRounds.length === 2 &&
+        recentRounds.every(
+          (record) =>
+            (archetype.actions.find((item) => item.id === record.playerAction)
+              ?.category ?? 'mixed') === 'cooperative',
+        );
+      if (round >= 4 || repeatedPlayerCoop) {
+        const extractionBonus =
+          cat === 'defective' ? 5.5 : cat === 'mixed' ? 0.8 : -3.5;
+        return (
+          extractionBonus + 1.5 * stats.expectedOwn + 0.35 * stats.maxOwn
+        );
+      }
+      const credibilityBonus =
+        cat === 'cooperative' ? 4.8 : cat === 'mixed' ? 2.2 : -2.5;
+      return (
+        credibilityBonus + 0.95 * stats.expectedJoint + 0.2 * stats.expectedOwn
+      );
+    }
   }
 }
 
@@ -342,6 +407,7 @@ function scoreLensAdjustment(
   lens: LensId,
   stats: ActionStats,
   activeRegimes: RegimeShiftId[],
+  rounds: RoundRecord[],
 ): number {
   const cat = stats.action.category;
 
@@ -382,6 +448,25 @@ function scoreLensAdjustment(
         0.2 * stats.expectedConcentration + postureBias + monopolyBonus
       );
     }
+
+    case 'overconfidence': {
+      const assertiveTilt =
+        cat === 'defective' ? 1.3 : cat === 'mixed' ? 0.1 : -0.6;
+      return (
+        0.85 * stats.maxOwn +
+        0.45 * stats.expectedOwn -
+        0.25 * stats.minOwn +
+        assertiveTilt
+      );
+    }
+
+    case 'institutional-inertia': {
+      if (rounds.length === 0) {
+        return cat === 'mixed' ? 0.4 : 0;
+      }
+      const priorOpponentAction = rounds[rounds.length - 1].opponentAction;
+      return stats.action.id === priorOpponentAction ? 3.2 : 0;
+    }
   }
 }
 
@@ -401,6 +486,20 @@ function scoreContextAdjustment(
   }
   if (modifiers.includes('asymmetric-stakes')) {
     adj += 0.35 * stats.minOwn;
+  }
+  if (modifiers.includes('exit-option')) {
+    adj +=
+      (cat === 'mixed' ? 0.5 : cat === 'cooperative' ? -0.3 : 0.2) +
+      0.15 * stats.minOwn;
+  }
+  if (modifiers.includes('third-party-audit')) {
+    adj += cat === 'cooperative' ? 1.1 : cat === 'mixed' ? 0.3 : -1.4;
+  }
+  if (modifiers.includes('capital-lock-in')) {
+    adj += 0.3 * stats.minOwn + 0.08 * stats.expectedTrustStability;
+  }
+  if (modifiers.includes('winner-takes-most')) {
+    adj += 0.45 * stats.expectedEdge + (cat === 'defective' ? 0.6 : 0);
   }
 
   if (activeRegimes.includes('trust-collapse')) {
@@ -479,8 +578,14 @@ export function chooseOpponentAction(
       stats,
       archetype,
       rounds,
+      round,
     );
-    const lensScore = scoreLensAdjustment(profile.lens, stats, activeRegimes);
+    const lensScore = scoreLensAdjustment(
+      profile.lens,
+      stats,
+      activeRegimes,
+      rounds,
+    );
     const ctxScore = scoreContextAdjustment(stats, modifiers, activeRegimes);
     const total = objScore + lensScore + ctxScore;
 

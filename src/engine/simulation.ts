@@ -28,6 +28,10 @@ const ALL_MODIFIERS: readonly ModifierId[] = [
   'asymmetric-stakes',
   'reputation-spillover',
   'shadow-of-the-future',
+  'exit-option',
+  'third-party-audit',
+  'capital-lock-in',
+  'winner-takes-most',
 ];
 
 const ALL_OBJECTIVES: readonly ObjectiveId[] = [
@@ -37,12 +41,16 @@ const ALL_OBJECTIVES: readonly ObjectiveId[] = [
   'reciprocator',
   'rawlsian',
   'egoist',
+  'virtue-steward',
+  'opportunist',
 ];
 
 const ALL_LENSES: readonly LensId[] = [
   'quarterly-board',
   'loss-aversion',
   'regulatory-capture',
+  'overconfidence',
+  'institutional-inertia',
 ];
 
 const TOTAL_ROUNDS = 6;
@@ -50,6 +58,32 @@ const CHECKPOINT_AFTER_ROUND = 3;
 const INITIAL_MANDATE_SCORE = 68;
 const INITIAL_MANDATE_FLOOR = 35;
 const OPPONENT_PRESSURE_THRESHOLD = 65;
+const MAX_SCENARIO_SEED_SEARCH_ATTEMPTS = 5000;
+
+/**
+ * Finds the first deterministic QRM-S-<n> seed starting at startNonce whose
+ * scenario stream resolves to the requested scenarioId.
+ */
+export function findSeedForScenario(scenarioId: string, startNonce = 1): string {
+  if (!getScenarioById(scenarioId)) {
+    throw new Error(`Unknown scenarioId "${scenarioId}".`);
+  }
+
+  const baseNonce = Number.isFinite(startNonce)
+    ? Math.max(1, Math.floor(startNonce))
+    : 1;
+
+  for (let offset = 0; offset < MAX_SCENARIO_SEED_SEARCH_ATTEMPTS; offset += 1) {
+    const candidate = `QRM-S-${baseNonce + offset}`;
+    if (deriveRng(candidate, 'scenario').pick(SCENARIOS).id === scenarioId) {
+      return candidate;
+    }
+  }
+
+  throw new Error(
+    `Unable to find deterministic seed for scenarioId "${scenarioId}" within ${MAX_SCENARIO_SEED_SEARCH_ATTEMPTS} attempts.`,
+  );
+}
 
 /**
  * Deterministically initialises a complete RunState from a seed string.

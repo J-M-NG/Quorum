@@ -9,4 +9,5 @@ export * from './diligence';
 export * from './agents';
 export * from './calibration';
 export * from './debriefPyramid';
+export * from './counterfactual';
 export * from './simulation';

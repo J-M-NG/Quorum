@@ -1,6 +1,13 @@
 export type DomainId = 'corporate' | 'policy' | 'frontier';
 
-export type ArchetypeId = 'prisoners-dilemma' | 'stag-hunt' | 'public-goods';
+export type ArchetypeId =
+  | 'prisoners-dilemma'
+  | 'stag-hunt'
+  | 'public-goods'
+  | 'ultimatum'
+  | 'hawk-dove'
+  | 'signalling'
+  | 'sealed-bid-auction';
 
 export type ActionId = string;
 
@@ -10,15 +17,26 @@ export type ObjectiveId =
   | 'deontologist'
   | 'reciprocator'
   | 'rawlsian'
-  | 'egoist';
+  | 'egoist'
+  | 'virtue-steward'
+  | 'opportunist';
 
-export type LensId = 'quarterly-board' | 'loss-aversion' | 'regulatory-capture';
+export type LensId =
+  | 'quarterly-board'
+  | 'loss-aversion'
+  | 'regulatory-capture'
+  | 'overconfidence'
+  | 'institutional-inertia';
 
 export type ModifierId =
   | 'noisy-signals'
   | 'asymmetric-stakes'
   | 'reputation-spillover'
-  | 'shadow-of-the-future';
+  | 'shadow-of-the-future'
+  | 'exit-option'
+  | 'third-party-audit'
+  | 'capital-lock-in'
+  | 'winner-takes-most';
 
 export type DiligenceKind = 'filings-check' | 'channel-check' | 'regulatory-sounding';
 
@@ -279,4 +297,23 @@ export interface RunState {
   rounds: RoundRecord[];
   hypothesis: MidRunHypothesis | null;
   debrief: DebriefPyramid | null;
+}
+
+export type CounterfactualPresetId =
+  | 'actual'
+  | 'pivot-after-round-3'
+  | 'always-cooperative'
+  | 'defection-first';
+
+export interface CustomCounterfactualResult {
+  playerActionPlan: ActionId[];
+  rounds: RoundRecord[];
+  playerTotal: number;
+  opponentTotal: number;
+  deltaVsActual: number;
+  finalMandate: number;
+  mandateHeld: boolean;
+  revokedRound: number | null;
+  finalMacro: MacroGauges;
+  finalRegimes: RegimeShiftId[];
 }

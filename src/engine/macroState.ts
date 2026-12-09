@@ -108,8 +108,31 @@ export function applyMacroTransition(
 
 type CoarseCategory = 'cooperative' | 'mixed' | 'defective';
 
-function classifyActionId(actionId: ActionId): CoarseCategory {
+export function classifyActionId(actionId: ActionId): CoarseCategory {
   const normalized = actionId.trim().toLowerCase();
+  if (
+    normalized === 'fair-split' ||
+    normalized === 'yield-dove' ||
+    normalized === 'costly-signal' ||
+    normalized === 'disciplined-bid'
+  ) {
+    return 'cooperative';
+  }
+  if (
+    normalized === 'firm-offer' ||
+    normalized === 'cheap-talk' ||
+    normalized === 'market-bid'
+  ) {
+    return 'mixed';
+  }
+  if (
+    normalized === 'hardball-ultimatum' ||
+    normalized === 'escalate-hawk' ||
+    normalized === 'bluff-conceal' ||
+    normalized === 'overbid-blitz'
+  ) {
+    return 'defective';
+  }
   if (
     normalized === 'm' ||
     normalized.includes('partial') ||

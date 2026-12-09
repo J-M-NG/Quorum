@@ -13,6 +13,7 @@ import {
   REGIME_META,
   applyMacroTransition,
   clampGauge,
+  classifyActionId,
   evaluateRegimes,
   getRegimeMeta,
   getRegimePayoffAdjustment,
@@ -347,6 +348,78 @@ describe('macroState', () => {
       ),
     ).toEqual({ player: -2, opponent: -2 });
   });
+
+  it('classifies action IDs accurately across all 7 archetypes and flows them into regime adjustments', () => {
+    expect(classifyActionId('cooperate')).toBe('cooperative');
+    expect(classifyActionId('defect')).toBe('defective');
+
+    expect(classifyActionId('stag')).toBe('cooperative');
+    expect(classifyActionId('hare')).toBe('defective');
+
+    expect(classifyActionId('full')).toBe('cooperative');
+    expect(classifyActionId('partial')).toBe('mixed');
+    expect(classifyActionId('free-ride')).toBe('defective');
+
+    expect(classifyActionId('fair-split')).toBe('cooperative');
+    expect(classifyActionId('firm-offer')).toBe('mixed');
+    expect(classifyActionId('hardball-ultimatum')).toBe('defective');
+
+    expect(classifyActionId('yield-dove')).toBe('cooperative');
+    expect(classifyActionId('escalate-hawk')).toBe('defective');
+
+    expect(classifyActionId('costly-signal')).toBe('cooperative');
+    expect(classifyActionId('cheap-talk')).toBe('mixed');
+    expect(classifyActionId('bluff-conceal')).toBe('defective');
+
+    expect(classifyActionId('disciplined-bid')).toBe('cooperative');
+    expect(classifyActionId('market-bid')).toBe('mixed');
+    expect(classifyActionId('overbid-blitz')).toBe('defective');
+
+    expect(
+      getRegimePayoffAdjustment(
+        ['monopoly-capture'],
+        'fair-split',
+        'hardball-ultimatum',
+        'ultimatum',
+      ),
+    ).toEqual({ player: -1, opponent: 1 });
+
+    expect(
+      getRegimePayoffAdjustment(
+        ['trust-collapse'],
+        'yield-dove',
+        'escalate-hawk',
+        'hawk-dove',
+      ),
+    ).toEqual({ player: -1, opponent: 0 });
+
+    expect(
+      getRegimePayoffAdjustment(
+        ['monopoly-capture'],
+        'costly-signal',
+        'bluff-conceal',
+        'signalling',
+      ),
+    ).toEqual({ player: -1, opponent: 1 });
+
+    expect(
+      getRegimePayoffAdjustment(
+        ['trust-collapse'],
+        'disciplined-bid',
+        'overbid-blitz',
+        'sealed-bid-auction',
+      ),
+    ).toEqual({ player: -1, opponent: 0 });
+
+    expect(
+      getRegimePayoffAdjustment(
+        ['trust-collapse'],
+        'firm-offer',
+        'cheap-talk',
+        'signalling',
+      ),
+    ).toEqual({ player: 0, opponent: 0 });
+  });
 });
 
 describe('principalAgent', () => {
@@ -465,6 +538,245 @@ describe('principalAgent', () => {
     expect(withShadow.revoked).toBe(false);
   });
 
+  it('applies mandate adjustments for exit-option, third-party-audit, capital-lock-in, and winner-takes-most', () => {
+    const baseMandate: MandateState = {
+      score: 55,
+      floor: 25,
+      principalLabel: 'Mandate Principal',
+      principalBias: 'short-term-returns',
+      revoked: false,
+      revokedRound: null,
+      lastDelta: 0,
+      lastReason: '',
+    };
+
+    const exploitedBase = evaluatePlayerMandateStep({
+      mandate: baseMandate,
+      playerPayoff: 0,
+      opponentPayoff: 7,
+      playerAction: 'cooperate',
+      opponentAction: 'defect',
+      archetype: fixturePD,
+      macroDelta: { trust: -6, stability: -3, concentration: 3 },
+      activeRegimes: [],
+      modifiers: [],
+      round: 2,
+    });
+    const exploitedWithExit = evaluatePlayerMandateStep({
+      mandate: baseMandate,
+      playerPayoff: 0,
+      opponentPayoff: 7,
+      playerAction: 'cooperate',
+      opponentAction: 'defect',
+      archetype: fixturePD,
+      macroDelta: { trust: -6, stability: -3, concentration: 3 },
+      activeRegimes: [],
+      modifiers: ['exit-option'],
+      round: 2,
+    });
+    expect(exploitedWithExit.lastDelta - exploitedBase.lastDelta).toBe(4);
+
+    const normalBase = evaluatePlayerMandateStep({
+      mandate: baseMandate,
+      playerPayoff: 4,
+      opponentPayoff: 4,
+      playerAction: 'cooperate',
+      opponentAction: 'cooperate',
+      archetype: fixturePD,
+      macroDelta: { trust: 4, stability: 3, concentration: -2 },
+      activeRegimes: [],
+      modifiers: [],
+      round: 2,
+    });
+    const normalWithExit = evaluatePlayerMandateStep({
+      mandate: baseMandate,
+      playerPayoff: 4,
+      opponentPayoff: 4,
+      playerAction: 'cooperate',
+      opponentAction: 'cooperate',
+      archetype: fixturePD,
+      macroDelta: { trust: 4, stability: 3, concentration: -2 },
+      activeRegimes: [],
+      modifiers: ['exit-option'],
+      round: 2,
+    });
+    expect(normalWithExit.lastDelta - normalBase.lastDelta).toBe(0);
+
+    const auditCoop = evaluatePlayerMandateStep({
+      mandate: baseMandate,
+      playerPayoff: 4,
+      opponentPayoff: 4,
+      playerAction: 'cooperate',
+      opponentAction: 'cooperate',
+      archetype: fixturePD,
+      macroDelta: { trust: 4, stability: 3, concentration: -2 },
+      activeRegimes: [],
+      modifiers: ['third-party-audit'],
+      round: 2,
+    });
+    expect(auditCoop.lastDelta - normalBase.lastDelta).toBe(1);
+
+    const defectBase = evaluatePlayerMandateStep({
+      mandate: baseMandate,
+      playerPayoff: 2,
+      opponentPayoff: 2,
+      playerAction: 'defect',
+      opponentAction: 'defect',
+      archetype: fixturePD,
+      macroDelta: { trust: -5, stability: -4, concentration: 2 },
+      activeRegimes: [],
+      modifiers: [],
+      round: 2,
+    });
+    const auditDefect = evaluatePlayerMandateStep({
+      mandate: baseMandate,
+      playerPayoff: 2,
+      opponentPayoff: 2,
+      playerAction: 'defect',
+      opponentAction: 'defect',
+      archetype: fixturePD,
+      macroDelta: { trust: -5, stability: -4, concentration: 2 },
+      activeRegimes: [],
+      modifiers: ['third-party-audit'],
+      round: 2,
+    });
+    expect(auditDefect.lastDelta - defectBase.lastDelta).toBe(-2);
+
+    const mixedBase = evaluatePlayerMandateStep({
+      mandate: baseMandate,
+      playerPayoff: 4,
+      opponentPayoff: 4,
+      playerAction: 'partial',
+      opponentAction: 'partial',
+      archetype: fixturePublicGoods,
+      macroDelta: { trust: 2, stability: 2, concentration: 0 },
+      activeRegimes: [],
+      modifiers: [],
+      round: 2,
+    });
+    const auditMixed = evaluatePlayerMandateStep({
+      mandate: baseMandate,
+      playerPayoff: 4,
+      opponentPayoff: 4,
+      playerAction: 'partial',
+      opponentAction: 'partial',
+      archetype: fixturePublicGoods,
+      macroDelta: { trust: 2, stability: 2, concentration: 0 },
+      activeRegimes: [],
+      modifiers: ['third-party-audit'],
+      round: 2,
+    });
+    expect(auditMixed.lastDelta - mixedBase.lastDelta).toBe(0);
+
+    const lockInHigh = evaluatePlayerMandateStep({
+      mandate: baseMandate,
+      playerPayoff: 4,
+      opponentPayoff: 4,
+      playerAction: 'cooperate',
+      opponentAction: 'cooperate',
+      archetype: fixturePD,
+      macroDelta: { trust: 4, stability: 3, concentration: -2 },
+      activeRegimes: [],
+      modifiers: ['capital-lock-in'],
+      round: 2,
+    });
+    expect(lockInHigh.lastDelta - normalBase.lastDelta).toBe(1);
+
+    const lockInMid = evaluatePlayerMandateStep({
+      mandate: baseMandate,
+      playerPayoff: 2,
+      opponentPayoff: 2,
+      playerAction: 'defect',
+      opponentAction: 'defect',
+      archetype: fixturePD,
+      macroDelta: { trust: -5, stability: -4, concentration: 2 },
+      activeRegimes: [],
+      modifiers: ['capital-lock-in'],
+      round: 2,
+    });
+    expect(lockInMid.lastDelta - defectBase.lastDelta).toBe(0);
+
+    const lockInLow = evaluatePlayerMandateStep({
+      mandate: baseMandate,
+      playerPayoff: 1,
+      opponentPayoff: 5,
+      playerAction: 'cooperate',
+      opponentAction: 'defect',
+      archetype: fixturePD,
+      macroDelta: { trust: -6, stability: -3, concentration: 3 },
+      activeRegimes: [],
+      modifiers: ['capital-lock-in'],
+      round: 2,
+    });
+    const lowBase = evaluatePlayerMandateStep({
+      mandate: baseMandate,
+      playerPayoff: 1,
+      opponentPayoff: 5,
+      playerAction: 'cooperate',
+      opponentAction: 'defect',
+      archetype: fixturePD,
+      macroDelta: { trust: -6, stability: -3, concentration: 3 },
+      activeRegimes: [],
+      modifiers: [],
+      round: 2,
+    });
+    expect(lockInLow.lastDelta - lowBase.lastDelta).toBe(-1);
+
+    const leadBase = evaluatePlayerMandateStep({
+      mandate: baseMandate,
+      playerPayoff: 7,
+      opponentPayoff: 0,
+      playerAction: 'defect',
+      opponentAction: 'cooperate',
+      archetype: fixturePD,
+      macroDelta: { trust: -6, stability: -3, concentration: 3 },
+      activeRegimes: [],
+      modifiers: [],
+      round: 2,
+    });
+    const wtmLead = evaluatePlayerMandateStep({
+      mandate: baseMandate,
+      playerPayoff: 7,
+      opponentPayoff: 0,
+      playerAction: 'defect',
+      opponentAction: 'cooperate',
+      archetype: fixturePD,
+      macroDelta: { trust: -6, stability: -3, concentration: 3 },
+      activeRegimes: [],
+      modifiers: ['winner-takes-most'],
+      round: 2,
+    });
+    expect(wtmLead.lastDelta - leadBase.lastDelta).toBe(2);
+
+    const wtmTrail = evaluatePlayerMandateStep({
+      mandate: baseMandate,
+      playerPayoff: 1,
+      opponentPayoff: 5,
+      playerAction: 'cooperate',
+      opponentAction: 'defect',
+      archetype: fixturePD,
+      macroDelta: { trust: -6, stability: -3, concentration: 3 },
+      activeRegimes: [],
+      modifiers: ['winner-takes-most'],
+      round: 2,
+    });
+    expect(wtmTrail.lastDelta - lowBase.lastDelta).toBe(-2);
+
+    const wtmEven = evaluatePlayerMandateStep({
+      mandate: baseMandate,
+      playerPayoff: 4,
+      opponentPayoff: 4,
+      playerAction: 'cooperate',
+      opponentAction: 'cooperate',
+      archetype: fixturePD,
+      macroDelta: { trust: 4, stability: 3, concentration: -2 },
+      activeRegimes: [],
+      modifiers: ['winner-takes-most'],
+      round: 2,
+    });
+    expect(wtmEven.lastDelta - normalBase.lastDelta).toBe(0);
+  });
+
   it('updates opponent principal pressure, triggers overrideActive at threshold, and preserves overrideCount', () => {
     const initialPrincipal: OpponentPrincipalState = {
       pressure: 45,
@@ -544,7 +856,7 @@ describe('diligence', () => {
     ).toThrowError();
   });
 
-  it('never eliminates the true opponent objective across all 6 profiles and remains deterministic', () => {
+  it('never eliminates the true opponent objective across all 8 profiles and remains deterministic', () => {
     const objectives: ObjectiveId[] = [
       'utilitarian',
       'realist',
@@ -552,6 +864,8 @@ describe('diligence', () => {
       'reciprocator',
       'rawlsian',
       'egoist',
+      'virtue-steward',
+      'opportunist',
     ];
 
     for (const objective of objectives) {
@@ -565,14 +879,30 @@ describe('diligence', () => {
       const resA = executeDiligence({ state, kind: 'channel-check' });
       const resB = executeDiligence({ state, kind: 'channel-check' });
 
+      expect(resA.finding.headline).toBe(
+        'Channel check rules out 4 strategic objectives',
+      );
       expect(resA.finding.eliminatedObjectives).toEqual(
         resB.finding.eliminatedObjectives,
       );
       const eliminated = resA.finding.eliminatedObjectives ?? [];
-      expect(eliminated).toHaveLength(3);
-      expect(new Set(eliminated).size).toBe(3);
+      expect(eliminated).toHaveLength(4);
+      expect(new Set(eliminated).size).toBe(4);
       expect(eliminated).not.toContain(objective);
     }
+
+    const virtueState = makeFixtureRunState();
+    virtueState.config.opponentProfile = {
+      ...virtueState.config.opponentProfile,
+      objective: 'virtue-steward',
+    };
+    const virtueCheck = executeDiligence({
+      state: virtueState,
+      kind: 'channel-check',
+    });
+    expect(virtueCheck.finding.evidence).toContain(
+      'joint durability or baseline conduct norms',
+    );
 
     const customRngState = makeFixtureRunState();
     const withCustomRng = executeDiligence({
@@ -580,17 +910,45 @@ describe('diligence', () => {
       kind: 'channel-check',
       rng: () => 0.25,
     });
-    expect(withCustomRng.finding.eliminatedObjectives).toHaveLength(3);
+    expect(withCustomRng.finding.eliminatedObjectives).toHaveLength(4);
     expect(withCustomRng.finding.eliminatedObjectives).not.toContain(
       customRngState.config.opponentProfile.objective,
     );
   });
+
+  it('supports new lenses and modifiers in filings-check and regulatory-sounding', () => {
+    const state = makeFixtureRunState();
+    state.config.opponentProfile = {
+      ...state.config.opponentProfile,
+      lens: 'institutional-inertia',
+    };
+    state.config.modifiers = [
+      'exit-option',
+      'third-party-audit',
+      'capital-lock-in',
+      'winner-takes-most',
+    ];
+
+    const filings = executeDiligence({ state, kind: 'filings-check' });
+    expect(filings.finding.headline).toContain('Institutional Inertia');
+    expect(filings.finding.implicatedLens).toBe('institutional-inertia');
+
+    const sounding = executeDiligence({ state, kind: 'regulatory-sounding' });
+    expect(sounding.finding.evidence).toContain('Exit option');
+    expect(sounding.finding.evidence).toContain('Third-party audit');
+    expect(sounding.finding.evidence).toContain('Capital lock-in');
+    expect(sounding.finding.evidence).toContain('Winner-takes-most');
+  });
 });
 
-describe('compound agents (6 objectives x 3 lenses)', () => {
-  it('defines metadata for all 6 objectives and 3 lenses', () => {
-    expect(Object.keys(OBJECTIVE_META)).toHaveLength(6);
-    expect(Object.keys(LENS_META)).toHaveLength(3);
+describe('compound agents (8 objectives x 5 lenses)', () => {
+  it('defines metadata for all 8 objectives and 5 lenses', () => {
+    expect(Object.keys(OBJECTIVE_META)).toHaveLength(8);
+    expect(Object.keys(LENS_META)).toHaveLength(5);
+    expect(OBJECTIVE_META['virtue-steward'].name).toBe('Virtue Steward');
+    expect(OBJECTIVE_META.opportunist.name).toBe('Opportunist');
+    expect(LENS_META.overconfidence.name).toBe('Overconfidence');
+    expect(LENS_META['institutional-inertia'].name).toBe('Institutional Inertia');
   });
 
   it('produces distinct choices across objectives on both 2x2 and 3x3 archetypes', () => {
@@ -863,5 +1221,413 @@ describe('compound agents (6 objectives x 3 lenses)', () => {
     expect(pdOverride.action).toBe('defect');
     expect(pgOverride.principalOverrode).toBe(true);
     expect(pgOverride.action).toBe('free-ride');
+  });
+
+  it('executes virtue-steward with systemic legitimacy and proportional restraint', () => {
+    const basePrincipal: OpponentPrincipalState = {
+      pressure: 20,
+      pressureThreshold: 70,
+      principalLabel: 'Oversight',
+      overrideActive: false,
+      overrideCount: 0,
+    };
+
+    const pdVirtue = chooseOpponentAction({
+      archetype: fixturePD,
+      profile: {
+        objective: 'virtue-steward',
+        lens: 'quarterly-board',
+        initialPressure: 20,
+        pressureThreshold: 70,
+      },
+      principal: basePrincipal,
+      modifiers: [],
+      activeRegimes: [],
+      rounds: [],
+      round: 1,
+    });
+    expect(pdVirtue.action).toBe('cooperate');
+
+    const pgVirtueCoop = chooseOpponentAction({
+      archetype: fixturePublicGoods,
+      profile: {
+        objective: 'virtue-steward',
+        lens: 'regulatory-capture',
+        initialPressure: 20,
+        pressureThreshold: 70,
+      },
+      principal: basePrincipal,
+      modifiers: [],
+      activeRegimes: [],
+      rounds: [],
+      round: 1,
+    });
+    expect(pgVirtueCoop.action).toBe('full');
+
+    const pgVirtueRestrained = chooseOpponentAction({
+      archetype: fixturePublicGoods,
+      profile: {
+        objective: 'virtue-steward',
+        lens: 'loss-aversion',
+        initialPressure: 20,
+        pressureThreshold: 70,
+      },
+      principal: basePrincipal,
+      modifiers: [],
+      activeRegimes: [],
+      rounds: [],
+      round: 1,
+    });
+    expect(pgVirtueRestrained.action).toBe('partial');
+
+    const pgVirtueAfterDefection = chooseOpponentAction({
+      archetype: fixturePublicGoods,
+      profile: {
+        objective: 'virtue-steward',
+        lens: 'regulatory-capture',
+        initialPressure: 20,
+        pressureThreshold: 70,
+      },
+      principal: basePrincipal,
+      modifiers: [],
+      activeRegimes: [],
+      rounds: [makeRoundRecord(1, 'free-ride', 'full')],
+      round: 2,
+    });
+    expect(pgVirtueAfterDefection.action).not.toBe('free-ride');
+  });
+
+  it('executes opportunist with early cooperation and sharp late-round or repeated-cooperation pivot', () => {
+    const basePrincipal: OpponentPrincipalState = {
+      pressure: 20,
+      pressureThreshold: 70,
+      principalLabel: 'Oversight',
+      overrideActive: false,
+      overrideCount: 0,
+    };
+
+    const earlyRound1 = chooseOpponentAction({
+      archetype: fixturePD,
+      profile: {
+        objective: 'opportunist',
+        lens: 'regulatory-capture',
+        initialPressure: 20,
+        pressureThreshold: 70,
+      },
+      principal: basePrincipal,
+      modifiers: [],
+      activeRegimes: [],
+      rounds: [],
+      round: 1,
+    });
+    expect(earlyRound1.action).toBe('cooperate');
+
+    const earlyRound2 = chooseOpponentAction({
+      archetype: fixturePD,
+      profile: {
+        objective: 'opportunist',
+        lens: 'regulatory-capture',
+        initialPressure: 20,
+        pressureThreshold: 70,
+      },
+      principal: basePrincipal,
+      modifiers: [],
+      activeRegimes: [],
+      rounds: [makeRoundRecord(1, 'cooperate', 'cooperate')],
+      round: 2,
+    });
+    expect(earlyRound2.action).toBe('cooperate');
+
+    const repeatedCoopPivot = chooseOpponentAction({
+      archetype: fixturePD,
+      profile: {
+        objective: 'opportunist',
+        lens: 'regulatory-capture',
+        initialPressure: 20,
+        pressureThreshold: 70,
+      },
+      principal: basePrincipal,
+      modifiers: [],
+      activeRegimes: [],
+      rounds: [
+        makeRoundRecord(1, 'cooperate', 'cooperate'),
+        makeRoundRecord(2, 'cooperate', 'cooperate'),
+      ],
+      round: 3,
+    });
+    expect(repeatedCoopPivot.action).toBe('defect');
+
+    const lateRoundPivotPD = chooseOpponentAction({
+      archetype: fixturePD,
+      profile: {
+        objective: 'opportunist',
+        lens: 'regulatory-capture',
+        initialPressure: 20,
+        pressureThreshold: 70,
+      },
+      principal: basePrincipal,
+      modifiers: [],
+      activeRegimes: [],
+      rounds: [
+        makeRoundRecord(1, 'defect', 'cooperate'),
+        makeRoundRecord(2, 'cooperate', 'cooperate'),
+        makeRoundRecord(3, 'defect', 'cooperate'),
+      ],
+      round: 4,
+    });
+    expect(lateRoundPivotPD.action).toBe('defect');
+
+    const lateRoundPivotPG = chooseOpponentAction({
+      archetype: fixturePublicGoods,
+      profile: {
+        objective: 'opportunist',
+        lens: 'loss-aversion',
+        initialPressure: 20,
+        pressureThreshold: 70,
+      },
+      principal: basePrincipal,
+      modifiers: [],
+      activeRegimes: [],
+      rounds: [],
+      round: 4,
+    });
+    expect(lateRoundPivotPG.action).toBe('free-ride');
+  });
+
+  it('executes overconfidence lens by favouring best-case upside and assertive plays', () => {
+    const basePrincipal: OpponentPrincipalState = {
+      pressure: 20,
+      pressureThreshold: 70,
+      principalLabel: 'Oversight',
+      overrideActive: false,
+      overrideCount: 0,
+    };
+
+    const pdOverconfident = chooseOpponentAction({
+      archetype: fixturePD,
+      profile: {
+        objective: 'utilitarian',
+        lens: 'overconfidence',
+        initialPressure: 20,
+        pressureThreshold: 70,
+      },
+      principal: basePrincipal,
+      modifiers: [],
+      activeRegimes: [],
+      rounds: [],
+      round: 1,
+    });
+    expect(pdOverconfident.action).toBe('defect');
+
+    const pgOverconfident = chooseOpponentAction({
+      archetype: fixturePublicGoods,
+      profile: {
+        objective: 'utilitarian',
+        lens: 'overconfidence',
+        initialPressure: 20,
+        pressureThreshold: 70,
+      },
+      principal: basePrincipal,
+      modifiers: [],
+      activeRegimes: [],
+      rounds: [],
+      round: 1,
+    });
+    expect(pgOverconfident.action).toBe('free-ride');
+
+    const fixtureHawkDove: ArchetypeDefinition = {
+      id: 'hawk-dove',
+      name: 'Hawk-Dove Fixture',
+      summary: 'Brinkmanship between yielding and escalation.',
+      actions: [
+        { id: 'yield-dove', category: 'cooperative', defaultLabel: 'Yield' },
+        { id: 'escalate-hawk', category: 'defective', defaultLabel: 'Escalate' },
+      ],
+      payoffMatrix: {
+        'yield-dove': {
+          'yield-dove': { player: 4, opponent: 4 },
+          'escalate-hawk': { player: 1, opponent: 7 },
+        },
+        'escalate-hawk': {
+          'yield-dove': { player: 7, opponent: 1 },
+          'escalate-hawk': { player: 0, opponent: 0 },
+        },
+      },
+      macroImpact: (playerAction, opponentAction) => {
+        if (playerAction === 'yield-dove' && opponentAction === 'yield-dove') {
+          return { trust: 3, stability: 3, concentration: 0 };
+        }
+        if (playerAction === 'escalate-hawk' && opponentAction === 'escalate-hawk') {
+          return { trust: -6, stability: -6, concentration: 2 };
+        }
+        return { trust: -3, stability: -2, concentration: 3 };
+      },
+    };
+
+    const hdLossAverse = chooseOpponentAction({
+      archetype: fixtureHawkDove,
+      profile: {
+        objective: 'utilitarian',
+        lens: 'loss-aversion',
+        initialPressure: 20,
+        pressureThreshold: 70,
+      },
+      principal: basePrincipal,
+      modifiers: [],
+      activeRegimes: [],
+      rounds: [],
+      round: 1,
+    });
+    const hdOverconfident = chooseOpponentAction({
+      archetype: fixtureHawkDove,
+      profile: {
+        objective: 'utilitarian',
+        lens: 'overconfidence',
+        initialPressure: 20,
+        pressureThreshold: 70,
+      },
+      principal: basePrincipal,
+      modifiers: [],
+      activeRegimes: [],
+      rounds: [],
+      round: 1,
+    });
+
+    expect(hdLossAverse.action).toBe('yield-dove');
+    expect(hdOverconfident.action).toBe('escalate-hawk');
+  });
+
+  it('executes institutional-inertia by repeating the prior opponent action unless principal override is active', () => {
+    const basePrincipal: OpponentPrincipalState = {
+      pressure: 20,
+      pressureThreshold: 70,
+      principalLabel: 'Oversight',
+      overrideActive: false,
+      overrideCount: 0,
+    };
+
+    const pdRepeatDefect = chooseOpponentAction({
+      archetype: fixturePD,
+      profile: {
+        objective: 'utilitarian',
+        lens: 'institutional-inertia',
+        initialPressure: 20,
+        pressureThreshold: 70,
+      },
+      principal: basePrincipal,
+      modifiers: [],
+      activeRegimes: [],
+      rounds: [makeRoundRecord(1, 'cooperate', 'defect')],
+      round: 2,
+    });
+    expect(pdRepeatDefect.action).toBe('defect');
+    expect(pdRepeatDefect.principalOverrode).toBe(false);
+
+    const pgRepeatPartial = chooseOpponentAction({
+      archetype: fixturePublicGoods,
+      profile: {
+        objective: 'utilitarian',
+        lens: 'institutional-inertia',
+        initialPressure: 20,
+        pressureThreshold: 70,
+      },
+      principal: basePrincipal,
+      modifiers: [],
+      activeRegimes: [],
+      rounds: [makeRoundRecord(1, 'full', 'partial')],
+      round: 2,
+    });
+    expect(pgRepeatPartial.action).toBe('partial');
+
+    const overriddenHabit = chooseOpponentAction({
+      archetype: fixturePD,
+      profile: {
+        objective: 'utilitarian',
+        lens: 'institutional-inertia',
+        initialPressure: 20,
+        pressureThreshold: 70,
+      },
+      principal: { ...basePrincipal, pressure: 75, overrideActive: true },
+      modifiers: [],
+      activeRegimes: [],
+      rounds: [makeRoundRecord(1, 'cooperate', 'cooperate')],
+      round: 2,
+    });
+    expect(overriddenHabit.principalOverrode).toBe(true);
+    expect(overriddenHabit.action).toBe('defect');
+  });
+
+  it('adjusts agent context scoring for the 4 new modifiers', () => {
+    const basePrincipal: OpponentPrincipalState = {
+      pressure: 20,
+      pressureThreshold: 70,
+      principalLabel: 'Oversight',
+      overrideActive: false,
+      overrideCount: 0,
+    };
+
+    const underAudit = chooseOpponentAction({
+      archetype: fixturePublicGoods,
+      profile: {
+        objective: 'utilitarian',
+        lens: 'overconfidence',
+        initialPressure: 20,
+        pressureThreshold: 70,
+      },
+      principal: basePrincipal,
+      modifiers: ['third-party-audit'],
+      activeRegimes: [],
+      rounds: [],
+      round: 1,
+    });
+    expect(underAudit.action).toBe('full');
+
+    const underCapitalLockIn = chooseOpponentAction({
+      archetype: fixturePublicGoods,
+      profile: {
+        objective: 'utilitarian',
+        lens: 'overconfidence',
+        initialPressure: 20,
+        pressureThreshold: 70,
+      },
+      principal: basePrincipal,
+      modifiers: ['capital-lock-in'],
+      activeRegimes: [],
+      rounds: [],
+      round: 1,
+    });
+    expect(underCapitalLockIn.action).toBe('full');
+
+    const underExitOption = chooseOpponentAction({
+      archetype: fixturePD,
+      profile: {
+        objective: 'utilitarian',
+        lens: 'regulatory-capture',
+        initialPressure: 20,
+        pressureThreshold: 70,
+      },
+      principal: basePrincipal,
+      modifiers: ['exit-option'],
+      activeRegimes: [],
+      rounds: [],
+      round: 1,
+    });
+    expect(['cooperate', 'defect']).toContain(underExitOption.action);
+
+    const underWinnerTakesMost = chooseOpponentAction({
+      archetype: fixturePD,
+      profile: {
+        objective: 'utilitarian',
+        lens: 'regulatory-capture',
+        initialPressure: 20,
+        pressureThreshold: 70,
+      },
+      principal: basePrincipal,
+      modifiers: ['winner-takes-most'],
+      activeRegimes: [],
+      rounds: [],
+      round: 1,
+    });
+    expect(underWinnerTakesMost.action).toBe('defect');
   });
 });

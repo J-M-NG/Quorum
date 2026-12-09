@@ -29,6 +29,42 @@ export const CONCEPT_CARDS: ConceptCard[] = [
       'Partial contributions presented as full support while a rival channels core resources into private competitive initiatives.',
   },
   {
+    id: 'ultimatum',
+    category: 'archetype',
+    title: 'Ultimatum Bargaining',
+    summary:
+      'One side proposes how to divide a shared surplus while the other decides whether to accept or reject the deal outright. Pushing too far past perceived fairness can trigger costly rejection even when accepting would still leave the responder materially better off.',
+    watchFor:
+      'Take-it-or-leave-it demands under tight deadlines that test whether a counterpart values fairness or reputation above near-term cash.',
+  },
+  {
+    id: 'hawk-dove',
+    category: 'archetype',
+    title: 'Hawk-Dove Brinkmanship',
+    summary:
+      'Two rivals contest the same prize where yielding preserves peace at modest cost, escalating wins outright if the counterpart retreats, and simultaneous escalation inflicts severe mutual damage. Credible commitment matters, yet stubbornness on both sides produces collision.',
+    watchFor:
+      'Visible escalatory moves designed to convince you that the other side cannot back down without losing internal mandate.',
+  },
+  {
+    id: 'signalling',
+    category: 'archetype',
+    title: 'Costly Signalling',
+    summary:
+      'When true intent or underlying quality is hidden, verbal promises are cheap to imitate and quickly discounted. Only verifiable actions that carry real cost or binding liability separate genuine commitment from strategic bluffing.',
+    watchFor:
+      'Polished public assurances paired with resistance to independent verification, binding covenants, or transparent disclosure.',
+  },
+  {
+    id: 'sealed-bid-auction',
+    category: 'archetype',
+    title: 'Sealed-Bid Auction',
+    summary:
+      "Rivals submit confidential offers for scarce assets or concessions without seeing competing bids in real time. Overpaying to lock out competitors creates the winner's curse, turning victory at the auction table into long-term capital destruction.",
+    watchFor:
+      'Aggressive pre-emptive bids justified by fear of exclusion rather than disciplined long-run return thresholds.',
+  },
+  {
     id: 'utilitarian',
     category: 'objective',
     title: 'Utilitarian Optimiser',
@@ -83,6 +119,24 @@ export const CONCEPT_CARDS: ConceptCard[] = [
       'Opportunistic defection late in the horizon or whenever oversight weakens and retaliation looks unlikely.',
   },
   {
+    id: 'virtue-steward',
+    category: 'objective',
+    title: 'Virtue Steward',
+    summary:
+      'Prioritises institutional integrity, long-term sector stewardship, and trustworthy conduct over tactical exploitation. Sustains cooperative standards even under moderate pressure, while refusing to enable reckless deterioration of shared norms.',
+    watchFor:
+      'Consistent preference for durable, trust-building moves and measured restraint even when short-term extraction is available.',
+  },
+  {
+    id: 'opportunist',
+    category: 'objective',
+    title: 'Tactical Opportunist',
+    summary:
+      'Shifts rapidly between apparent cooperation and sharp extraction depending on where immediate leverage lies. Explores trust early when convenient, then pivots abruptly to defect whenever monitoring weakens or end-game temptation rises.',
+    watchFor:
+      'Reassuring cooperative gestures in low-stakes rounds followed by sudden defection as soon as exposure grows.',
+  },
+  {
     id: 'quarterly-board',
     category: 'lens',
     title: 'Quarterly Board Pressure',
@@ -108,6 +162,24 @@ export const CONCEPT_CARDS: ConceptCard[] = [
       'Prices every move through the risk of antitrust scrutiny, concentration thresholds, or public-interest intervention. Seeks to avoid dominance penalties or visible collusion triggers that invite formal remedies.',
     watchFor:
       'Sudden restraint or visible distance-taking when industry concentration rises or joint action draws external scrutiny.',
+  },
+  {
+    id: 'overconfidence',
+    category: 'lens',
+    title: 'Overconfidence Bias',
+    summary:
+      'Overestimates own bargaining leverage, execution edge, or capacity to outlast a counterpart in a stand-off. Leads decision-makers to discount retaliation risk, press aggressive demands, and underprice downside tail outcomes.',
+    watchFor:
+      'Repeated escalation or aggressive bidding despite rising friction and clear signs that the counterparty is not backing down.',
+  },
+  {
+    id: 'institutional-inertia',
+    category: 'lens',
+    title: 'Institutional Inertia',
+    summary:
+      'Anchors decisions heavily to prior habits, legacy procedures, and committee consensus rather than rapid strategic adaptation. Slows both retaliation against defection and recovery once a breakdown becomes entrenched.',
+    watchFor:
+      'Delayed reactions after you change strategy, where the counterpart repeats its previous posture for several rounds before adjusting.',
   },
   {
     id: 'noisy-signals',
@@ -144,6 +216,42 @@ export const CONCEPT_CARDS: ConceptCard[] = [
       'Longer expected interaction horizons make ongoing cooperation more valuable relative to a one-off gain from defection. As the end of the run nears, that disciplining shadow shrinks.',
     watchFor:
       'Late-round opportunistic moves once the remaining runway becomes too short for retaliation to deter defection.',
+  },
+  {
+    id: 'exit-option',
+    category: 'modifier',
+    title: 'Outside Exit Option',
+    summary:
+      'Provides a credible fallback alternative outside the current bilateral table, raising the floor below which a party will walk away. Strong exit options reduce tolerance for lopsided terms and sharpen bargaining leverage.',
+    watchFor:
+      'Lower patience for exploitative offers and firmer red lines when a counterparty can redeploy capital elsewhere.',
+  },
+  {
+    id: 'third-party-audit',
+    category: 'modifier',
+    title: 'Third-Party Audit',
+    summary:
+      'Introduces independent external verification that reduces ambiguity and raises the penalty for hidden defection or misleading claims. Transparent scrutiny rewards verifiable commitment and shrinks the space for quiet opportunism.',
+    watchFor:
+      'Sharper reputational and payoff penalties for covert defection or bluffing once independent monitors scrutinise every round.',
+  },
+  {
+    id: 'capital-lock-in',
+    category: 'modifier',
+    title: 'Capital Lock-In',
+    summary:
+      'Heavy upfront commitments and sunk infrastructure raise switching costs, making mid-course pivots expensive once paths diverge. Early choices cast long structural shadows across later rounds.',
+    watchFor:
+      'Escalating penalties for late strategic reversals and deeper vulnerability if a partner abandons a shared commitment.',
+  },
+  {
+    id: 'winner-takes-most',
+    category: 'modifier',
+    title: 'Winner-Takes-Most Dynamics',
+    summary:
+      'Network effects, scale economies, or exclusive rights concentrate rewards heavily toward the leading actor rather than splitting value evenly. Amplifies both the upside of seizing early share and the danger of runaway market concentration.',
+    watchFor:
+      'Fierce early races for dominance that drive concentration gauges upward and heighten the risk of monopoly capture.',
   },
   {
     id: 'principal-agent',

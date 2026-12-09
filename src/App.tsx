@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 import {
   buildSeedUrl,
+  findSeedForScenario,
   formatDailySeed,
   generateRandomSeed,
   parseSeedFromSearch,
@@ -75,6 +76,11 @@ export function App() {
     });
   };
 
+  const handleSelectScenario = (scenarioId: string) => {
+    const nextSeed = findSeedForScenario(scenarioId, randomNonceRef.current++);
+    dispatch({ type: 'LOAD_SEED', seed: nextSeed, isDailySeed: false });
+  };
+
   const handleToggleTheme = () => {
     setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
   };
@@ -97,6 +103,7 @@ export function App() {
             onLoadDaily={handleLoadDaily}
             onRandomSeed={handleLoadRandom}
             onLoadCustomSeed={handleLoadCustomSeed}
+            onSelectScenario={handleSelectScenario}
           />
         );
 

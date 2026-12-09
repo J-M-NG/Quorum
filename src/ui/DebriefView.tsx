@@ -4,6 +4,7 @@ import { getArchetype } from '../engine/archetypes';
 import { buildSeedUrl } from '../engine/dailySeed';
 import { getRegimeMeta } from '../engine/macroState';
 import type { ActionId, RunState } from '../engine/types';
+import { CounterfactualSimulator } from './CounterfactualSimulator';
 
 export interface DebriefViewProps {
   run: RunState;
@@ -392,6 +393,8 @@ export function DebriefView({
                 </tbody>
               </table>
             </div>
+
+            <CounterfactualSimulator run={run} />
           </div>
 
           <div
