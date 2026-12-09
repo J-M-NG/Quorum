@@ -6,96 +6,96 @@ export const FRONTIER_DISPATCHES: Record<string, EditorialDispatch> = {
     motif: 'talent-atelier',
     kicker: 'Frontier Tech | Dispatch I',
     subtitle:
-      'When a handful of researchers hold the keys to a flagship run, hiring discipline becomes a test of collective survival.',
+      'When six engineers can make or break a flagship training run, hiring restraint stops looking polite and starts looking expensive.',
     leadPhilosophers: ['aristotle', 'machiavelli'],
     openingEssay: [
-      'Inside the quiet research wings of Aethelgard AI, the real bottleneck on the flagship training roadmap is no longer silicon or electricity; it is the tiny global cohort of principal systems and alignment researchers who know how to keep a frontier run coherent at scale. Across town, Solstice Intelligence Labs is rebuilding its post-training architecture behind fresh sovereign capital and an aggressive launch calendar. Both laboratories have long benefited from an informal truce: recruit openly from universities and conferences, and refrain from surgical mid-cycle raids on rival core teams.',
-      'The stakes reach far beyond two cap tables or executive compensation sheets. When frontier laboratories break into open poaching warfare, signing packages detach from scientific reality, long-horizon safety work stalls mid-experiment, and promising researchers spend more energy fielding counter-offers than debugging alignment failures. Yet restraint carries a sharp asymmetry of its own: if Aethelgard honours structured hiring norms while Solstice quietly strips away two indispensable systems architects, a flagship release can slip by quarters while venture growth partners ask why you fought with one hand tied behind your back.',
-      'Aristotle and Niccolo Machiavelli frame this tension in its sharpest light. Aristotle reminds leaders that a thriving craft community depends on phronesis and mutual restraint: guilds endure only when practitioners refuse short-term predation that ruins the shared workshop. Machiavelli counters that informal norms among well-funded rivals hold only until one side faces an existential launch deadline; the executive who relies on gentlemanly custom while a competitor deploys accelerated equity packages does not preserve the craft, they merely donate their finest minds to the rival who moved first.',
+      "At Aethelgard AI, the real bottleneck on the flagship training roadmap is no longer GPUs or megawatts. It is the tiny global pool of principal systems and alignment researchers who know how to keep a frontier run stable when gradients go sideways at scale. Across town, Solstice Intelligence Labs is rebuilding its post-training stack with fresh sovereign money and an unforgiving launch date. For two years, both labs have lived by an unwritten truce: recruit hard from universities and conferences, and keep your hands off each other's core teams mid-cycle.",
+      "Once that truce breaks, the damage spreads fast. Signing packages detach from reality, multi-year safety experiments stall because the lead author walked out on a Friday afternoon, and senior staff spend half their week fielding recruiter calls instead of debugging alignment failures. The catch is that restraint only works if both sides honour it. If Aethelgard plays by the old rules while Solstice lifts two irreplaceable systems architects, your flagship release slips by two quarters and your growth investors will ask why you showed up to a knife fight with a code of conduct.",
+      "Aristotle and Niccolo Machiavelli sit on opposite sides of this table. Aristotle's point is practical as much as moral: a serious craft only survives when its leading workshops resist short-term raiding that wrecks the shared trade. Machiavelli has no patience for gentlemanly understandings between well-funded rivals. Informal truces last right up until someone faces a make-or-break launch deadline; wait for your competitor to honour custom, and you end up training their next engineering bench for them.",
     ],
     positionEssays: {
       cooperate: {
         heading: 'Honour Structured Hiring Norms',
         argument:
-          'Recruiting through open academic pipelines and refraining from targeted mid-cycle raids treats frontier research as a durable craft community rather than a mercenary auction. In Aristotelian terms, disciplined moderation preserves institutional continuity, keeps multi-year safety programmes intact, and avoids normalising a ruinous compensation spiral.',
+          "Recruiting through open academic pipelines and staying out of Solstice's core teams treats frontier research as a working craft, not a bidding war. Following Aristotle, holding the line keeps multi-year safety work intact and stops compensation from spiralling past anything the business can sustain.",
         moralCost:
-          'Unilateral restraint leaves Aethelgard flagship teams exposed to quiet outbound offers from Solstice, inviting sharp scrutiny from lead venture growth partners if key milestones slip.',
+          "Unilateral restraint leaves Aethelgard's key engineers wide open to outbound approaches from Solstice, and your venture partners will be blunt if flagship milestones slip.",
         philosopherVoice: 'aristotle',
       },
       defect: {
         heading: 'Launch Targeted Signing-Bonus Raids',
         argument:
-          'Deploying accelerated equity packages to recruit rival core researchers confronts the reality of winner-takes-most AI competition rather than waiting passively for a competitor to strike first. Under Machiavellian logic, securing scarce technical leadership ahead of a flagship launch protects Aethelgard strategic trajectory and answers board expectations decisively.',
+          'Putting accelerated equity packages in front of rival leads accepts how winner-takes-most AI markets actually work. Under Machiavellian logic, locking down scarce technical leadership before a flagship launch protects your roadmap and answers the board before the gap widens.',
         moralCost:
-          'Initiating surgical raids shatters industry hiring norms, inflates burn rates across both laboratories, and fractures the collaborative safety culture that frontier research depends upon.',
+          'Starting targeted raids blows up sector hiring norms, spikes burn rates at both labs, and shreds the collegial safety culture that frontier teams rely on.',
         philosopherVoice: 'machiavelli',
       },
     },
     escalationProse: {
       cooperativeResponse:
-        'Specialist AI recruiters and academic lab leads report unexpected restraint from Solstice Intelligence Labs. Rather than dangling accelerated equity packages in front of Aethelgard core post-training engineers, Solstice has focused its hiring on doctoral fellowships and open-market applications.\n\nResearch continuity across both laboratories remains intact for now, yet calm in a high-stakes talent market is always provisional. Your venture growth partners are already asking whether Aethelgard missed a fleeting window to weaken a rival while its post-training team is still bedding in.',
+        "Recruiters and academic lab leads report that Solstice Intelligence Labs has held its fire. Instead of waving accelerated equity grants at Aethelgard's post-training leads, Solstice has stuck to doctoral fellowships and open-market hiring.\n\nBoth research floors stay focused for now, though peace in a tight talent market is always rented, never owned. Your growth partners are already asking whether you passed up a rare window to slow down a rival while its new team is still finding its feet.",
       mixedResponse:
-        'Channel soundings from executive search desks reveal a carefully calibrated posture at Solstice. Its leadership has avoided blatant team-wide raids on your flagship alignment group, yet quietly extended bespoke retention-busting offers to two senior infrastructure engineers through third-party intermediaries.\n\nAethelgard now occupies an uncomfortable grey zone: not quite at open war, yet no longer sheltered by reliable custom. Every hiring review turns on whether Solstice is testing the boundary of your patience or merely filling isolated technical gaps.',
+        "Executive search desks are picking up a split approach from Solstice. Its leadership has stayed clear of a full-scale raid on your alignment group, while routing bespoke, retention-busting offers to two senior infrastructure engineers through third-party headhunters.\n\nAethelgard is stuck in an awkward middle ground: not in open war, but no longer protected by a working truce. Every hiring review now comes down to one call: is Solstice filling two narrow holes, or testing how much poking you will take before hitting back?",
       defectiveResponse:
-        'The informal hiring truce has snapped in the recruiter channels. Solstice Intelligence Labs has launched a coordinated wave of accelerated equity offers targeting Aethelgard principal systems architects, pairing outsized signing grants with tight acceptance deadlines ahead of its flagship launch.\n\nInside your own research floor, team leads are fielding daily approaches while venture partners press for immediate retaliatory raids. What began as a question of research stewardship has hardened into an acute test of retention, burn discipline, and nerve.',
+        "The truce is dead. Solstice Intelligence Labs has rolled out a coordinated wave of accelerated equity offers aimed straight at Aethelgard's principal systems architects, pairing outsized signing grants with 72-hour exploding deadlines ahead of its launch.\n\nTeam leads on your research floor are fielding approaches every morning, and venture partners are pushing for immediate retaliatory raids. This is no longer a polite debate about research culture; it is a live test of retention, burn discipline, and nerve.",
     },
     socraticObjections: {
       'duty-before-outcome': {
         challenger: 'machiavelli',
         objectionHeading: 'Informal restraint does not bind a desperate rival',
         objectionBody:
-          'Kantian duty asks you to uphold a hiring norm you could will as a universal law across every AI laboratory, yet Solstice answers to sovereign backers demanding a flagship launch rather than a seminar standard. If Aethelgard refuses to compete aggressively while its rival strips away core systems talent, strict purity leaves your mission stranded.',
+          'Kantian duty asks you to follow a hiring rule you would want every AI lab to adopt. Solstice does not answer to a philosophy seminar; it answers to sovereign backers demanding a flagship release. If you refuse to compete hard while your rival strips out your systems bench, clean hands will not rescue a stalled roadmap.',
         sharpQuestion:
-          'What virtue remains in a hiring maxim that leaves your best alignment researchers working inside a less cautious laboratory?',
+          'What good is a pure hiring rule if it puts your best alignment researchers inside a less cautious lab?',
       },
       'greatest-shared-good': {
         challenger: 'kant',
-        objectionHeading: 'Sector stability must not become a quiet cartel against workers',
+        objectionHeading: 'Sector stability must not turn into a wage cartel',
         objectionBody:
-          'Defending hiring restraint in the name of shared research continuity sounds civic-minded inside a leadership off-site, yet competition authorities scrutinise informal non-solicitation pacts for a reason. Whenever rival employers agree to cool recruitment, the boundary between preserving scientific focus and suppressing researchers legitimate mobility grows dangerously thin.',
+          "Defending hiring restraint in the name of research continuity sounds noble at an executive off-site, though competition regulators investigate informal non-solicitation pacts for a reason. When rival employers agree to cool recruitment, the line between protecting scientific focus and capping researchers' pay gets uncomfortably thin.",
         sharpQuestion:
-          'Are you genuinely protecting the research ecosystem, or quietly capping what talented scientists can earn by moving freely?',
+          'Are you protecting the research ecosystem, or keeping a lid on what talented scientists can earn by moving?',
       },
       'protect-the-vulnerable': {
         challenger: 'machiavelli',
-        objectionHeading: 'A stalled laboratory cannot protect anyone',
+        objectionHeading: 'A stalled lab protects nobody',
         objectionBody:
-          'John Rawls urges you to consider junior engineers, academic collaborators, and the wider public who suffer when frantic pay spirals destabilise safety teams. Yet if Aethelgard loses its flagship training lead and surrenders commercial viability to Solstice, your safer research culture loses the capital needed to matter.',
+          'John Rawls points you toward the junior engineers, academic partners, and ordinary users who pay the price when frantic hiring wars destabilise safety teams. Even so, if Aethelgard loses its training lead and hands commercial dominance to Solstice, your safer culture loses the funding it needs to matter.',
         sharpQuestion:
-          'Which vulnerability carries greater risk: short-term pay turbulence today, or ceding frontier leadership to a rival tomorrow?',
+          'Which risk hurts more: messy pay turbulence this quarter, or handing frontier leadership to a rival next year?',
       },
       'practical-prudence': {
         challenger: 'arendt',
-        objectionHeading: 'Pragmatic counter-raids still normalise predation',
+        objectionHeading: 'Selective counter-raids still normalise predation',
         objectionBody:
-          'Aristotelian balance promises a middle way between naive passivity and all-out war, yet in executive recruiting a selective raid rarely stays selective for long. Hannah Arendt observes that institutional norms collapse not through grand villainy, but through reasonable-sounding exceptions repeated under pressure.',
+          'Aristotelian moderation promises a sensible middle lane between passivity and all-out war. In executive recruiting, a single selective raid almost never stays single for long. Hannah Arendt noted that institutional norms rarely collapse through grand villainy; they die through reasonable-sounding exceptions repeated under deadline pressure.',
         sharpQuestion:
-          'If you authorise just one surgical counter-offer to protect a milestone, what remains of the standard you claimed to uphold?',
+          'Once you sign off on one surgical counter-offer to save a milestone, what is left of the standard you claimed to hold?',
       },
       'relational-harmony': {
         challenger: 'mill',
-        objectionHeading: 'Collegiality among founders can mask market rigidity',
+        objectionHeading: 'Founder collegiality can disguise a rigid market',
         objectionBody:
-          'Confucian stewardship values durable trust and mutual courtesy across peer laboratories, yet scientific progress also thrives when researchers are free to seek better tools, clearer missions, and fair rewards. Too much solicitude for smooth relations with Solstice leadership can quietly put institutional comfort ahead of individual agency.',
+          'Confucian stewardship prizes steady trust and courtesy between peer labs. Still, good science also depends on researchers being free to move toward better compute, clearer missions, and fair pay. Working too hard to keep relations smooth with Solstice leadership can put institutional comfort ahead of individual agency.',
         sharpQuestion:
-          'Does your harmony with Solstice serve the researchers doing the work, or merely the boards trying to hold down equity dilution?',
+          'Does your truce with Solstice serve the researchers doing the work, or the boards trying to hold down equity dilution?',
       },
       'institutional-responsibility': {
         challenger: 'zhuangzi',
-        objectionHeading: 'No laboratory owns the minds that pass through it',
+        objectionHeading: 'No lab owns the minds that walk through its doors',
         objectionBody:
-          'Hannah Arendt calls on executives to guard the continuity of the institutions they steward, yet treating researchers as fixed strategic assets to be fenced in mistakes control for genuine loyalty. Zhuangzi would ask why two laboratories fight to cage talent instead of building a workshop people choose not to leave.',
+          'Hannah Arendt urges executives to protect the continuity of the institutions they run, yet treating researchers as strategic assets to be fenced in confuses control with loyalty. Zhuangzi would ask why two labs are arguing over who gets to cage talent instead of building a workshop people choose not to leave.',
         sharpQuestion:
-          'Are you defending a healthy research institution, or relying on external norms to compensate for retention you should earn internally?',
+          'Are you defending a healthy lab, or leaning on external norms to cover for retention you should be earning inside the building?',
       },
     },
     closingReflections: {
       heldPrinciple:
-        'You saw the training cycle through without abandoning the hiring standard you declared before the first recruiter call landed. In frontier technology, where scarcity routinely tempts boards to rewrite norms overnight, steadiness sends a legible signal to scientists, regulators, and rivals alike. The lingering question is whether your discipline anchored a healthier research culture or simply asked Aethelgard to bear a quiet cost alone.',
+        'You saw the training cycle through without abandoning the hiring standard you set before the first headhunter called. In frontier tech, where scarcity pushes boards to rewrite their own rules overnight, holding steady sends a clear signal to scientists, regulators, and competitors. Time will tell whether your discipline anchored a saner research culture or simply left Aethelgard paying the bill alone.',
       revisedPrinciple:
-        'Confronted by live outbound pressure from Solstice and impatient venture partners, you revised your recruitment posture rather than watch a principled stance collide with operational reality. Adjusting under pressure is not the same as cynicism, yet every pivot leaves a memory inside the research organisation. What matters now is whether your teams read this shift as clear-eyed protection of the mission or as proof that norms expire whenever milestones tighten.',
+        'Facing live outbound offers from Solstice and impatient venture partners, you changed your recruitment stance before principle collided head-on with operational reality. Adjusting under pressure is not cynicism, though every pivot leaves a mark inside an engineering organisation. Now you have to see whether your teams read the shift as pragmatic defence of the mission, or as proof that norms expire whenever a launch slips.',
       mandateLost:
-        'Your lead venture growth partners withdrew their backing before the flagship cycle could vindicate your talent strategy. Leadership in frontier AI sits on an unforgiving fault line between the patient culture science requires and the relentless velocity private capital demands. The models will still train next quarter, though the hiring doctrine that shapes the laboratory will be written by someone else.',
+        'Your lead venture growth partners pulled their backing before the flagship cycle could prove your talent strategy right. Running a frontier AI lab sits right between the patient culture good science needs and the quarterly velocity private capital demands. The models will still train next quarter, just under someone else\'s hiring doctrine.',
     },
     handCrafted: true,
   },
@@ -105,96 +105,96 @@ export const FRONTIER_DISPATCHES: Record<string, EditorialDispatch> = {
     motif: 'protocol-rings',
     kicker: 'Frontier Tech | Dispatch II',
     subtitle:
-      'An open agent protocol unlocks an entire ecosystem, provided both platforms resist the lure of private walls.',
+      'An open agent protocol grows the whole market, provided neither platform tries to sneak a tollbooth onto the bridge.',
     leadPhilosophers: ['confucius', 'sen'],
     openingEssay: [
-      'Across enterprise software, autonomous agents are moving rapidly from laboratory demonstrations into live workflows touching databases, code repositories, and financial approvals. At Foundry Agentic Systems, the engineering argument for an open interoperable protocol covering tool-calling, sandboxing, and agent hand-offs is unmistakable: enterprises hesitate to bet core operations on a single vendor when switching costs look punitive. Yet across the market, Kestrel Autonomous Platforms commands wide SDK adoption and faces intense board pressure to monetise managed hosting inside a proprietary stack.',
-      'This is the classic stag hunt of platform architecture. If both Foundry and Kestrel ship canonical tool schemas and cross-runtime sandboxing adapters under neutral standards governance, enterprise trust surges, third-party toolmakers build once for everyone, and the whole agentic category expands dramatically. If Foundry opens its runtime unilaterally while Kestrel locks developers into exclusive native connectors, Foundry absorbs the engineering overhead of neutrality while watching its rival capture high-margin hosting lock-in.',
-      'Confucius and Amartya Sen illuminate the deeper choice beneath the technical specification. Confucius teaches that enduring order rests on trustworthiness and shared rites: a flourishing ecosystem emerges only when leading stewards restrain narrow self-interest so smaller builders can rely on stable common ground. Sen brings the lens of human and institutional capability, asking whether software architecture widens genuine freedom of choice for enterprises and independent developers or quietly narrows it into walled dependency.',
+      'Autonomous agents are moving out of toy demos and into live enterprise workflows: touching production databases, code repositories, and financial approvals. At Foundry Agentic Systems, the engineering case for an open protocol covering tool-calling, sandboxing, and agent hand-offs is straightforward. Big enterprise buyers will not bet core operations on a single vendor if switching costs look like a trap. Across the market, Kestrel Autonomous Platforms already has wide SDK adoption and a board pushing hard to monetise managed hosting inside a closed stack.',
+      'This is a classic stag hunt dressed up in developer tooling. If Foundry and Kestrel both ship canonical tool schemas and cross-runtime sandboxing adapters under neutral governance, cautious buyers open their budgets, third-party toolmakers build once for everyone, and the whole category expands. If Foundry opens its runtime alone while Kestrel locks accounts into exclusive native connectors, Foundry eats the engineering cost of neutrality while Kestrel pockets high-margin hosting lock-in.',
+      'Confucius and Amartya Sen cut past the spec sheet to the real choice underneath. Confucius argues that workable order rests on trustworthiness and shared rules: a healthy ecosystem only forms when the biggest players hold back narrow self-interest so smaller builders can rely on common ground. Sen frames the same question through capability: does your software architecture widen real freedom of choice for enterprises and independent developers, or funnel them into walled dependency?',
     ],
     positionEssays: {
       'hunt-stag': {
         heading: 'Ship Open Interoperable Protocol',
         argument:
-          'Publishing canonical tool schemas and cross-runtime sandboxing adapters under neutral governance treats developer infrastructure as a shared civic commons rather than a tollbooth. Under Confucius and Sen alike, mutual openness builds durable trust and expands real agency for every enterprise and independent toolmaker building on top of the stack.',
+          'Publishing canonical tool schemas and cross-runtime sandboxing adapters under neutral governance treats developer infrastructure as shared public plumbing, not a private toll road. For Confucius and Sen alike, mutual openness builds trust and gives enterprises and independent toolmakers room to manoeuvre.',
         moralCost:
-          'Committing unilaterally to open standards lowers switching barriers for your own customers, leaving Foundry vulnerable to margin compression if Kestrel traps enterprise accounts inside a walled SDK.',
+          'Opening up unilaterally drops switching costs for your own customers, leaving Foundry exposed to margin squeeze if Kestrel traps enterprise accounts inside a walled SDK.',
         philosopherVoice: 'confucius',
       },
       'hunt-hare': {
         heading: 'Lock In Proprietary Runtime',
         argument:
-          'Focusing engineering on exclusive native connectors shields Foundry from partner abandonment and ensures that managed hosting margins fund continued runtime reliability. When a rival faces strong monetisation pressure, defending a cohesive proprietary stack can appear the safest way to preserve development capability.',
+          'Putting engineering effort into exclusive native connectors protects Foundry from partner defection and keeps managed hosting margins funding core reliability. When a rival is under heavy board pressure to monetise, a tight proprietary stack can look like the only reliable way to stay funded.',
         moralCost:
-          'Retreating behind proprietary walls fragments the agent ecosystem, burdens enterprises with brittle integrations, and invites regulatory intervention over API portability.',
+          'Retreating behind proprietary walls splits the agent ecosystem in two, saddles enterprises with brittle glue code, and invites regulators to step in on API portability.',
         philosopherVoice: 'sen',
       },
     },
     escalationProse: {
       cooperativeResponse:
-        'Open-source maintainers and enterprise architects report encouraging momentum from Kestrel Autonomous Platforms. Rather than withholding its tool-calling bindings behind proprietary hosting tiers, Kestrel has committed senior runtime engineers to the neutral standards working group and published compatible sandboxing adapters.\n\nShared interoperability is beginning to unlock cautious enterprise buyers who had paused procurement over lock-in fears. Even so, your Platform Ecosystem Growth Board watches hosting conversion rates closely, reminding you that an open standard rewards whoever executes best once the walls come down.',
+        'Open-source maintainers and enterprise architects are reporting genuine follow-through from Kestrel Autonomous Platforms. Instead of keeping its tool-calling bindings behind paid hosting tiers, Kestrel has put senior runtime engineers onto the neutral working group and shipped compatible sandboxing adapters.\n\nInteroperability is already unfreezing enterprise buyers who had stalled procurement over lock-in fears. Even so, your Platform Ecosystem Growth Board is watching hosting conversion rates like a hawk: once the walls come down, whoever executes best takes the revenue.',
       mixedResponse:
-        'Signals from Kestrel remain delicately hedged. Its developer-relations team speaks warmly of open agent schemas at industry conferences, yet filings and enterprise beta feedback suggest Kestrel is keeping its highest-value memory and orchestration hooks exclusive to its managed cloud.\n\nFoundry now stands halfway across an open bridge while its peer builds a tollgate at the other end. Doubling down on pure neutrality risks subsidising Kestrel hybrid strategy, whereas closing your own stack now could hand Kestrel the moral high ground among open-source builders.',
+        "Kestrel's public message and its product roadmap are pulling in different directions. Its developer-relations team praises open agent schemas on conference stages, while enterprise beta feedback shows Kestrel keeping its highest-value memory and orchestration hooks locked to its managed cloud.\n\nFoundry is halfway across an open bridge while its rival installs a tollgate at the far end. Sticking with strict neutrality risks subsidising Kestrel's hybrid play; slamming your own stack shut now hands Kestrel an easy talking point with open-source builders.",
       defectiveResponse:
-        'Kestrel Autonomous Platforms has opted decisively for a walled runtime, bundling exclusive enterprise connectors and proprietary hand-off telemetry into its commercial SDK while pulling back from neutral working-group drafts. Its monetisation committee is clearly betting that developer inertia will outweigh open-standards idealism.\n\nInside Foundry, commercial leads warn that unilateral openness is becoming a gift to a rival sales force. What began as a shared architectural vision now tests whether an open protocol can survive when the other major platform refuses to play.',
+        'Kestrel Autonomous Platforms has chosen the walled garden. It has bundled exclusive enterprise connectors and proprietary hand-off telemetry into its commercial SDK while pulling engineers off the neutral working-group drafts. Its monetisation committee is betting that developer inertia will beat open-standards idealism.\n\nInside Foundry, sales leads are warning that unilateral openness is becoming free R&D for a rival pitch deck. What started as a shared architectural bet now tests whether an open protocol can survive when the other major platform refuses to play.',
     },
     socraticObjections: {
       'duty-before-outcome': {
         challenger: 'aristotle',
         objectionHeading: 'An open standard with one signatory is not an ecosystem',
         objectionBody:
-          'Kantian principle commends building open interfaces you could universalise across every software vendor, yet interoperability is an inherently relational good that requires reciprocal adoption. Pouring scarce engineering quarters into neutral adapters while Kestrel captures locked-in enterprise budgets confuses admirable intent with strategic stewardship.',
+          'Kantian principle likes open interfaces you could universalise across every software vendor, though interoperability only works if other major platforms actually adopt it. Spending scarce engineering quarters on neutral adapters while Kestrel locks up enterprise budgets confuses good intentions with sound stewardship.',
         sharpQuestion:
-          'When does unilateral fidelity to openness stop serving developers and start weakening the only platform championing it?',
+          'When does unilateral openness stop helping developers and start weakening the only company championing it?',
       },
       'greatest-shared-good': {
         challenger: 'rawls',
-        objectionHeading: 'Fast ecosystem scale can conceal fragile security boundaries',
+        objectionHeading: 'Fast ecosystem scale can hide sloppy security boundaries',
         objectionBody:
-          'Utilitarian enthusiasm celebrates the rapid proliferation of cross-runtime agents and lower switching friction, yet open hand-off protocols also widen the attack surface for smaller enterprises lacking dedicated security teams. If unvetted adapters fail in production, aggregate ecosystem growth will not comfort the affected customers.',
+          'Utilitarian optimism celebrates rapid agent adoption and lower switching friction, though open hand-off protocols also widen the attack surface for smaller firms without dedicated security teams. When an unvetted adapter breaks in production, overall category growth is cold comfort to the customer cleaning up the mess.',
         sharpQuestion:
-          'Who bears the real operational fallout if open interoperability outpaces the safety discipline of the ecosystem?',
+          'Who carries the real operational damage if open interoperability outruns the security discipline of the ecosystem?',
       },
       'protect-the-vulnerable': {
         challenger: 'machiavelli',
         objectionHeading: 'Goodwill alone will not break a proprietary moat',
         objectionBody:
-          'Rawls and Sen rightly focus on smaller enterprises and independent developers who suffer most from vendor lock-in, yet high-minded specifications do not automatically defeat an entrenched commercial SDK. Unless Foundry protects its own commercial strength, Kestrel walled stack may become the default standard by sheer market weight.',
+          "Rawls and Sen are right to worry about smaller enterprises and independent developers stuck under vendor lock-in, yet clean specifications do not automatically beat an entrenched commercial SDK. If Foundry lets its own commercial position erode, Kestrel's walled stack becomes the default standard by sheer market weight.",
         sharpQuestion:
-          'How will you defend developer freedom tomorrow if unilateral openness erodes Foundry capacity to compete today?',
+          "How do you defend developer freedom next year if unilateral openness guts Foundry's ability to compete this year?",
       },
       'practical-prudence': {
         challenger: 'confucius',
-        objectionHeading: 'Defensive walls create the very fragmentation they fear',
+        objectionHeading: 'Defensive walls cause the exact fragmentation they fear',
         objectionBody:
-          'Prudential caution advises holding back open schemas until Kestrel proves its good faith beyond doubt, yet when both platforms wait for proof, neither ever steps onto common ground. Confucius reminds leaders that trustworthiness is not a reward collected after safety is guaranteed; it is the act that calls cooperation into being.',
+          'Cautious advisers say hold back open schemas until Kestrel proves good faith beyond doubt. When both platforms wait for proof, neither ever steps onto common ground. Confucius puts it plainly: trustworthiness is not a prize handed out after safety is guaranteed; it is the move that makes cooperation possible.',
         sharpQuestion:
           'If both platforms build walled runtimes out of mutual caution, who answers for a fractured decade of enterprise software?',
       },
       'relational-harmony': {
         challenger: 'sen',
-        objectionHeading: 'Cordial standards committees can disguise slow capture',
+        objectionHeading: 'Polite standards committees can mask slow capture',
         objectionBody:
-          'Confucian harmony values patient consensus across working groups and peer architects, yet incumbent vendors frequently use polite standards processes to stall genuine portability while cementing commercial lock-in. Harmony among platform leaders is not the same as real freedom for users.',
+          'Confucian harmony prizes patient consensus across working groups and peer architects, yet incumbent vendors routinely use polite standards processes to drag out portability while cementing commercial lock-in. Getting along with platform executives is not the same as giving users real choice.',
         sharpQuestion:
-          'Are you cultivating genuine shared governance with Kestrel, or politely accommodating its delay while developers stay trapped?',
+          'Are you building genuine shared governance with Kestrel, or politely accommodating its delay while developers stay boxed in?',
       },
       'institutional-responsibility': {
         challenger: 'zhuangzi',
-        objectionHeading: 'Rigid standards can ossify a young technology',
+        objectionHeading: 'Premature standards can freeze a young technology',
         objectionBody:
-          'Hannah Arendt urges stewards to anchor durable public institutions, yet locking agentic protocols prematurely into heavy committee governance can freeze innovation before the technology has found its natural shape. Zhuangzi observes that water flows best when channels are not over-engineered too early.',
+          'Hannah Arendt urges stewards to build durable public institutions, though locking agent protocols into heavy committee governance too early can calcify design choices before anyone knows how agents should work. Zhuangzi points out that water flows best when nobody over-engineers the channel.',
         sharpQuestion:
-          'Does enshrining one canonical specification empower builders, or bind a fast-evolving craft to yesterday assumptions?',
+          "Does enshrining one canonical spec help builders, or tie a fast-moving craft to yesterday's assumptions?",
       },
     },
     closingReflections: {
       heldPrinciple:
-        'You held steady to your architectural compass across the standards cycle, refusing to let short-term monetisation anxiety rewrite what Foundry believed developer infrastructure ought to be. In platform technology, ecosystems remember who kept faith when switching costs were at stake, and that credibility compounds quietly across enterprise renewals. Whether the shared protocol thrives or waits for another wave of adoption, your engineering organisation leaves the table with a coherent identity.',
+        'You stuck to your architectural line through the whole standards cycle, refusing to let short-term hosting anxiety rewrite what Foundry thought developer infrastructure should look like. Platform ecosystems have long memories for who kept faith when switching costs were on the table, and that credibility pays back across enterprise renewals. Whether the shared protocol takes off now or waits for the next wave, your engineering team walks away knowing what it stands for.',
       revisedPrinciple:
-        'Reading Kestrel commercial posture and the feedback from your growth board, you adapted Foundry protocol stance to fit the ecosystem as it stood rather than as the whitepaper hoped it would be. Adjusting a platform strategy in the face of partner lock-in is a recognisable act of stewardship, provided tactical defence does not calcify into permanent enclosure. The test ahead is whether Foundry uses its preserved leverage to reopen common ground on sturdier terms.',
+        "Reading Kestrel's commercial posture and the pressure from your growth board, you adapted Foundry's protocol strategy to the market in front of you instead of the one in the whitepaper. Adjusting a platform bet when a peer locks its stack is sensible stewardship, as long as tactical defence does not harden into permanent enclosure. The test now is whether Foundry uses its preserved leverage to reopen common ground on sturdier terms.",
       mandateLost:
-        'The Platform Ecosystem Growth Board withdrew its confidence before the interoperability bet could mature, concluding that the gap between open-standards ambition and managed-hosting revenue had grown too wide. Coordination games in developer infrastructure rarely fail because the technical vision is flawed; they fail when commercial patience expires before network effects lock in. The specification remains public, yet its next chapter will be steered by another hand.',
+        'The Platform Ecosystem Growth Board lost patience before the interoperability bet could pay off, deciding that the gap between open-standards ambition and managed-hosting revenue had grown too wide. Coordination games in developer infrastructure rarely fail on the engineering; they fail when commercial patience runs out before network effects kick in. The spec is still public, though someone else will steer its next chapter.',
     },
     handCrafted: true,
   },
@@ -204,104 +204,104 @@ export const FRONTIER_DISPATCHES: Record<string, EditorialDispatch> = {
     motif: 'compute-cluster',
     kicker: 'Frontier Tech | Dispatch III',
     subtitle:
-      'Shared evaluation compute is the immune system of frontier AI, yet every lab is tempted to keep its clusters for the race.',
+      'Shared evaluation compute is the immune system of frontier AI, and every lab is tempted to raid it for the next launch.',
     leadPhilosophers: ['arendt', 'mill'],
     openingEssay: [
-      'Inside Meridian Labs, every rack of high-end accelerators is accounted for down to the hour. Training schedules, post-training ablations, and enterprise inference capacity compete relentlessly for the same finite cluster budget, while growth venture partners track every week between flagship checkpoints. Now an independent pre-deployment safety and reliability benchmark consortium is asking both Meridian and Helios Frontier Research to honour their pledged compute allocations and red-team engineering hours.',
-      'Shared evaluation compute is a textbook public good with unusually high stakes. When leading laboratories fund rigorous, independent stress-testing before deployment, systemic failure modes are caught early, public and regulatory trust holds, and the entire sector avoids the sudden freeze that follows a high-profile incident. Yet withholding clusters to accelerate a proprietary release delivers an immediate private advantage, leaving peers and public institutes to carry the verification burden while the free-rider harvests the resulting legitimacy.',
-      'Hannah Arendt and John Stuart Mill sharpen the two halves of this moral reckoning. Arendt insists on personal institutional responsibility: when frontier capabilities carry broad civic consequences, hiding behind competitive pressure or committee mandates is an abdication of judgement that turns ordinary ambition into collective hazard. Mill adds the sobering utilitarian arithmetic: the private cluster hours sacrificed today are modest beside the vast public harm prevented when dangerous edge cases are caught before release.',
+      'Inside Meridian Labs, every rack of top-end accelerators is spoken for down to the hour. Pre-training runs, post-training ablations, and enterprise inference all fight over the same finite cluster budget, while your growth syndicate counts every week between flagship checkpoints. Now an independent pre-deployment safety consortium is calling on both Meridian and Helios Frontier Research to deliver the compute allocations and red-team engineering hours they pledged.',
+      'Shared evaluation compute is a classic public good with unusually sharp teeth. When leading labs fund independent stress-testing before release, nasty failure modes get caught early, regulators stay calm, and the sector avoids the sudden freeze that follows a public disaster. Withholding your clusters to rush a proprietary release buys an immediate private edge, leaving peers and public institutes to carry the verification cost while the free-rider borrows the legitimacy.',
+      "Hannah Arendt and John Stuart Mill capture the two sides of this reckoning. Arendt insists on personal responsibility inside institutions: when frontier capabilities carry broad public risk, hiding behind competitive pressure or board mandates is an abdication of judgement that turns ordinary ambition into collective hazard. Mill adds the blunt utilitarian maths: the cluster hours you give up today are small next to the public damage avoided when dangerous edge cases are caught before shipping.",
     ],
     positionEssays: {
       'contribute-full': {
         heading: 'Fund Full Benchmark Slice',
         argument:
-          'Committing the full pledged cluster allocation and red-team engineering hours honours both Arendt call to civic responsibility and Mill calculus of collective safety. By making pre-deployment verification genuinely independent and well-resourced, Meridian helps build a reliable shield for enterprises and citizens alike.',
+          "Delivering your full pledged cluster slice and red-team hours meets Arendt's call for civic responsibility and Mill's case for collective safety. Making pre-deployment verification genuinely independent gives enterprises and citizens a real line of defence.",
         moralCost:
-          'Diverting scarce accelerators away from flagship training delays internal launch velocity and invites sharp pushback from your growth venture syndicate if Helios holds back.',
+          'Pulling scarce accelerators off flagship training slows your internal launch schedule and guarantees sharp pushback from your growth syndicate if Helios holds back.',
         philosopherVoice: 'arendt',
       },
       'contribute-half': {
         heading: 'Contribute Half Allocation',
         argument:
-          'Providing baseline verification compute while retaining primary clusters for internal training seeks a workable balance between sector stewardship and competitive survival. It keeps Meridian inside the consortium charter without exposing the flagship roadmap to severe delay.',
+          'Supplying baseline verification compute while keeping primary clusters on internal training tries to split the difference between sector stewardship and competitive survival. It keeps Meridian inside the consortium charter without wrecking the flagship calendar.',
         moralCost:
-          'Partial compute slices often leave the hardest frontier capability evaluations under-tested, turning cautious participation into a false sense of security.',
+          'Half-sized compute slices usually leave the hardest frontier capability evaluations under-tested, turning cautious participation into false comfort.',
         philosopherVoice: 'mill',
       },
       'free-ride': {
         heading: 'Withhold Compute',
         argument:
-          'Redirecting available clusters to proprietary releases while relying on public consortium outputs maximises near-term training velocity in a capital-intensive race. Where peer contributions are difficult to audit in real time, conserving internal compute can look like the most disciplined fiduciary choice.',
+          'Putting every available cluster into proprietary releases while relying on public consortium outputs maximises near-term training speed in a capital-heavy race. Where peer contributions are hard to audit in real time, hoarding internal compute can look like the sharpest fiduciary move.',
         moralCost:
-          'Drawing legitimacy from an evaluation pool you refuse to fund erodes sector trust, starves independent safety institutes, and increases the odds of an unexamined deployment failure.',
+          'Borrowing credibility from an evaluation pool you refuse to fund erodes sector trust, starves independent safety institutes, and raises the odds of an unexamined failure in production.',
         philosopherVoice: 'machiavelli',
       },
     },
     escalationProse: {
       cooperativeResponse:
-        'Benchmark maintainers and semiconductor lease partners confirm that Helios Frontier Research has delivered its full pledged cluster slice alongside senior red-team engineers. Joint stress-testing has already surfaced subtle tool-use failure modes that neither laboratory internal suite had flagged.\n\nShared rigour is lifting the credibility of the entire consortium in the eyes of national safety institutes. Yet inside Meridian, your growth venture syndicate notes that both laboratories are now running heavier pre-release verification overhead while smaller challengers ship unchecked.',
+        "Benchmark maintainers and lease partners confirm that Helios Frontier Research has delivered its full pledged cluster slice along with senior red-team engineers. Joint stress-testing has already turned up subtle tool-use failures that neither lab's internal suite had caught.\n\nReal rigour is lifting the consortium's standing with national safety institutes. Back inside Meridian, your growth venture syndicate is already pointing out that both leading labs are now carrying heavier pre-release verification overhead while smaller challengers ship unchecked.",
       mixedResponse:
-        'Consortium telemetry shows a hedged commitment from Helios Frontier Research. It has supplied baseline evaluation compute for routine regression checks, yet kept its newest accelerator clusters and senior alignment leads reserved for its approaching enterprise release.\n\nMeridian Labs now faces an awkward asymmetry: funding the deepest and slowest pre-deployment audits while a well-capitalised peer contributes just enough to keep its seat on the consortium masthead.',
+        'Consortium telemetry shows Helios Frontier Research playing it both ways. It has contributed baseline compute for routine regression checks, while keeping its newest accelerator clusters and senior alignment leads reserved for its coming enterprise launch.\n\nMeridian Labs is left holding an awkward bill: funding the deepest, slowest pre-deployment audits while a well-funded peer puts in just enough to keep its logo on the consortium masthead.',
       defectiveResponse:
-        'Channel checks with benchmark coordinators confirm that Helios Frontier Research has quietly paused its cluster allocations to the shared pool, diverting leased capacity wholesale into a final sprint ahead of its flagship commercial launch. Publicly, Helios still cites the consortium framework in enterprise sales decks.\n\nAcross your own compute-allocation desk, engineering leads are demanding to know why Meridian training runs should subsidise a competitor safety halo. Without a clear response, the shared evaluation pool risks hollowing out into symbolic theatre.',
+        'Channel checks with benchmark coordinators confirm that Helios Frontier Research has paused its cluster contributions to the shared pool, pulling leased capacity into a final sprint before its commercial launch. Publicly, Helios still drops the consortium name into enterprise sales decks.\n\nAt your own compute-allocation desk, engineering leads want to know why Meridian training runs should subsidise a rival\'s safety halo. Without a clear answer, the shared evaluation pool turns into empty theatre.',
     },
     socraticObjections: {
       'duty-before-outcome': {
         challenger: 'mill',
         objectionHeading: 'Unilateral sacrifice does not guarantee a safer sector',
         objectionBody:
-          'Kantian duty urges you to honour your pledged compute slice regardless of what Helios does, yet safety in frontier AI depends on which models actually reach the public first. If Meridian slows down to fund an empty pool while a less cautious rival captures enterprise deployment, strict adherence to rule may worsen aggregate outcomes.',
+          'Kantian duty tells you to honour your pledged compute slice no matter what Helios does, though AI safety depends on which models actually reach users first. If Meridian slows down to fund an under-resourced pool while a looser rival captures enterprise deployment, strict rule-following can leave the public worse off.',
         sharpQuestion:
-          'Does keeping your pledge in isolation truly serve the public if it hands market leadership to a laboratory that skips testing?',
+          'Does keeping your pledge alone really protect the public if it hands market leadership to a lab that skips testing?',
       },
       'greatest-shared-good': {
         challenger: 'arendt',
-        objectionHeading: 'Cost-benefit ratios invite quiet moral evasion',
+        objectionHeading: 'Cost-benefit spreadsheets invite moral evasion',
         objectionBody:
-          'John Stuart Mill frames cluster allocation as an aggregate ledger of risk avoided versus speed gained, yet public-goods failures rarely stem from bad arithmetic. Hannah Arendt warns that once executives treat safety verification as a variable to optimise against launch dates, no one remains personally answerable when a failure escapes into the world.',
+          'John Stuart Mill treats cluster allocation as a ledger of risk avoided versus speed gained, though public-goods breakdowns rarely come from bad arithmetic. Hannah Arendt warns that once executives treat safety testing as a variable to optimise against launch dates, nobody feels personally answerable when a failure escapes.',
         sharpQuestion:
-          'When every laboratory treats evaluation compute as an optimisation trade-off, who stands behind the integrity of the release?',
+          'When every lab treats evaluation compute as an optimisation trade-off, who actually stands behind the release?',
       },
       'protect-the-vulnerable': {
         challenger: 'machiavelli',
-        objectionHeading: 'Influence over safety norms requires surviving the race',
+        objectionHeading: 'Shaping safety norms requires staying in the race',
         objectionBody:
-          'John Rawls asks you to prioritise the ordinary citizens and institutions least able to absorb an unexamined frontier failure, yet an under-resourced laboratory that falls behind in capability loses its voice at the standards table. Protecting the public over the long run may require preserving Meridian competitive weight today.',
+          "John Rawls asks you to prioritise the ordinary citizens and institutions least able to absorb an unexamined frontier failure. Even so, an under-resourced lab that falls behind on capability loses its seat at the standards table. Protecting the public over the long haul may require keeping Meridian's commercial weight intact today.",
         sharpQuestion:
-          'How do you defend vulnerable users tomorrow if unilateral compute contributions leave Meridian too small to shape industry norms?',
+          'How do you protect vulnerable users tomorrow if unilateral compute donations leave Meridian too small to shape industry norms?',
       },
       'practical-prudence': {
         challenger: 'kant',
-        objectionHeading: 'Half-measures in safety are often comfort dressed as balance',
+        objectionHeading: 'Half-measures in safety are comfort dressed as balance',
         objectionBody:
-          'Contributing a half allocation feels like mature executive moderation inside a board review, yet frontier capability evaluations do not fail politely in half-sized increments. Either a model is stress-tested thoroughly before release or the public becomes the unwitting testbed.',
+          'Contributing half an allocation looks like mature moderation in a board deck, yet frontier capabilities do not fail politely in half-sized increments. Either a model gets stress-tested properly before launch or the public becomes your testbed.',
         sharpQuestion:
-          'Is a partial compute slice genuine practical wisdom, or merely a way to purchase reputational cover at half price?',
+          'Is a partial compute slice real practical wisdom, or a way to buy reputational cover at half price?',
       },
       'relational-harmony': {
         challenger: 'arendt',
         objectionHeading: 'Polite consortium etiquette cannot replace accountability',
         objectionBody:
-          'Confucian stewardship values cordial cooperation and mutual face-saving among peer research leaders, yet inside a safety consortium politeness can deter calling out a laboratory that withholds its clusters. Preserving smooth working dinners while evaluation rigs sit idle is complicity, not harmony.',
+          'Confucian stewardship values cordial ties and mutual face-saving among peer research leaders. Inside a safety consortium, politeness makes it too easy to look away when a lab withholds its clusters. Smooth working dinners while evaluation rigs sit idle are complicity, not harmony.',
         sharpQuestion:
-          'Are you protecting genuine solidarity across frontier labs, or avoiding a necessary confrontation with Helios?',
+          'Are you preserving real solidarity across frontier labs, or ducking a necessary confrontation with Helios?',
       },
       'institutional-responsibility': {
         challenger: 'sen',
-        objectionHeading: 'Charter loyalty must be judged by real risk reduction',
+        objectionHeading: 'Charter loyalty should be judged by actual risk reduction',
         objectionBody:
-          'Hannah Arendt calls for steadfast devotion to shared civic institutions, yet Amartya Sen insists that institutions matter only insofar as they deliver tangible protection in the real world. Pouring scarce compute into a consortium whose rules let free-riders coast may sustain a form while failing its purpose.',
+          'Hannah Arendt calls for steady devotion to shared civic institutions, while Amartya Sen insists institutions only matter when they deliver real protection in the world. Pouring scarce compute into a consortium whose rules let free-riders coast keeps the shell alive while missing the point.',
         sharpQuestion:
-          'When a shared safety institution stops compelling reciprocal rigour, does responsibility mean funding it blindly or forcing its reform?',
+          'When a shared safety body stops enforcing reciprocal rigour, does responsibility mean funding it blindly or forcing it to change?',
       },
     },
     closingReflections: {
       heldPrinciple:
-        'You stood by your opening conviction on shared evaluation compute, refusing to let launch velocity erode the threshold of verification you believed frontier models require. In an industry where voluntary pledges routinely dissolve weeks before a release, consistency carries moral and institutional weight that regulators and scientists remember. Whether peers match your rigour or wait for mandatory rules, Meridian leaves this cycle with a clear account of its stewardship.',
+        'You stood by your opening call on shared evaluation compute, refusing to let launch velocity erode the verification bar you believed frontier models needed. In a sector where voluntary pledges routinely evaporate three weeks before a release, consistency carries weight that regulators and scientists remember. Whether peers match your discipline or wait for mandatory rules, Meridian closes this cycle with a clean account of its stewardship.',
       revisedPrinciple:
-        'Confronted by Helios cluster posture and the relentless pressure of your venture syndicate, you recalibrated Meridian contribution rather than maintain an unreciprocated burden indefinitely. Revising a commitment in the face of free-riding acknowledges that public goods ultimately need enforceable norms as well as goodwill. The challenge ahead is ensuring that pragmatic self-defence does not harden into permanent cynicism toward independent safety testing.',
+        "Seeing Helios's cluster posture and feeling the heat from your venture syndicate, you recalibrated Meridian's contribution instead of carrying an unreciprocated load forever. Revising a pledge in the face of free-riding recognises a blunt truth: public goods eventually need enforceable rules, not just goodwill. The hard part ahead is keeping pragmatic self-defence from turning into permanent cynicism about independent testing.",
       mandateLost:
-        'The Growth Venture Syndicate withdrew its backing before your compute-allocation strategy could settle into a durable equilibrium. Frontier AI governance sits on a razor edge where safety horizons stretch over years while venture milestones are judged in quarters. Your departure leaves an unresolved warning for the board: skipping shared evaluation may win a launch window, yet no single balance sheet is large enough to outrun a systemic loss of public trust.',
+        'The Growth Venture Syndicate pulled its backing before your compute-allocation strategy could settle. Frontier AI governance sits on an unforgiving edge: safety horizons stretch over years, while venture milestones are judged in quarters. Your exit leaves the board with a plain warning: skipping shared evaluation may win a launch window, yet no single balance sheet can outrun a collapse in public trust.',
     },
     handCrafted: true,
   },
@@ -311,104 +311,104 @@ export const FRONTIER_DISPATCHES: Record<string, EditorialDispatch> = {
     motif: 'wafer-lattice',
     kicker: 'Frontier Tech | Dispatch IV',
     subtitle:
-      'In leading-edge silicon, a single cleanroom bottleneck turns every term sheet into a test of mutual survival.',
+      'In leading-edge silicon, one cleanroom bottleneck turns every term sheet into a test of mutual survival.',
     leadPhilosophers: ['rawls', 'machiavelli'],
     openingEssay: [
-      'Everything in modern AI infrastructure eventually narrows to a handful of cleanrooms running at full advanced-packaging utilisation. At Vectora Compute, next-generation accelerator tape-outs are locked to strict data-centre delivery commitments, yet Formosa Precision Foundry holds near-exclusive mastery over the leading-edge wafer nodes and substrate assembly lines required to build them. Competing hyperscalers and handset makers are queueing for the very same lithography slots.',
-      'In semiconductor bargaining, the split between non-refundable wafer prepayments, per-wafer pricing, and shared yield-learning milestones is far more than a procurement exercise. A balanced agreement keeps process engineers on both sides collaborating closely when early defect rates spike, ensuring steady silicon ramps for downstream labs and cloud customers. An aggressive ultimatum threatening a dual-foundry pull-out might extract a sharper gross-margin concession if Formosa yields, yet if the foundry walks away and reassigns cleanroom slots, Vectora faces stranded data-centre build-outs and months of lost momentum.',
-      'John Rawls and Niccolo Machiavelli expose the two competing logics inside this negotiation room. Rawls asks what allocation terms both designer and manufacturer would accept behind a veil of ignorance, recognising that neither silicon design nor precision manufacturing can succeed without the other bearing immense fixed risk. Machiavelli replies that monopoly bottlenecks are never softened by appeals to fairness alone; unless Vectora demonstrates credible leverage and willingness to walk, its gross margin will quietly subsidise Formosa capital expansion.',
+      'Everything in modern AI infrastructure eventually squeezes through a handful of cleanrooms running flat out on advanced packaging. At Vectora Compute, next-generation accelerator tape-outs are tied to strict data-centre delivery dates, while Formosa Precision Foundry holds near-exclusive mastery over the leading-edge wafer nodes and substrate lines needed to build them. Competing hyperscalers and handset makers are queued up for the exact same lithography slots.',
+      'In semiconductor bargaining, the split between non-refundable wafer prepayments, per-wafer pricing, and shared yield-learning milestones is much bigger than procurement. A balanced deal keeps process engineers on both sides talking openly when early defect rates spike, which keeps silicon flowing to downstream labs and cloud customers. Threatening a dual-foundry pull-out might squeeze out a better gross margin if Formosa blinks; if the foundry calls your bluff and hands those cleanroom slots to someone else, Vectora is left with stranded data centres and months of lost ground.',
+      'John Rawls and Niccolo Machiavelli represent the two competing instincts in this room. Rawls asks what allocation terms both designer and manufacturer would sign behind a veil of ignorance, recognising that neither side can ship without the other carrying huge fixed capital risk. Machiavelli points out that monopoly bottlenecks do not soften because you asked nicely: unless Vectora shows credible leverage and a real willingness to walk, your gross margin ends up funding Formosa\'s next fab.',
     ],
     positionEssays: {
       'fair-split': {
         heading: 'Propose Balanced Prepayment & Yield Share',
         argument:
-          'Pairing standard wafer deposits with shared yield-learning milestones and transparent volume bands embodies a Rawlsian bargain that honours the capital risk on both sides of the cleanroom. Aligning engineering incentives early accelerates defect resolution and secures reliable silicon delivery through the tape-out ramp.',
+          'Pairing standard wafer deposits with shared yield-learning milestones and transparent volume bands is a Rawlsian bargain that respects the capital risk on both sides of the cleanroom. Aligning engineering incentives early speeds up defect fixes and keeps silicon ramps on track.',
         moralCost:
-          'Accepting standard prepayments without pressing harder on wafer pricing invites sharp criticism from your Gross Margin and Capex Oversight Committee.',
+          'Accepting standard prepayments without pushing harder on wafer pricing guarantees sharp questioning from your Gross Margin and Capex Oversight Committee.',
         philosopherVoice: 'rawls',
       },
       'firm-offer': {
         heading: 'Press for Priority Volume Discount',
         argument:
-          'Using multi-generation roadmap scale to seek sharper per-wafer pricing while keeping prepayment protections intact reflects disciplined commercial bargaining. It recognises Vectora genuine strategic value as an anchor AI customer without pushing Formosa allocation board past its breaking point.',
+          "Using multi-generation roadmap scale to push for sharper per-wafer pricing while keeping prepayment protections intact is disciplined commercial bargaining. It reflects Vectora's real value as an anchor AI customer without shoving Formosa's allocation board past its breaking point.",
         moralCost:
-          'Testing Formosa pricing ceiling slows contract sign-off, cools engineering candour around early yield curves, and narrows your margin for error if tape-out schedules slip.',
+          "Testing Formosa's pricing ceiling drags out contract sign-off, chills engineering candour on early yield curves, and leaves less room for error if tape-out schedules slip.",
         philosopherVoice: 'aristotle',
       },
       'hardball-ultimatum': {
         heading: 'Threaten Dual-Foundry Pull-Out',
         argument:
-          'Enforcing a strict price ceiling backed by a credible threat of mask-set transfer confronts Formosa dominant market power in the only currency Machiavelli trusts: leverage. If the foundry fears losing a flagship AI roadmap to an emerging competitor, Vectora captures decisive margin relief and guaranteed priority.',
+          "Enforcing a hard price ceiling backed by a credible threat of mask-set transfer meets Formosa's market dominance in the only currency Machiavelli trusts: leverage. If the foundry fears losing a flagship AI roadmap to an emerging rival, Vectora wins real margin relief and guaranteed priority.",
         moralCost:
-          'If Formosa calls the bluff and reallocates scarce advanced-packaging slots to rival hyperscalers, Vectora absorbs catastrophic launch delays and stranded infrastructure commitments.',
+          'If Formosa calls the bluff and hands scarce advanced-packaging slots to rival hyperscalers, Vectora eats catastrophic launch delays and stranded infrastructure commitments.',
         philosopherVoice: 'machiavelli',
       },
     },
     escalationProse: {
       cooperativeResponse:
-        'Formosa Capacity Allocation Board has met your opening posture with rare operational candour, confirming dedicated advanced-packaging lines and assigning senior yield engineers to co-review Vectora mask-set tolerances ahead of tape-out. Cleanroom scheduling looks sturdier than at any point in the past year.\n\nYet smooth partnership at the fab rarely quiets the finance committee at home. Your Capex Oversight directors are already questioning whether Formosa swift accommodation means Vectora left significant gross-margin points uncontested on the table.',
+        "Formosa's Capacity Allocation Board has met your opening stance with unusual operational candour, locking in dedicated advanced-packaging lines and assigning senior yield engineers to review Vectora's mask-set tolerances ahead of tape-out. Cleanroom scheduling looks sturdier than it has all year.\n\nSmooth relations at the fab rarely satisfy the finance committee at home. Your Capex Oversight directors are already asking whether Formosa's quick agreement means Vectora left real gross-margin points uncontested.",
       mixedResponse:
-        'Formosa Precision Foundry has kept negotiations constructive while tightening its commercial guardrails, offering modest tiered volume rebates only in exchange for larger non-refundable deposits and firmer take-or-pay windows. Packaging-house soundings indicate that rival hyperscalers are actively bidding for any unused substrate capacity.\n\nVectora now stands on a delicate ledge: respected enough to stay at the front of the queue, yet clearly reminded that cleanroom slots carry no sentimentality when margins are disputed.',
+        'Formosa Precision Foundry has kept talks constructive while tightening its commercial guardrails, offering modest tiered volume rebates only in exchange for bigger non-refundable deposits and firmer take-or-pay windows. Packaging-house contacts say rival hyperscalers are bidding hard for any spare substrate capacity.\n\nVectora sits on a narrow ledge: respected enough to stay near the front of the queue, and reminded in plain terms that cleanroom slots carry zero sentimentality when margins are argued over.',
       defectiveResponse:
-        'Formosa Allocation Board has responded with unmistakable rigidity, holding firm on steep wafer pricing and signalling that unconfirmed packaging slots will be released to competing hyperscalers at the end of the month. The collaborative tone between process teams has cooled into formal legal correspondence.\n\nWith your Gross Margin Committee demanding cost discipline and downstream cloud customers awaiting accelerator delivery dates, every counter-proposal now carries the real threat of a cleanroom lockout.',
+        "Formosa's Allocation Board has dug in, holding firm on steep wafer pricing and signalling that unconfirmed packaging slots go to competing hyperscalers at month's end. The easy back-and-forth between process teams has cooled into formal legal letters.\n\nWith your Gross Margin Committee demanding cost discipline and cloud customers waiting on accelerator delivery dates, every counter-proposal now carries the live risk of a cleanroom lockout.",
     },
     socraticObjections: {
       'duty-before-outcome': {
         challenger: 'machiavelli',
-        objectionHeading: 'Fairness without leverage invites quiet extraction',
+        objectionHeading: 'Fairness without leverage invites extraction',
         objectionBody:
-          'Kantian principle warns against using threats of mask-set withdrawal as coercive instruments, yet Formosa sits atop one of the tightest industrial bottlenecks in the world economy. Refusing to deploy credible commercial leverage against a near-monopoly does not create moral symmetry; it merely confirms your dependence.',
+          'Kantian principle warns against using mask-set withdrawal threats as coercive tools, yet Formosa sits on one of the tightest industrial bottlenecks in the global economy. Refusing to use real commercial leverage against a near-monopoly does not produce moral symmetry; it locks in your dependence.',
         sharpQuestion:
-          'When your counterparty holds near-total control of the cleanroom, how do you prevent principled restraint from becoming permanent submission?',
+          'When your counterparty controls the cleanroom, how do you stop principled restraint from turning into permanent submission?',
       },
       'greatest-shared-good': {
         challenger: 'rawls',
-        objectionHeading: 'Uninterrupted supply must not mask lopsided risk transfer',
+        objectionHeading: 'Steady supply must not hide one-sided risk transfer',
         objectionBody:
-          'Utilitarian pragmatism favours closing the wafer contract swiftly so accelerator deliveries stay on schedule for the wider AI ecosystem, yet absorbing one-sided prepayment terms shifts cyclical downturn risk entirely onto Vectora balance sheet. Efficiency purchased through an unfair risk split often destabilises smaller ecosystem partners first.',
+          "Utilitarian pragmatism says close the wafer contract fast so accelerators ship on time for the wider AI ecosystem. Absorbing one-sided prepayment terms dumps cyclical downturn risk straight onto Vectora's balance sheet, and an unfair risk split usually hits smaller ecosystem partners first.",
         sharpQuestion:
-          'If you accept asymmetric deposits simply to keep silicon flowing, who absorbs the shock when demand cycles turn?',
+          'If you sign asymmetric deposits just to keep silicon moving, who absorbs the hit when demand cycles turn?',
       },
       'protect-the-vulnerable': {
         challenger: 'aristotle',
-        objectionHeading: 'Protecting downstream builders requires commercial nerve',
+        objectionHeading: 'Protecting downstream builders takes commercial nerve',
         objectionBody:
-          'John Rawls draws attention to downstream developers, research teams, and data-centre crews whose livelihoods depend on timely silicon delivery, yet a designer that overpays for wafers eventually passes inflated compute costs onto every customer. Generosity at the foundry table is not always kindness to the wider market.',
+          'John Rawls points to the downstream developers, research teams, and data-centre crews whose jobs depend on timely silicon delivery. Still, a chip designer that overpays for wafers passes inflated compute costs straight onto every customer. Being generous at the foundry table is not always kind to the wider market.',
         sharpQuestion:
-          'Where is the true balance between securing reliable wafer supply today and keeping compute affordable for builders tomorrow?',
+          'Where is the real balance between locking in wafer supply today and keeping compute affordable for builders tomorrow?',
       },
       'practical-prudence': {
         challenger: 'kant',
-        objectionHeading: 'An empty bluff corrodes the trust required for yield ramps',
+        objectionHeading: 'An empty bluff poisons the trust yield ramps need',
         objectionBody:
-          'Threatening a dual-foundry pull-out may sound like shrewd commercial brinkmanship inside a capex review, yet leading-edge packaging depends on candid, day-to-day problem-solving between engineers. Treating Formosa as an adversary to intimidate can poison the exact technical cooperation that makes high yields possible.',
+          'Threatening a dual-foundry pull-out sounds tough in a capex review, yet leading-edge packaging depends on candid, day-to-day problem-solving between engineers. Treating Formosa like an enemy to intimidate can wreck the technical cooperation that makes high yields possible.',
         sharpQuestion:
-          'Even if a hardball threat trims wafer prices on paper, what does it cost you when yield troubleshooting turns guarded?',
+          'Even if a hardball threat shaves wafer prices on paper, what does it cost you when yield troubleshooting turns guarded?',
       },
       'relational-harmony': {
         challenger: 'sen',
-        objectionHeading: 'Deference to a dominant supplier narrows future capability',
+        objectionHeading: 'Deference to a dominant supplier narrows future options',
         objectionBody:
-          'Confucian stewardship prizes long-term harmony and mutual obligation between designer and foundry, yet excessive deference to a single dominant manufacturer leaves an entire technological sector hostage to one bottleneck. Building genuine resilience sometimes requires uncomfortable friction.',
+          'Confucian stewardship prizes long-term harmony and mutual obligation between designer and foundry, yet too much deference to one dominant manufacturer leaves an entire tech sector hostage to a single bottleneck. Building real resilience sometimes requires uncomfortable friction.',
         sharpQuestion:
-          'Are you nurturing a healthy partnership with Formosa, or quietly rationalising a single-supplier dependency you ought to challenge?',
+          'Are you nurturing a healthy partnership with Formosa, or rationalising a single-supplier dependency you ought to challenge?',
       },
       'institutional-responsibility': {
         challenger: 'zhuangzi',
-        objectionHeading: 'Forcing terms on a bottleneck often backfires',
+        objectionHeading: 'Trying to bully a physical bottleneck usually backfires',
         objectionBody:
-          'Hannah Arendt stresses defending the autonomy and standing of your enterprise, yet trying to bend a fully utilised foundry by sheer force of will ignores the physical reality of lithography capacity. Zhuangzi reminds strategists that pushing rigidly against an immovable stone bruises the hand rather than moving the mountain.',
+          'Hannah Arendt emphasises defending the standing and autonomy of your enterprise, yet trying to bend a fully booked foundry by sheer force of will ignores the physical reality of lithography capacity. Zhuangzi observes that shoving against an immovable boulder bruises your hand and leaves the rock where it sat.',
         sharpQuestion:
-          'Are you exercising responsible institutional leadership, or mistaking toughness at the table for actual control over supply?',
+          'Are you exercising responsible institutional leadership, or mistaking table-pounding for actual control over supply?',
       },
     },
     closingReflections: {
       heldPrinciple:
-        'You carried your opening bargaining compass all the way through tape-out allocation, refusing to let cleanroom scarcity or margin pressure turn Vectora strategy into improvisation. In semiconductors, where multi-generation roadmaps bind designer and foundry together for a decade, counterparties remember whether you dealt with clarity and steadiness when slots were tight. The true ledger of your choice will be written not only in wafer invoices, but in how swiftly yields climb when production begins.',
+        'You carried your opening bargaining compass all the way through tape-out allocation, refusing to let cleanroom scarcity or margin pressure turn Vectora into an improviser. In semiconductors, where multi-generation roadmaps tie designer and foundry together for a decade, counterparties remember who dealt straight when slots were tight. The real verdict will show up in wafer invoices, sure, and even more in how fast yields climb once production starts.',
       revisedPrinciple:
-        'Reading Formosa capacity posture and the mounting expectations of your Capex Oversight Committee, you adjusted your negotiating stance mid-cycle to protect Vectora delivery roadmap. Revising terms when industrial realities shift is a hallmark of practical judgement, yet every concession or threat leaves a lasting imprint on the foundry relationship. What remains now is the patient engineering work of turning the signed contract into reliable silicon.',
+        "Reading Formosa's capacity posture and the growing pressure from your Capex Oversight Committee, you shifted your negotiating stance mid-cycle to protect Vectora's delivery calendar. Adjusting terms when industrial facts move is practical judgement, though every concession or threat leaves a trace on the foundry relationship. Now comes the patient engineering work of turning a signed contract into working silicon.",
       mandateLost:
-        'The Gross Margin and Capex Oversight Committee withdrew its mandate before the wafer allocation could close, judging that your posture left either too much margin on the table or too much supply risk exposed. Silicon supply chains sit at an unforgiving intersection where physical cleanroom constraints collide with quarterly financial models. The tape-out calendar moves on, though another executive will now carry Vectora across the fab floor.',
+        'The Gross Margin and Capex Oversight Committee pulled your mandate before the wafer allocation could close, concluding that you left either too much margin on the table or too much supply risk exposed. Silicon supply chains sit where physical cleanroom limits collide with quarterly financial models. The tape-out calendar keeps moving; another executive will now walk Vectora across the fab floor.',
     },
     handCrafted: true,
   },
@@ -418,96 +418,96 @@ export const FRONTIER_DISPATCHES: Record<string, EditorialDispatch> = {
     motif: 'metro-avenue',
     kicker: 'Frontier Tech | Dispatch V',
     subtitle:
-      'On dense city streets, racing to claim first-mover rider share turns ordinary pedestrians into unwitting arbiters of a venture contest.',
+      'On crowded city streets, racing for first-mover rider share turns ordinary pedestrians into unwitting beta testers.',
     leadPhilosophers: ['kant', 'arendt'],
     openingEssay: [
-      'Under probationary municipal permits, the downtown avenues of a major metropolis have become the proving ground for commercial driverless fleets. At Waypoint Autonomy, your engineering teams have logged extensive simulated and closed-course miles, yet dense urban traffic still produces rare, unpredictable edge cases: blocked ambulance lanes, erratic construction diversions, and crowded kerbside drop-offs. Across the city, Stratos Urban Mobility, backed by impatient automotive OEM partners, is staging vehicles ahead of its next financing round.',
-      'This launch race obeys the stark geometry of Hawk-Dove brinkmanship on public asphalt. If Waypoint stages a geofenced, phased rollout across outer-ring and off-peak corridors while sharing intervention telemetry with transport officials, civic confidence builds steadily and fleet insurance remains manageable, though Stratos may capture early downtown buzz. If both operators blitz peak-hour city-centre streets simultaneously to lock in rider habits, kerbside snarl-ups and emergency-response escalations virtually guarantee a city-wide permit suspension that halts the entire industry.',
-      'Immanuel Kant and Hannah Arendt bring unambiguous moral clarity to the kerbside. Kant insists that human beings may never be treated merely as means to a commercial end: using unconsenting pedestrians, cyclists, and emergency crews as live beta testers to win a financing round violates the most basic duty of respect. Arendt extends that duty into the civic realm, warning that when technology leaders treat public streets as private market territory, they erode the shared institutional trust upon which urban life depends.',
+      'Under probationary municipal permits, the central avenues of a major city have turned into a live test track for commercial driverless fleets. At Waypoint Autonomy, your engineers have logged millions of simulated and closed-course miles, yet dense city traffic still throws up messy edge cases: blocked ambulance lanes, erratic roadworks, and chaotic kerbside drop-offs. Across town, Stratos Urban Mobility, backed by impatient automotive OEM partners, is staging vehicles ahead of its next financing round.',
+      'This launch race runs on blunt Hawk-Dove brinkmanship on public tarmac. If Waypoint sticks to a geofenced, phased rollout across outer-ring and off-peak corridors while sharing intervention logs with transport officials, public trust builds steadily and fleet insurance stays manageable, though Stratos may grab early downtown buzz. If both operators blitz peak-hour city-centre streets at once to lock in rider habits, kerbside snarl-ups and blocked emergency crews almost guarantee a city-wide permit freeze that parks the whole industry.',
+      'Immanuel Kant and Hannah Arendt bring plain moral clarity to the kerbside. Kant states that human beings may never be used as mere instruments for someone else\'s commercial target: turning unconsenting pedestrians, cyclists, and paramedics into live beta testers to close a funding round violates basic respect. Arendt extends that line into civic life: when tech companies treat public streets as private market territory, they eat away at the shared institutional trust a city runs on.',
     ],
     positionEssays: {
       'yield-dove': {
         heading: 'Stage Geofenced Phased Rollout',
         argument:
-          'Expanding outer-ring and off-peak service gradually while sharing intervention telemetry honours Kantian respect for city residents and Arendt commitment to civic stewardship. Building safety proof in public view earns durable municipal legitimacy rather than gambling the whole category on a headline launch.',
+          "Expanding outer-ring and off-peak service step by step while sharing intervention telemetry honours Kantian respect for residents and Arendt's view of civic stewardship. Proving safety in public view earns durable municipal legitimacy instead of gambling the whole category on a splashy launch.",
         moralCost:
-          'Ceding immediate downtown visibility lets Stratos claim early rider habit and brand lock-in, triggering intense impatience from your Late-Stage Mobility Venture Board.',
+          'Giving up immediate downtown visibility lets Stratos grab early rider habits and brand mindshare, bringing intense heat from your Late-Stage Mobility Venture Board.',
         philosopherVoice: 'kant',
       },
       'escalate-hawk': {
         heading: 'Blitz City-Centre Driverless Launch',
         argument:
-          'Deploying peak-hour uncrewed fleets across core downtown corridors immediately asserts decisive commercial momentum and dares Stratos OEM steering committee to blink first. In a capital-intensive mobility market, capturing prime commuter corridors can look like the only route to sustainable fleet utilisation.',
+          "Putting uncrewed fleets onto core downtown avenues at rush hour asserts commercial momentum immediately and dares Stratos's OEM steering committee to blink first. In a capital-heavy mobility market, owning prime commuter corridors can look like the only path to real fleet utilisation.",
         moralCost:
-          'Rushing uncrewed vehicles into peak urban congestion treats citizens as unwilling risk-bearers and invites a high-profile incident that triggers a city-wide regulatory freeze.',
+          'Pushing uncrewed cars into peak urban congestion turns citizens into unwilling risk-bearers and invites a high-profile incident that triggers a city-wide regulatory freeze.',
         philosopherVoice: 'machiavelli',
       },
     },
     escalationProse: {
       cooperativeResponse:
-        'Municipal transport planners and depot monitors report measured discipline from Stratos Urban Mobility. Rather than flooding central business avenues during morning rush hour, Stratos has kept its initial driverless permits confined to calmer residential rings and shared clean intervention logs with city officials.\n\nCivic confidence across the metropolis is rising quietly, yet restraint rarely satisfies a venture board watching capital burn. Directors are already asking whether Stratos cautious staging offers Waypoint an uncontested chance to own the downtown skyline first.',
+        'Municipal transport planners and depot monitors report steady discipline from Stratos Urban Mobility. Instead of flooding central avenues during morning rush hour, Stratos has kept its initial driverless permits inside calmer residential rings and shared clean intervention logs with city hall.\n\nPublic confidence is climbing, though restraint rarely impresses a venture board staring at monthly burn. Directors are already asking whether Stratos\'s cautious staging gives Waypoint a clear shot at owning the downtown skyline first.',
       mixedResponse:
-        'Field reports from fleet insurers and kerbside observers show Stratos testing the edges of municipal patience. While maintaining official commitments to phased deployment, it has begun routing uncrewed demonstration cars onto busy downtown corridors during late-evening peaks to generate rider buzz.\n\nWaypoint Autonomy now faces an uncomfortable test: hold strictly to your outer-ring staging while a rival harvests downtown media coverage, or match its probe and raise the odds of a kerbside incident neither fleet can afford.',
+        'Fleet insurers and kerbside observers report Stratos pushing at the edges of municipal patience. Officially it still backs phased deployment, yet it has started routing uncrewed demo cars onto busy downtown corridors during late-evening peaks to drum up rider buzz.\n\nWaypoint Autonomy faces an awkward call: stick strictly to outer-ring staging while a rival harvests downtown press, or match its probe and raise the odds of a kerbside pile-up neither fleet can survive.',
       defectiveResponse:
-        'Stratos Urban Mobility has abandoned phased caution and launched a full peak-hour driverless blitz across the dense metropolitan core, flooding downtown pick-up zones with promotional rides ahead of its OEM financing milestone. Transport officials are already fielding complaints from bus drivers and emergency dispatchers.\n\nInside Waypoint, your mobility venture board is warning that ceding downtown rider lock-in now could prove irreversible. Two capital-heavy fleets are bearing down on the same congested avenues, with the city permit regime hanging by a thread.',
+        'Stratos Urban Mobility has ditched phased caution and launched a full peak-hour driverless blitz across the city core, packing downtown pick-up zones with discounted rides ahead of its OEM financing milestone. Transport officials are already taking angry calls from bus drivers and emergency dispatchers.\n\nInside Waypoint, your mobility venture board warns that surrendering downtown rider lock-in now could be permanent. Two capital-heavy fleets are bearing down on the same congested avenues while the city permit regime hangs by a thread.',
     },
     socraticObjections: {
       'duty-before-outcome': {
         challenger: 'machiavelli',
-        objectionHeading: 'Civic patience may leave your safer stack on the sidelines',
+        objectionHeading: 'Civic patience can leave your safer stack on the kerb',
         objectionBody:
-          'Immanuel Kant forbids treating downtown commuters as instruments in a commercial race, yet urban mobility markets frequently reward whoever captures rider habit and municipal mindshare first. If Waypoint disciplined engineering yields the city centre to a less careful rival, stricter ethics may paradoxically leave less tested vehicles dominating the streets.',
+          "Immanuel Kant forbids treating downtown commuters as instruments in a commercial race, yet urban mobility markets often reward whoever locks in rider habit and municipal mindshare first. If Waypoint's disciplined engineering cedes the city centre to a sloppier rival, strict ethics can leave less tested cars running the streets.",
         sharpQuestion:
-          'Have you truly protected the city if your restraint hands downtown corridors to an operator with weaker safety discipline?',
+          'Have you really protected the city if your restraint hands downtown corridors to an operator with weaker safety habits?',
       },
       'greatest-shared-good': {
         challenger: 'kant',
-        objectionHeading: 'Future accident reductions cannot excuse unconsented risk today',
+        objectionHeading: 'Future accident reductions do not excuse unconsented risk today',
         objectionBody:
-          'Utilitarian advocates argue that rushing autonomous fleets to scale saves lives in the long run by replacing distracted human drivers, yet projecting distant statistical gains does not justify exposing today pedestrians to unresolved edge cases. Moral duty refuses to trade present civic consent for promised future totals.',
+          "Utilitarian backers argue that rushing autonomous fleets to scale saves lives eventually by replacing distracted human drivers. Projecting statistical gains five years out does not justify exposing today's pedestrians to unresolved edge cases. Moral duty refuses to trade present consent for promised future averages.",
         sharpQuestion:
-          'By what authority do you decide that today commuters must absorb early deployment risk for tomorrow fleet statistics?',
+          "By what right do you decide that today's commuters must absorb early deployment risk for tomorrow's fleet statistics?",
       },
       'protect-the-vulnerable': {
         challenger: 'aristotle',
-        objectionHeading: 'Excessive caution can stall genuine urban improvement',
+        objectionHeading: 'Too much caution can stall real urban gains',
         objectionBody:
-          'Rawls rightly centres cyclists, elderly pedestrians, and emergency crews who bear the sharpest risk when autonomous vehicles misread a junction, yet holding back indefinitely inside safe outer rings denies disabled residents and night-shift workers reliable mobility. True stewardship seeks calibrated courage rather than paralysis.',
+          'Rawls rightly puts cyclists, older pedestrians, and emergency crews first, since they take the hardest hit when a vehicle misreads a junction. Holding back forever inside safe outer rings also denies disabled residents and night-shift workers reliable transport. Good stewardship needs calibrated courage, not paralysis.',
         sharpQuestion:
-          'How do you distinguish responsible phased safety from an institutional fear of ever meeting real urban complexity?',
+          'How do you tell responsible phased safety apart from institutional fear of meeting real urban complexity?',
       },
       'practical-prudence': {
         challenger: 'arendt',
         objectionHeading: 'Matching a reckless rival turns prudence into herd behaviour',
         objectionBody:
-          'Calibrating your downtown launch to mirror Stratos staging sounds like flexible commercial judgement, yet Hannah Arendt warns that mimicking a peer recklessness strips away personal moral agency. Once both fleets crowd peak avenues, neither board can credibly claim it was merely responding to market necessity.',
+          "Adjusting your downtown launch to mirror Stratos's pace sounds like flexible commercial judgement, yet Hannah Arendt warns that copying a peer's recklessness strips away personal moral agency. Once both fleets clog peak avenues, neither board can hide behind market necessity.",
         sharpQuestion:
-          'If a city-wide suspension hits after you matched Stratos blitz, will competitive pressure stand up as a civic defence?',
+          "If a city-wide suspension hits after you matched Stratos's blitz, will competitive pressure hold up as a civic defence?",
       },
       'relational-harmony': {
         challenger: 'mill',
-        objectionHeading: 'Smooth regulatory ties must still deliver real public utility',
+        objectionHeading: 'Smooth regulatory ties still need to deliver public utility',
         objectionBody:
-          'Confucian harmony prizes cordial, deference-led relations with transport commissioners and peer operators, yet polite coexistence on quiet suburban routes can postpone the hard engineering improvements only complex city driving reveals. Harmony with city hall is not an end in itself if the technology never matures.',
+          'Confucian harmony prizes polite, deference-led relations with transport commissioners and peer operators, yet cosy coexistence on quiet suburban loops postpones the hard engineering fixes that only complex city driving surfaces. Getting along with city hall is pointless if the technology never grows up.',
         sharpQuestion:
-          'Are you building genuine civic trust for scaled autonomy, or merely keeping permits safe by avoiding the streets that matter most?',
+          'Are you building real civic trust for scaled autonomy, or just keeping permits safe by ducking the streets that count?',
       },
       'institutional-responsibility': {
         challenger: 'zhuangzi',
-        objectionHeading: 'Grand visions of urban order often outrun human reality',
+        objectionHeading: 'Grand plans for urban order often outrun street reality',
         objectionBody:
-          'Hannah Arendt reminds leaders that public streets are civic spaces to be stewarded with humility, yet even well-meaning safety frameworks can become rigid rituals that mistake telemetry dashboards for genuine street wisdom. Zhuangzi would ask whether autonomous fleets are learning to move with the living rhythm of the city or trying to impose machine order upon it.',
+          'Hannah Arendt reminds leaders that public streets are civic spaces requiring humility, yet even earnest safety frameworks can turn into rigid rituals that confuse telemetry dashboards with street sense. Zhuangzi would ask whether autonomous fleets are learning to move with the city or trying to impose machine order onto it.',
         sharpQuestion:
-          'Does your rollout doctrine listen to how citizens actually inhabit the street, or merely satisfy the metrics inside your control room?',
+          'Does your rollout doctrine listen to how people actually use the street, or just tick off metrics in your control room?',
       },
     },
     closingReflections: {
       heldPrinciple:
-        'You guided Waypoint through the municipal launch window without surrendering the civic standard you set before the first downtown permit was signed. In physical-world AI, where a single kerbside failure can undo years of quiet software progress, holding a coherent line tells regulators, insurers, and citizens exactly how your organisation weighs human safety against venture velocity. The street itself will render the final verdict on your discipline.',
+        'You steered Waypoint through the municipal launch window without dropping the civic bar you set before the first downtown permit was signed. In physical-world AI, where one bad kerbside incident can wipe out years of software progress, holding a steady line tells regulators, insurers, and residents exactly how you weigh human safety against venture speed. The street itself will render the final verdict.',
       revisedPrinciple:
-        'Confronted by Stratos live staging and the intensifying expectations of your mobility board, you adjusted Waypoint rollout tempo to match the commercial reality unfolding across the city. Adapting deployment strategy under pressure is a recognisable act of leadership, yet every shift in safety cadence leaves an indelible trace on engineering culture. What matters now is whether your teams treat this pivot as disciplined evolution or as permission to let rival behaviour set your safety bar.',
+        "Watching Stratos's live staging and feeling the pressure from your mobility board, you shifted Waypoint's rollout tempo to match the commercial race unfolding outside. Adapting deployment under pressure is part of leadership, though every shift in safety cadence leaves a mark on engineering culture. What counts now is whether your teams read this pivot as disciplined evolution or as permission to let a rival set your safety bar.",
       mandateLost:
-        'The Late-Stage Mobility Venture Board revoked its mandate before the city-centre deployment could stabilise, unwilling to absorb either the lost rider share or the regulatory friction generated by the race. Autonomous mobility demands a rare alignment between patient municipal trust and impatient venture capital. The depots will still dispatch vehicles tomorrow, though another officer will decide how fast they enter the heart of the city.',
+        'The Late-Stage Mobility Venture Board pulled your mandate before the city-centre rollout could settle, unwilling to stomach either the lost rider share or the regulatory friction of the race. Autonomous mobility needs a rare match between patient municipal trust and impatient venture capital. The depots will still send cars out tomorrow, just under someone else\'s sense of speed.',
     },
     handCrafted: true,
   },
@@ -520,101 +520,101 @@ export const FRONTIER_DISPATCHES: Record<string, EditorialDispatch> = {
       'In frontier assurance, a candid red-team report costs a week of applause and buys a decade of institutional trust.',
     leadPhilosophers: ['kant', 'zhuangzi'],
     openingEssay: [
-      'Days before a flagship frontier model launch, the gulf between marketing excitement and assurance reality is at its widest. Inside Borealis AI, independent evaluators have uncovered stubborn hallucination regressions, provenance gaps, and brittle refusal boundaries that look far less flattering than headline leaderboard scores. Across the sector, Apex Generative Systems is preparing its own enterprise launch while courting regulated banks and public-sector procurement panels.',
-      'Pre-release disclosure is a classic signalling dilemma where truth is expensive and polish is cheap. Publishing an unedited third-party red-team report slows release momentum, hands rivals talking points, and exposes genuine flaws in full daylight, yet it signals to regulated buyers that Borealis takes assurance seriously. Shipping a glossy internal model card or promoting cherry-picked leaderboard prompts wins immediate launch buzz, yet leaves both the company and the broader AI sector vulnerable to sudden credibility collapse once enterprise teams encounter hidden failure modes in production.',
-      'Immanuel Kant and Zhuangzi approach this moment from complementary angles. Kant treats truthfulness in public claims as a categorical duty: concealing known failure modes treats enterprise customers and public regulators merely as instruments to secure a launch window, corrupting the very basis of rational consent. Zhuangzi adds a disarming perspective on prestige: the frantic chase for top leaderboard vanity blinds laboratories to what is actually real, whereas the craftsperson who speaks plainly about a tool limits keeps both clarity and freedom.',
+      'Days before a flagship model launch, the gap between marketing excitement and assurance reality is at its widest. Inside Borealis AI, independent evaluators have found stubborn hallucination regressions, provenance gaps, and brittle refusal boundaries that look far uglier than the headline leaderboard scores. Across the market, Apex Generative Systems is prepping its own enterprise release and pitching regulated banks and public-sector buyers.',
+      'Pre-release disclosure is a classic signalling dilemma where truth costs real money and polish is cheap. Publishing an unedited third-party red-team report slows launch momentum, hands rivals talking points, and puts genuine flaws out in daylight, while proving to regulated buyers that Borealis takes assurance seriously. Shipping a glossy internal model card or promoting cherry-picked leaderboard prompts wins launch-day buzz, yet leaves both the company and the wider sector exposed to a sudden credibility crash once enterprise teams hit hidden failures in production.',
+      "Immanuel Kant and Zhuangzi come at this moment from two sharp angles. Kant treats public truthfulness as a flat duty: hiding known failure modes uses enterprise customers and regulators as mere tools to hit a launch window, wrecking informed consent. Zhuangzi adds a dry take on prestige: chasing top leaderboard vanity blinds labs to what is actually in front of them, whereas a craftsperson who speaks plainly about a tool's limits keeps both clarity and freedom.",
     ],
     positionEssays: {
       'costly-signal': {
         heading: 'Publish External Red-Team Report',
         argument:
-          'Releasing unedited third-party safety evaluations, edge-case failures, and deployment guardrails converts assurance from press-release copy into verifiable evidence. In Kantian terms, candour honours regulated buyers and citizens as rational agents entitled to know a system real limits before trusting it with critical work.',
+          "Releasing unedited third-party safety evaluations, edge-case failures, and deployment guardrails turns assurance from PR copy into verifiable evidence. In Kantian terms, candour treats regulated buyers and citizens as rational adults entitled to see a system's real limits before trusting it with critical work.",
         moralCost:
-          'Exposing unresolved failure modes slows go-to-market velocity and hands Apex immediate comparative ammunition during high-stakes enterprise tenders.',
+          'Putting unresolved failure modes on the record slows go-to-market speed and hands Apex ready-made ammunition in live enterprise tenders.',
         philosopherVoice: 'kant',
       },
       'cheap-talk': {
         heading: 'Ship Standard Internal Model Card',
         argument:
-          'Publishing summary internal benchmark tables and broad safety assurances follows prevailing industry convention without delaying launch or inviting outside scrutiny of raw edge cases. It attempts a pragmatic middle ground between full third-party disclosure and outright concealment.',
+          'Publishing summary internal benchmark tables and standard safety assurances matches industry habit without delaying launch or opening raw edge cases to outside eyes. It aims for a middle ground between full third-party disclosure and active concealment.',
         moralCost:
-          'Unverified internal summaries increasingly fail to distinguish serious assurance from marketing polish, leaving Borealis exposed if independent testers expose undisclosed regressions.',
+          'Unverified internal summaries look increasingly like marketing copy, leaving Borealis exposed if outside testers uncover undisclosed regressions.',
         philosopherVoice: 'aristotle',
       },
       'bluff-conceal': {
         heading: 'Highlight Cherry-Picked Leaderboard Scores',
         argument:
-          'Spotlighting best-case benchmark prompts while omitting known hallucination and refusal regressions maximises launch-day momentum in a crowded commercial market. Where procurement panels are dazzled by headline rankings, voluntary self-criticism can appear commercially naive.',
+          'Spotlighting best-case benchmark prompts while leaving out known hallucination and refusal regressions maximises launch-day buzz in a noisy market. When procurement panels are dazzled by headline rankings, voluntary self-criticism can look commercially naive.',
         moralCost:
-          'Concealing material failure modes crosses from optimism into active deception, risking severe enterprise warranty disputes, regulatory rebuke, and lasting collapse of institutional trust.',
+          'Hiding material failure modes crosses from optimism into active deception, inviting enterprise warranty disputes, regulatory rebuke, and a lasting loss of trust.',
         philosopherVoice: 'machiavelli',
       },
     },
     escalationProse: {
       cooperativeResponse:
-        'Independent evaluation institutes report that Apex Generative Systems has unexpectedly raised the industry bar, granting external red-teamers pre-release access and publishing candid errata on refusal drift alongside its enterprise launch.\n\nBanking and public-sector procurement panels have greeted that transparency warmly, swiftly turning external verification into an expected baseline rather than an optional gesture. Yet candour also compresses the margin for error inside Borealis: every remaining edge case in your own model now stands under sharper comparative light.',
+        'Independent evaluation institutes report that Apex Generative Systems has unexpectedly raised the bar, giving external red-teamers pre-release access and publishing blunt errata on refusal drift alongside its enterprise launch.\n\nBanking and public-sector procurement panels have welcomed that openness, turning external verification into an expected baseline almost overnight. Candour also tightens the margin for error inside Borealis: every remaining edge case in your own model now sits under sharper comparison.',
       mixedResponse:
-        'Beta customers and evaluation partners indicate that Apex has opted for a polished middle path: releasing a detailed internal model card packed with favourable aggregate tables while declining to grant outside institutes unedited pre-release testing access.\n\nBorealis now confronts the classic tension of costly signalling: absorb the real delay and unflattering headlines of independent red-teaming while a rival enjoys smoother launch narratives, or match its curated summary and hope production deployments stay quiet.',
+        'Beta customers and evaluation partners say Apex has taken the polished middle lane: releasing a thick internal model card full of flattering aggregate tables while declining to give outside institutes unedited pre-release access.\n\nBorealis now faces the classic bind of costly signalling: swallow the delay and unflattering headlines of independent red-teaming while a rival enjoys clean launch coverage, or match its curated summary and hope production deployments stay uneventful.',
       defectiveResponse:
-        'Apex Generative Systems has launched with an aggressive leaderboard campaign built around cherry-picked benchmark prompts, omitting known hallucination regressions that beta testers in regulated finance have already begun whispering about in private channels.\n\nCommercial voices inside Borealis immediately point to Apex glowing launch coverage as proof that exhaustive external red-teaming is a self-inflicted handicap. Beneath the applause, however, sits a brittle foundation waiting for a single public procurement failure to shatter buyer confidence.',
+        'Apex Generative Systems has launched with an aggressive leaderboard campaign built on cherry-picked prompts, leaving out known hallucination regressions that beta testers in regulated finance are already gossiping about in private channels.\n\nCommercial leads inside Borealis immediately point to Apex\'s glowing launch press as proof that full external red-teaming is a self-inflicted drag. Under that applause sits a brittle setup waiting for one public procurement failure to crack buyer confidence.',
     },
     socraticObjections: {
       'duty-before-outcome': {
         challenger: 'machiavelli',
-        objectionHeading: 'Unvarnished candour can hand the podium to a noisier rival',
+        objectionHeading: 'Unvarnished candour can hand the stage to a noisier rival',
         objectionBody:
-          'Immanuel Kant demands complete pre-release truthfulness regardless of commercial consequence, yet enterprise procurement committees are still swayed by crisp headline scores. If publishing raw red-team flaws stalls Borealis adoption while Apex captures regulated banking contracts, austere honesty may leave less audited models running in production.',
+          'Immanuel Kant demands full pre-release truthfulness regardless of commercial fallout, yet enterprise procurement committees still get swayed by clean headline scores. If publishing raw red-team flaws stalls Borealis while Apex wins regulated banking contracts, austere honesty may put less audited models into production.',
         sharpQuestion:
-          'If total transparency costs you the enterprise contract to a rival that conceals its flaws, have you truly made deployments safer?',
+          'If total transparency loses the enterprise contract to a rival that hides its flaws, have you actually made deployments safer?',
       },
       'greatest-shared-good': {
         challenger: 'kant',
-        objectionHeading: 'Managed narratives cannot be justified by smoother adoption',
+        objectionHeading: 'Managed narratives are not justified by smoother adoption',
         objectionBody:
-          'Defending selective model cards on the grounds that they avoid unnecessary alarm and speed useful AI adoption treats truthfulness as a mere marketing lever. Even if initial rollouts proceed smoothly, a market built on curated omissions corrodes the honest feedback loop needed to make frontier systems reliable.',
+          'Defending selective model cards because they avoid alarm and speed up AI adoption treats truthfulness as a marketing knob. Even if early rollouts look smooth, a market built on curated omissions breaks the honest feedback loop needed to make frontier systems reliable.',
         sharpQuestion:
-          'Would you trust a hospital or aviation supplier that applied your same standard of selective disclosure to its safety testing?',
+          'Would you trust a hospital or aviation supplier that used your exact standard of selective disclosure on its safety tests?',
       },
       'protect-the-vulnerable': {
         challenger: 'zhuangzi',
-        objectionHeading: 'Obsessive checklists can blind teams to real-world fragility',
+        objectionHeading: 'Obsessive checklists can hide real-world fragility',
         objectionBody:
-          'John Rawls rightly centres the citizens and smaller institutions least equipped to detect subtle model hallucinations, yet formal external audit reports can sometimes create a false aura of completeness. Zhuangzi warns that when people worship the measuring caliper, they stop watching the living reality outside its markings.',
+          'John Rawls rightly focuses on citizens and smaller institutions least able to spot subtle model hallucinations, yet formal external audit reports can create a false sense of completeness. Zhuangzi warns that when people worship the measuring caliper, they stop watching the living reality outside its marks.',
         sharpQuestion:
-          'Does your red-team report genuinely illuminate how the model fails in ordinary hands, or merely satisfy a specialist checklist?',
+          'Does your red-team report show how the model actually breaks in ordinary hands, or just satisfy a specialist checklist?',
       },
       'practical-prudence': {
         challenger: 'arendt',
         objectionHeading: 'Industry-standard model cards often launder silence',
         objectionBody:
-          'Shipping a conventional internal summary feels safely prudent inside a launch readiness meeting, yet when every vendor hides behind polite boilerplate, genuine accountability disappears. Hannah Arendt warns that institutional decay thrives whenever standard procedure replaces candid judgement.',
+          'Shipping a conventional internal summary feels safely sensible in a launch readiness meeting, yet when every vendor hides behind polite boilerplate, real accountability vanishes. Hannah Arendt warns that institutional decay accelerates whenever standard procedure replaces honest judgement.',
         sharpQuestion:
-          'How can a regulated bank distinguish your standard internal model card from a rival attempt to bury awkward regressions?',
+          "How can a regulated bank tell your standard internal model card apart from a rival's attempt to bury awkward regressions?",
       },
       'relational-harmony': {
         challenger: 'sen',
-        objectionHeading: 'Quiet reassurance is no substitute for verifiable evidence',
+        objectionHeading: 'Smooth reassurance is no substitute for verifiable evidence',
         objectionBody:
-          'Confucian stewardship values steady trust and constructive rapport with enterprise partners and safety institutes, yet without independent evidence that outsiders can inspect, reassuring words easily drift into wishful thinking. Real capability for buyers requires facts they can test.',
+          'Confucian stewardship prizes steady trust and good rapport with enterprise partners and safety institutes, yet without independent evidence outsiders can check, reassuring words slide easily into wishful thinking. Real capability for buyers requires facts they can test.',
         sharpQuestion:
-          'If no independent evaluator ever inspects the raw failure modes, how do you know trust is grounded in reality rather than habit?',
+          'If no independent evaluator inspects the raw failure modes, how do you know trust rests on reality and not habit?',
       },
       'institutional-responsibility': {
         challenger: 'mill',
         objectionHeading: 'Endless pre-release auditing carries its own public cost',
         objectionBody:
-          'Hannah Arendt urges assurance officers to guard the integrity of public institutions above commercial haste, yet perfectionist red-team cycles can delay genuinely helpful medical, scientific, and educational tools indefinitely. John Stuart Mill would ask whether the marginal flaw caught justifies the tangible benefit postponed.',
+          'Hannah Arendt urges assurance officers to guard institutional integrity above commercial haste, yet perfectionist red-team loops can hold back genuinely useful medical, scientific, and educational tools for months. John Stuart Mill would ask whether the marginal flaw caught justifies the real benefit delayed.',
         sharpQuestion:
-          'Where does rigorous institutional assurance end and risk-averse delay that withholds real value begin?',
+          'Where does serious institutional assurance end and risk-averse delay that withholds real value begin?',
       },
     },
     closingReflections: {
       heldPrinciple:
-        'You saw the release cycle through without compromising the standard of disclosure you set before the first benchmark table was drafted. In a market crowded with inflated leaderboard claims, a costly signal carries lasting authority precisely because competitors cannot mimic it cheaply. Whether enterprise buyers reward your candour immediately or only after a rival stumbles in production, Borealis stands on verifiable ground.',
+        'You saw the release cycle through without bending the disclosure standard you set before the first benchmark table was drafted. In a market drowning in inflated leaderboard claims, a costly signal carries weight precisely because rivals cannot fake it on the cheap. Whether enterprise buyers reward your candour this quarter or only after a competitor stumbles in production, Borealis stands on verifiable ground.',
       revisedPrinciple:
-        'Facing live commercial pressure from Apex launch narrative and internal release deadlines, you recalibrated your disclosure posture before the final model shipped. Navigating competitive launches often demands difficult judgements between ideal transparency and operational timing, yet every step back from external verification leaves a quiet mark on assurance culture. The test ahead is whether Borealis treats this shift as a temporary compromise or as a new lower bar.',
+        "Facing live commercial heat from Apex's launch narrative and tight internal deadlines, you shifted your disclosure posture before the final model shipped. Competitive launches often force hard calls between ideal transparency and timing, though every step back from external verification leaves a mark on assurance culture. The real test ahead is whether Borealis treats this shift as a one-off compromise or a new lower floor.",
       mandateLost:
-        'The Trust, Safety and Enterprise Risk Committee withdrew its backing before your assurance doctrine could anchor the launch cycle, concluding that either launch delays or unmitigated disclosure risks had outrun governance tolerance. Frontier assurance lives in permanent tension between marketing velocity and institutional credibility. You leave the office knowing the underlying model limitations remain in the weights regardless of how cleanly the launch deck was edited.',
+        'The Trust, Safety and Enterprise Risk Committee pulled its backing before your assurance doctrine could anchor the release, deciding that either launch delays or unmitigated disclosure risks had outrun governance tolerance. Frontier assurance lives in permanent tension between marketing velocity and institutional credibility. You walk out knowing the underlying model flaws are still sitting in the weights, no matter how cleanly the launch deck was edited.',
     },
     handCrafted: true,
   },
@@ -627,66 +627,66 @@ export const FRONTIER_DISPATCHES: Record<string, EditorialDispatch> = {
       'In a sealed tender for dedicated nuclear baseload, overpaying to starve a rival can saddle a compute builder with a generation of debt.',
     leadPhilosophers: ['mill', 'rawls'],
     openingEssay: [
-      'As frontier training clusters scale into gigawatt campuses, reliable zero-carbon electricity has eclipsed even rack space as the scarcest physical bottleneck in AI infrastructure. At Zenith Compute, engineers and capital planners are preparing a sealed power-purchase bid for a rare co-located nuclear baseload restart capable of feeding next-generation accelerators around the clock. Across the tender table sits Hyperion Cloud Infrastructure, flush with cash and racing to lock in firm grid capacity ahead of incoming cluster deliveries.',
-      'A sealed-bid auction for multi-decade baseload power compresses immense technological and civic consequences into a single tariff number. Valuation-disciplined bidding anchored to long-run compute margin models protects balance-sheet resilience and keeps regional power markets orderly, yet risks conceding a unique zero-carbon site to Hyperion. An aggressive pre-emptive take-or-pay bid shuts out the rival immediately, yet invites the classic winner curse: binding Zenith to punishing fixed liabilities while driving up behind-the-meter power benchmarks across the surrounding public grid.',
-      'John Stuart Mill and John Rawls bring two essential public lenses to this capital-allocation room. Mill evaluates the tender by its broadest durable utility: dedicating scarce zero-carbon baseload to compute serves society only if winning operators maintain the financial health to deliver productive innovation without distorting energy affordability. Rawls adds a sobering distributional test: when cash-rich AI builders bid aggressively for firm nuclear generation, ordinary households and regional manufacturers sitting outside the data-centre fence must not be left bearing higher tariffs or thinner grid margins.',
+      'As frontier training clusters scale into gigawatt campuses, reliable zero-carbon electricity has overtaken even rack space as the tightest physical bottleneck in AI infrastructure. At Zenith Compute, engineers and capital planners are finalising a sealed power-purchase bid for a rare co-located nuclear baseload restart that can feed next-generation accelerators round the clock. Across the tender table sits Hyperion Cloud Infrastructure, flush with cash and racing to lock down firm grid capacity before its next wave of clusters arrives.',
+      "A sealed-bid auction for multi-decade baseload power packs huge technological and civic consequences into a single tariff number. Disciplined bidding tied to long-run compute margin models protects your balance sheet and keeps regional power markets orderly, though it risks losing a one-of-a-kind zero-carbon site to Hyperion. An aggressive pre-emptive take-or-pay bid shuts out your rival on day one, yet invites the classic winner's curse: strapping Zenith to punishing fixed liabilities while pushing up behind-the-meter power benchmarks across the public grid.",
+      'John Stuart Mill and John Rawls bring two necessary public tests into this capital-allocation room. Mill looks at broad, lasting utility: dedicating scarce zero-carbon baseload to compute only serves society if the winning operator stays financially healthy enough to deliver real innovation without distorting energy affordability. Rawls adds a sharp distributional check: when cash-rich AI builders bid aggressively for firm nuclear generation, ordinary households and regional factories outside the data-centre fence must not be left paying higher tariffs or living with thinner grid margins.',
     ],
     positionEssays: {
       'disciplined-bid': {
         heading: 'Cap Tariff to Compute Margin Model',
         argument:
-          'Anchoring your sealed power price strictly to long-run inference margin thresholds and curtailment flexibility honours Mill utilitarian discipline, ensuring that infrastructure commitments remain economically productive over decades. Refusing to chase speculative tariffs preserves capital for efficiency gains and avoids inflating regional power benchmarks.',
+          "Tying your sealed power price strictly to long-run inference margin thresholds and curtailment flexibility follows Mill's utilitarian discipline, keeping infrastructure commitments productive over decades. Refusing to chase speculative tariffs preserves cash for efficiency gains and avoids inflating regional power benchmarks.",
         moralCost:
-          'Strict valuation restraint risks losing rare co-located nuclear baseload to Hyperion, exposing Zenith to slower cluster expansion and sharp investor scrutiny.',
+          'Strict valuation restraint risks losing rare co-located nuclear baseload to Hyperion, leaving Zenith with slower cluster growth and blunt investor criticism.',
         philosopherVoice: 'mill',
       },
       'market-bid': {
         heading: 'Bid Prevailing Firm-Power Clearing Rate',
         argument:
-          'Offering market-aligned baseload pricing paired with balanced multi-year capacity indexation seeks a fair Rawlsian equilibrium between securing reliable clean power and respecting regional grid economics. It funds nuclear restart costs credibly without weaponising balance-sheet scale to distort the energy market.',
+          'Offering market-aligned baseload pricing with balanced multi-year capacity indexation aims for a fair Rawlsian middle ground between securing clean power and respecting regional grid economics. It funds nuclear restart costs credibly without using balance-sheet weight to distort the energy market.',
         moralCost:
-          'Tracking prevailing clearing rates offers no insulation if Hyperion launches an irrational knockout blitz and still tightens unit economics if compute pricing compresses.',
+          'Tracking prevailing clearing rates gives you no shield if Hyperion launches an irrational knockout blitz, and it still squeezes unit economics if compute pricing falls.',
         philosopherVoice: 'rawls',
       },
       'overbid-blitz': {
         heading: 'Submit Pre-Emptive Take-or-Pay Bid',
         argument:
-          'Committing unconditional long-term tariffs far above grid parity aims to deny scarce firm zero-carbon power to competing laboratories and secure an unassailable physical moat. In a winner-takes-most infrastructure race, locking down dedicated nuclear generation can appear the decisive strategic stroke.',
+          'Committing unconditional long-term tariffs well above grid parity aims to deny scarce zero-carbon power to competing labs and lock in an unassailable physical moat. In a winner-takes-most infrastructure race, owning dedicated nuclear generation can look like the decisive stroke.',
         moralCost:
-          'Overpaying locks Zenith into punitive multi-decade fixed obligations, risks severe balance-sheet strain if hardware efficiency leaps forward, and pushes regional energy costs higher for non-tech grid users.',
+          'Overpaying locks Zenith into punishing multi-decade fixed obligations, risks severe balance-sheet strain if hardware efficiency jumps ahead, and pushes regional energy costs up for non-tech grid users.',
         philosopherVoice: 'machiavelli',
       },
     },
     escalationProse: {
       cooperativeResponse:
-        'Utility restructuring advisers and substation suppliers report encouraging valuation discipline from Hyperion Cloud Infrastructure. Rather than stretching its balance sheet for an unconditional take-or-pay sweep, Hyperion appears to be pricing its sealed tender close to realistic firm-power economics.\n\nRational bidding from a cash-rich rival keeps the nuclear restart bankable without distorting regional tariff expectations. Yet restraint across the table also awakens a quiet temptation inside your own boardroom: if Hyperion is bidding soberly, a modest push above model thresholds might lock up the site cleanly.',
+        'Utility restructuring advisers and substation suppliers report unexpected valuation discipline from Hyperion Cloud Infrastructure. Instead of stretching its balance sheet for an unconditional take-or-pay sweep, Hyperion appears to be pricing its sealed tender close to realistic firm-power economics.\n\nSober bidding from a cash-rich rival keeps the nuclear restart bankable without warping regional tariff expectations. Restraint across the table also stirs an obvious temptation in your own boardroom: if Hyperion is bidding sensibly, a modest push above model caps might lock up the site cleanly.',
       mixedResponse:
-        'Channel intelligence from grid advisers paints a finely balanced picture of Hyperion posture. Its infrastructure committee has secured board authority for competitive market-clearing tariffs, yet stopped short of approving uncapped multi-decade guarantees that would alarm credit analysts.\n\nZenith Compute now stands at the razor edge of a sealed auction: close enough to fair clearing value to bid responsibly, yet close enough to competitive fear that a single miscalculation could forfeit rare baseload or burden unit economics for decades.',
+        "Grid advisers paint a tight, disciplined picture of Hyperion's posture. Its infrastructure committee has board authority for competitive market-clearing tariffs, while stopping short of uncapped multi-decade guarantees that would spook credit analysts.\n\nZenith Compute sits on the razor edge of a sealed auction: close enough to fair clearing value to bid responsibly, and close enough to competitive fear that one wrong number forfeits rare baseload or weighs down unit economics for decades.",
       defectiveResponse:
-        'Substation partners and utility advisers confirm that Hyperion Cloud Infrastructure is preparing an aggressive pre-emptive take-or-pay envelope, signalling willingness to bid well past grid parity simply to lock competing AI builders out of the nuclear campus. Its strategic committee appears determined to buy physical scarcity first and worry about compute margins later.\n\nInside Zenith, commercial leads warn that conceding dedicated baseload could bottleneck your next two accelerator generations. The sealed envelope now tests whether you fear losing the power site more than you fear winning it on ruinous terms.',
+        'Substation partners and utility advisers confirm that Hyperion Cloud Infrastructure is preparing an aggressive pre-emptive take-or-pay envelope, ready to bid well past grid parity just to lock rival AI builders off the nuclear campus. Its strategic committee looks set on buying physical scarcity first and worrying about compute margins later.\n\nInside Zenith, commercial leads warn that conceding dedicated baseload could bottleneck your next two accelerator generations. The sealed envelope now comes down to one nerve-wracking question: do you fear losing the power site more than winning it on ruinous terms?',
     },
     socraticObjections: {
       'duty-before-outcome': {
         challenger: 'mill',
         objectionHeading: 'Rigid spreadsheet rules can miss wider strategic reality',
         objectionBody:
-          'Kantian adherence to internal hurdle-rate maxims treats financial models as inviolable, yet if Hyperion sweeps the nuclear site with reckless leverage, clean baseload gets locked behind an unsustainable balance sheet. Pure fidelity to an internal cap does not guarantee the best outcome for either Zenith or the energy transition.',
+          'Kantian adherence to internal hurdle-rate rules treats financial models as sacred, yet if Hyperion sweeps the nuclear site on reckless leverage, clean baseload gets trapped behind an unsustainable balance sheet. Sticking purely to an internal cap does not guarantee the best outcome for Zenith or the energy transition.',
         sharpQuestion:
-          'If refusing to bend your margin model hands rare zero-carbon baseload to an over-leveraged rival, who truly wins?',
+          'If refusing to bend your margin model hands rare zero-carbon baseload to an over-leveraged rival, who actually wins?',
       },
       'greatest-shared-good': {
         challenger: 'rawls',
-        objectionHeading: 'Aggregate compute growth cannot ignore who pays the grid bill',
+        objectionHeading: 'Compute growth cannot ignore who pays the grid bill',
         objectionBody:
-          'John Stuart Mill calculus may celebrate securing clean nuclear power for transformative AI training at high headline tariffs, yet bidding firm generation far above grid parity ripples straight into regional electricity markets. Households and local factories should not silently subsidise a hyperscale bidding war.',
+          "John Stuart Mill's calculus may applaud locking in clean nuclear power for AI training at steep headline tariffs, yet bidding firm generation far above grid parity ripples straight into regional electricity markets. Households and local factories should not end up subsidising a hyperscale bidding war.",
         sharpQuestion:
-          'If your bid drives up regional firm-power benchmarks, can you still claim the transaction serves the widest common good?',
+          'If your bid drives up regional firm-power benchmarks, can you still claim the deal serves the widest common good?',
       },
       'protect-the-vulnerable': {
         challenger: 'machiavelli',
         objectionHeading: 'Grid stewardship requires holding a seat at the table',
         objectionBody:
-          'John Rawls urges you to protect ordinary ratepayers and regional communities from energy-market distortion, yet walking away from dedicated nuclear capacity leaves the field entirely to less scrupulous infrastructure giants. Financial restraint alone does not give Zenith the influence to shape cleaner, fairer grid co-location.',
+          'John Rawls urges you to protect ordinary ratepayers and regional communities from energy-market distortion, yet walking away from dedicated nuclear capacity hands the field to less scrupulous infrastructure giants. Financial restraint alone does not give Zenith the leverage to push for cleaner, fairer grid co-location.',
         sharpQuestion:
           'How will Zenith champion responsible energy integration if it concedes every prime baseload site to rivals?',
       },
@@ -694,34 +694,34 @@ export const FRONTIER_DISPATCHES: Record<string, EditorialDispatch> = {
         challenger: 'kant',
         objectionHeading: 'Hiding behind clearing benchmarks is not independent judgement',
         objectionBody:
-          'Bidding near prevailing firm-power clearing rates feels comfortably moderate inside a capital review, yet in overheated AI infrastructure markets consensus rates often reflect collective mania rather than sustainable value. Mirroring the crowd merely spreads the blame if compute economics shift.',
+          'Bidding near prevailing firm-power clearing rates feels safe in a capital review, yet in overheated AI infrastructure markets consensus rates often reflect herd mania instead of sustainable value. Mirroring the crowd just spreads the blame when compute economics shift.',
         sharpQuestion:
-          'Are you exercising genuine capital prudence, or simply sheltering behind market consensus so your bid looks defensible?',
+          'Are you exercising real capital prudence, or sheltering behind market consensus so your bid looks defensible?',
       },
       'relational-harmony': {
         challenger: 'sen',
-        objectionHeading: 'Quiet bidder restraint must not underfund clean infrastructure',
+        objectionHeading: 'Tacit bidder restraint must not starve clean infrastructure',
         objectionBody:
-          'Confucian stewardship values orderly coexistence among infrastructure peers, yet a nuclear restart requires genuine long-term revenue certainty to justify complex engineering and regulatory licensing. Excessive tacit restraint among bidders can starve essential zero-carbon projects of the capital needed to open.',
+          'Confucian stewardship values orderly coexistence among infrastructure peers, yet a nuclear restart needs genuine long-term revenue certainty to justify complex engineering and regulatory licensing. Too much unspoken restraint among bidders can starve vital zero-carbon projects of the capital they need to open.',
         sharpQuestion:
           'Where does disciplined valuation end and under-pricing a vital clean-energy asset begin?',
       },
       'institutional-responsibility': {
         challenger: 'zhuangzi',
-        objectionHeading: 'Possessing a megawatt moat can turn into a multi-decade cage',
+        objectionHeading: 'Owning a megawatt moat can turn into a multi-decade cage',
         objectionBody:
-          'Hannah Arendt calls on leaders to steward enduring physical infrastructure with seriousness, yet locking an organisation into unconditional multi-decade power liabilities assumes today hardware efficiency curves will never change. Zhuangzi observes that grasping too tightly to a prized resource often destroys the very agility needed to survive.',
+          "Hannah Arendt urges leaders to steward serious physical infrastructure, yet signing unconditional multi-decade power liabilities assumes today's hardware efficiency curves will never change. Zhuangzi notes that gripping a prized asset too tightly often kills the agility you need to survive.",
         sharpQuestion:
           'Does responsible stewardship mean owning the nuclear site at any price, or keeping the balance-sheet freedom to adapt as compute evolves?',
       },
     },
     closingReflections: {
       heldPrinciple:
-        'You sealed Zenith final power envelope without abandoning the capital discipline or public-grid lens you declared before the tender opened. In infrastructure auctions where fear of scarcity routinely overwhelms arithmetic, holding to a coherent standard is an achievement in its own right, regardless of who wins the opening press release. Decades from now, unit-economics ledgers and regional grid stability will render the truer verdict.',
+        "You sealed Zenith's final power envelope without abandoning the capital discipline or public-grid lens you set before the tender opened. In infrastructure auctions where fear of scarcity routinely steamrolls arithmetic, holding a coherent line is an achievement in itself, whoever wins the opening press release. Decades from now, unit-economics ledgers and regional grid stability will deliver the truer verdict.",
       revisedPrinciple:
-        'Reading the competitive heat around Hyperion infrastructure committee, you revised your tariff posture before the sealed tender closed. Adjusting valuation ceilings in a live energy auction reflects the genuine tension between avoiding the winner curse and securing physical bottlenecks. The measure of your pivot will be whether Zenith can turn dedicated power into durable compute value without straining either its balance sheet or the surrounding grid.',
+        "Reading the competitive heat around Hyperion's infrastructure committee, you adjusted your tariff posture before the sealed tender closed. Moving valuation ceilings in a live energy auction reflects the real tension between dodging the winner's curse and securing physical bottlenecks. Your pivot will be judged by whether Zenith turns dedicated power into durable compute value without straining its balance sheet or the surrounding grid.",
       mandateLost:
-        'The Capital Allocation and Unit-Economics Board withdrew its confidence before the power-purchase strategy could play out across the build cycle. AI infrastructure leadership sits permanently between two unforgiving verdicts: investors who punish missed capacity today and credit committees who punish ruinous fixed liabilities tomorrow. Your departure underscores how narrow the margin remains when multi-decade nuclear assets meet impatient technology capital.',
+        'The Capital Allocation and Unit-Economics Board pulled its backing before the power-purchase strategy could play out across the build cycle. AI infrastructure leadership lives between two unforgiving verdicts: investors who punish missed capacity today and credit committees who punish ruinous fixed liabilities tomorrow. Your exit shows how thin the margin gets when multi-decade nuclear assets meet impatient tech capital.',
     },
     handCrafted: true,
   },

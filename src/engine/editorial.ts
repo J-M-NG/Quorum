@@ -19,9 +19,9 @@ export const PRINCIPLE_DEFINITIONS: Record<PrincipleId, PrincipleDefinition> = {
     philosopherId: 'kant',
     tradition: 'Deontological Ethics',
     maxim:
-      'Honour universal rules and refuse to treat counterparties merely as instruments of short-term leverage.',
+      'Stick to rules that apply to everyone, and refuse to treat counterparties as disposable tools for quick leverage.',
     testQuestion:
-      'Could this conduct stand as a universal rule if every actor in the system adopted it?',
+      'Would this move still hold up if every actor in the system followed the same rule?',
     alignedCategories: ['cooperative'],
   },
   'greatest-shared-good': {
@@ -30,9 +30,9 @@ export const PRINCIPLE_DEFINITIONS: Record<PrincipleId, PrincipleDefinition> = {
     philosopherId: 'mill',
     tradition: 'Classical Utilitarianism',
     maxim:
-      'Pursue the course that yields the largest durable aggregate welfare across all affected parties.',
+      'Back the course that creates the largest lasting gain across everyone affected.',
     testQuestion:
-      'Does this move enlarge total shared surplus over the full horizon, or merely shift value onto one ledger?',
+      'Does this move grow the shared surplus over time, or just shift value onto one ledger?',
     alignedCategories: ['cooperative', 'mixed'],
   },
   'protect-the-vulnerable': {
@@ -41,9 +41,9 @@ export const PRINCIPLE_DEFINITIONS: Record<PrincipleId, PrincipleDefinition> = {
     philosopherId: 'rawls',
     tradition: 'Justice as Fairness',
     maxim:
-      'Guard the worst-off position first and refuse bargains that push exposed parties below a fair floor.',
+      'Protect the worst-off position first, and reject deals that push exposed parties below a fair floor.',
     testQuestion:
-      'Would you endorse this settlement behind a veil of ignorance without knowing which side of the table you occupy?',
+      'Would you still back this deal if you did not know which side of the table you would end up on?',
     alignedCategories: ['cooperative', 'mixed'],
   },
   'practical-prudence': {
@@ -52,9 +52,9 @@ export const PRINCIPLE_DEFINITIONS: Record<PrincipleId, PrincipleDefinition> = {
     philosopherId: 'machiavelli',
     tradition: 'Political Realism',
     maxim:
-      'Protect institutional survival and realistic leverage before offering unilateral concessions.',
+      'Secure your own survival and realistic leverage before offering unilateral concessions.',
     testQuestion:
-      'Does this move safeguard your standing against an aggressive counterparty, or expose the mandate to ruin?',
+      'Does this move protect your footing against a tough counterparty, or leave your mandate exposed?',
     alignedCategories: ['mixed', 'defective'],
   },
   'relational-harmony': {
@@ -63,9 +63,9 @@ export const PRINCIPLE_DEFINITIONS: Record<PrincipleId, PrincipleDefinition> = {
     philosopherId: 'confucius',
     tradition: 'Confucian Role Ethics',
     maxim:
-      'Sustain reciprocal trust and faithful role obligations so long-term institutional order can hold.',
+      'Keep mutual trust and role obligations intact so long-term institutional order can hold.',
     testQuestion:
-      'Does this decision strengthen mutual credibility and honour the duties owed to peers and principals?',
+      'Does this choice build mutual credibility and honour what you owe to peers and principals?',
     alignedCategories: ['cooperative', 'mixed'],
   },
   'institutional-responsibility': {
@@ -74,9 +74,9 @@ export const PRINCIPLE_DEFINITIONS: Record<PrincipleId, PrincipleDefinition> = {
     philosopherId: 'arendt',
     tradition: 'Civic Republicanism & Responsibility',
     maxim:
-      'Exercise independent public judgement rather than sheltering behind narrow mandates or procedural routine.',
+      'Use your own public judgement instead of hiding behind a narrow brief or routine procedure.',
     testQuestion:
-      'Can you defend this choice openly in the public square as your own considered judgement?',
+      'Could you stand up in public and defend this choice as your own considered judgement?',
     alignedCategories: ['cooperative'],
   },
 };
@@ -160,14 +160,14 @@ export function evaluateEditorialConsistency(
 
   let commentary: string;
   if (verdict === 'Steadfast') {
-    commentary = `Your record matched ${principle.label} (${philosopher.name}) across ${alignedChapters} of ${totalChapters} ${totalChapters === 1 ? 'chapter' : 'chapters'}, holding your line under strategic pressure.`;
+    commentary = `Your record matched ${principle.label} (${philosopher.name}) in ${alignedChapters} of ${totalChapters} ${totalChapters === 1 ? 'chapter' : 'chapters'}, holding your line under real pressure.`;
   } else if (verdict === 'Pragmatic shift') {
     commentary =
       commitment.socraticStance === 'revised'
-        ? `After facing the Socratic challenge, you revised your commitment to ${principle.label} (${philosopher.name}), aligning ${alignedChapters} of ${totalChapters} ${totalChapters === 1 ? 'chapter' : 'chapters'} with your opening maxim.`
-        : `Your actions aligned with ${principle.label} (${philosopher.name}) in ${alignedChapters} of ${totalChapters} chapters, adjusting course once the counterparty's incentives came into view.`;
+        ? `After the Socratic challenge, you revised your commitment to ${principle.label} (${philosopher.name}), matching your opening maxim in ${alignedChapters} of ${totalChapters} ${totalChapters === 1 ? 'chapter' : 'chapters'}.`
+        : `Your choices matched ${principle.label} (${philosopher.name}) in ${alignedChapters} of ${totalChapters} chapters, shifting course once the other side's incentives became clear.`;
   } else {
-    commentary = `You declared ${principle.label} (${philosopher.name}) but acted outside its aligned categories in ${totalChapters === 1 ? 'the opening chapter' : 'both chapters'}, exposing a sharp gap between stated principle and strategic conduct.`;
+    commentary = `You declared ${principle.label} (${philosopher.name}) but moved outside its aligned categories in ${totalChapters === 1 ? 'the opening chapter' : 'both chapters'}, leaving a sharp gap between stated principle and actual conduct.`;
   }
 
   return {

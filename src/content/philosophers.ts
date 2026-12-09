@@ -7,9 +7,9 @@ export const PHILOSOPHERS: Record<PhilosopherId, PhilosopherProfile> = {
     era: '384 to 322 BCE',
     tradition: 'Virtue Ethics',
     coreThesis:
-      'Ethical leadership is forged through practical wisdom (phronesis) and steady habits of character, aiming at human flourishing (eudaimonia) rather than narrow compliance or short-term gain.',
+      'Good judgement is a habit, not a checklist. Aristotle argues that practical wisdom (phronesis) comes from steady character and aiming for genuine human flourishing (eudaimonia), instead of chasing compliance or quick wins.',
     keyTension:
-      'Virtuous restraint can look like weakness when rivals reward aggressive opportunism, yet abandoning character for tactical advantage corrodes the very civic order it claims to defend.',
+      'Restraint can look like weakness when rivals reward blunt opportunism. Drop your standards for a tactical edge, though, and you start hollowing out the civic order you set out to protect.',
     signatureQuote:
       'We become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts.',
     citation: 'Nicomachean Ethics, Book II, Chapter 1 (c. 340 BCE)',
@@ -20,9 +20,9 @@ export const PHILOSOPHERS: Record<PhilosopherId, PhilosopherProfile> = {
     era: '1724 to 1804',
     tradition: 'Deontological Ethics',
     coreThesis:
-      'Moral duty rests on universal rational principles that bind every agent equally, forbidding the use of other people or institutions merely as instruments for strategic advantage.',
+      'Moral duty rests on rules that apply to everyone without exception. For Kant, you cannot treat people or institutions as disposable tools just because it helps you win an argument or close a deal.',
     keyTension:
-      'Uncompromising fidelity to duty preserves moral integrity even under pressure, but refuses to bend a rule even when a calculated exception might avert severe immediate losses.',
+      'Sticking to your duty keeps your integrity intact under pressure, even when breaking a rule once might stop a heavy immediate loss.',
     signatureQuote:
       'Act in such a way that you treat humanity, whether in your own person or in the person of any other, never merely as a means to an end, but always at the same time as an end.',
     citation: 'Groundwork of the Metaphysics of Morals (1785)',
@@ -33,9 +33,9 @@ export const PHILOSOPHERS: Record<PhilosopherId, PhilosopherProfile> = {
     era: '1806 to 1873',
     tradition: 'Classical Utilitarianism',
     coreThesis:
-      'Policies and strategic choices should be judged impartially by their net consequences for aggregate welfare, favouring durable shared surplus over partisan or parochial wins.',
+      'Judge a policy by what it actually produces for everyone affected, counted impartially. Mill favours choices that leave the whole group better off over time, instead of handing out narrow wins to insiders.',
     keyTension:
-      'Weighing outcomes across all affected stakeholders clarifies systemic trade-offs, yet pure aggregation risks sacrificing minority protections or binding norms whenever the sums appear favourable.',
+      'Adding up outcomes makes big trade-offs plain to see, but pure arithmetic can tempt you into overriding minority rights or firm norms whenever the totals look good.',
     signatureQuote:
       'Actions are right in proportion as they tend to promote happiness, wrong as they tend to produce the reverse of happiness.',
     citation: 'Utilitarianism, Chapter 2 (1861)',
@@ -46,9 +46,9 @@ export const PHILOSOPHERS: Record<PhilosopherId, PhilosopherProfile> = {
     era: '1921 to 2002',
     tradition: 'Justice as Fairness',
     coreThesis:
-      'Fair institutions are those that rational agents would endorse behind a veil of ignorance, ensuring basic liberties and arranging inequalities only to the greatest benefit of the least advantaged.',
+      'Test any system by asking whether you would design it without knowing where you would land inside it. Rawls insists on basic liberties for all, allowing inequalities only when they improve the lot of the least advantaged.',
     keyTension:
-      'Insisting on a protective floor prevents exploitative bargains, but can provoke deadlock with powerful counterparties who expect asymmetric concessions.',
+      'Holding a firm floor stops exploitative deals, though it can stall talks with stronger counterparties who expect you to give ground.',
     signatureQuote:
       'Justice is the first virtue of social institutions, as truth is of systems of thought.',
     citation: 'A Theory of Justice, Chapter 1 (1971)',
@@ -59,9 +59,9 @@ export const PHILOSOPHERS: Record<PhilosopherId, PhilosopherProfile> = {
     era: '1469 to 1527',
     tradition: 'Political Realism',
     coreThesis:
-      'Effective stewardship begins with the world as it actually operates rather than as moralists wish it to be, requiring unsentimental attention to power, survival, and credible leverage.',
+      'Start with how power actually works, not how moralists wish it worked. Machiavelli focuses on survival, credible leverage, and keeping an institution standing when rivals are ready to exploit softness.',
     keyTension:
-      'Hard-headed pragmatism shields an institution from naive exploitation, yet normalising pre-emptive defection can trigger mutual distrust and trap every actor in a harsher equilibrium.',
+      'Hard-headed realism stops you from being walked over, but if pre-emptive defection becomes your default, distrust spreads and everyone ends up trapped in a rougher game.',
     signatureQuote:
       'A ruler who wishes to maintain his power must learn how not to be good, and to use or not use that knowledge according to necessity.',
     citation: 'The Prince, Chapter XV (1532)',
@@ -72,9 +72,9 @@ export const PHILOSOPHERS: Record<PhilosopherId, PhilosopherProfile> = {
     era: '1906 to 1975',
     tradition: 'Civic Republicanism & Responsibility',
     coreThesis:
-      'Political life depends on plural public action and independent judgement, demanding that office-holders answer personally for their decisions rather than sheltering behind routine or narrow mandates.',
+      'Public life depends on people acting together and thinking for themselves. Arendt demands that office-holders answer personally for their choices instead of hiding behind procedure or a narrow brief.',
     keyTension:
-      'Speaking and acting from independent civic judgement keeps public accountability alive, yet puts the decision-maker at odds with principals who demand uncritical execution.',
+      'Speaking from independent judgement keeps public accountability honest, even when it puts you on a collision course with principals who just want obedience.',
     signatureQuote:
       'Action, as distinguished from fabrication, is never possible in isolation; to be isolated is to be deprived of the capacity to act.',
     citation: 'The Human Condition, Chapter V (1958)',
@@ -85,9 +85,9 @@ export const PHILOSOPHERS: Record<PhilosopherId, PhilosopherProfile> = {
     era: '551 to 479 BCE',
     tradition: 'Confucian Role Ethics',
     coreThesis:
-      'Stable communities rest on reciprocal trust (xin), ritual propriety (li), and the faithful fulfilment of relational duties, where moral authority grows from example rather than coercion.',
+      'Durable communities are built on mutual trust (xin), shared norms of conduct (li), and taking your role seriously. In Confucian thought, real authority comes from setting an example, not from forcing compliance.',
     keyTension:
-      'Honouring role obligations and reciprocity sustains long-term partnerships, yet faces acute strain when a counterparty treats restraint as an invitation to extract unilateral concessions.',
+      'Honouring your obligations keeps partnerships alive for the long haul, but it comes under heavy strain when the other side treats your restraint as a free pass to take more.',
     signatureQuote:
       'Do not impose on others what you yourself do not desire.',
     citation: 'Analects, 15.24 (c. 5th century BCE)',
@@ -98,9 +98,9 @@ export const PHILOSOPHERS: Record<PhilosopherId, PhilosopherProfile> = {
     era: 'c. 369 to 286 BCE',
     tradition: 'Daoist Perspectivism',
     coreThesis:
-      'Every rigid framework reflects a partial vantage point; wise conduct recognises shifting contexts, avoids brittle dogma, and adapts fluidly to the grain of unfolding circumstances.',
+      'Every fixed framework only sees part of the picture. Zhuangzi values staying alert to changing conditions, dropping brittle dogma, and moving with the grain of events as they unfold.',
     keyTension:
-      'Perspective-shifting agility exposes blind spots in fixed doctrines, yet excessive detachment can blur into opportunism when counterparties need dependable commitments.',
+      'Shifting perspective catches blind spots that rigid doctrines miss. Push detachment too far, however, and it starts to look like opportunism to partners who need to know where you stand.',
     signatureQuote:
       'A path is made by walking on it; things are what they are called.',
     citation: 'Zhuangzi, Chapter 2, Qiwulun (c. 4th century BCE)',
@@ -111,9 +111,9 @@ export const PHILOSOPHERS: Record<PhilosopherId, PhilosopherProfile> = {
     era: 'b. 1933',
     tradition: 'Capabilities & Comparative Justice',
     coreThesis:
-      'Rather than waiting for a single perfect blueprint, practical justice advances through public reasoning and comparative reforms that expand the real freedoms people have to lead lives they value.',
+      'Do not wait around for a single perfect blueprint of justice. Sen focuses on open public debate and practical reforms that expand the real freedoms people have to live lives they actually value.',
     keyTension:
-      'Comparative, pluralist reasoning accommodates competing values without paralysis, yet can frustrate actors seeking a single decisive rule to settle high-stakes disputes.',
+      'Comparing real options lets competing values coexist without gridlock, though it can frustrate people who want one clean rule to settle a high-stakes fight.',
     signatureQuote:
       'Justice cannot be indifferent to the lives that people can actually live.',
     citation: 'The Idea of Justice, Introduction (2009)',

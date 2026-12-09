@@ -66,22 +66,22 @@ function buildPositionEssays(
     if (category === 'cooperative') {
       essays[actionId] = {
         heading: copy.label,
-        argument: `Choosing to ${trimmedDescription.charAt(0).toLowerCase()}${trimmedDescription.slice(1)} treats shared norms as a durable foundation rather than a temporary tactic. If ${scenario.counterpartyName} reciprocates, both sides preserve collective stability and strengthen institutional trust across ${scenario.domainLabel.toLowerCase()}.`,
-        moralCost: `Unilateral restraint exposes you to exploitation if ${scenario.counterpartyName} defects, testing the patience of your ${scenario.playerPrincipalLabel}.`,
+        argument: `Choosing to ${trimmedDescription.charAt(0).toLowerCase()}${trimmedDescription.slice(1)} treats shared rules as something worth keeping, not a disposable ploy. If ${scenario.counterpartyName} matches that restraint, both sides protect stability and build real trust across ${scenario.domainLabel.toLowerCase()}.`,
+        moralCost: `Holding back on your own leaves you open to exploitation if ${scenario.counterpartyName} defects, which will test the patience of your ${scenario.playerPrincipalLabel}.`,
         philosopherVoice: leadPhilosophers[0],
       };
     } else if (category === 'defective') {
       essays[actionId] = {
         heading: copy.label,
-        argument: `Moving decisively to ${trimmedDescription.charAt(0).toLowerCase()}${trimmedDescription.slice(1)} prioritises immediate strategic leverage under live institutional pressure. It refuses to leave your side exposed if ${scenario.counterpartyName} acts purely on self-interest.`,
-        moralCost: `Aggressive unilateralism risks triggering mutual retaliation, eroding shared legitimacy, and transferring systemic costs onto wider stakeholders.`,
+        argument: `Moving fast to ${trimmedDescription.charAt(0).toLowerCase()}${trimmedDescription.slice(1)} puts immediate leverage first under real institutional pressure. It ensures your side is not left flat-footed if ${scenario.counterpartyName} looks out only for itself.`,
+        moralCost: `Going it alone invites retaliation, damages shared credibility, and pushes the fallout onto wider stakeholders.`,
         philosopherVoice: 'machiavelli',
       };
     } else {
       essays[actionId] = {
         heading: copy.label,
-        argument: `Opting to ${trimmedDescription.charAt(0).toLowerCase()}${trimmedDescription.slice(1)} seeks a calibrated middle ground between full mutual commitment and open breakdown. It preserves tactical flexibility while testing whether ${scenario.counterpartyName} is prepared to meet halfway.`,
-        moralCost: `A hedged posture can be read as hesitation by your ${scenario.playerPrincipalLabel} while still falling short of the trust required for lasting settlement.`,
+        argument: `Opting to ${trimmedDescription.charAt(0).toLowerCase()}${trimmedDescription.slice(1)} tries to find workable middle ground between full commitment and an open rift. It keeps your options open while testing whether ${scenario.counterpartyName} will actually meet you halfway.`,
+        moralCost: `A hedged move can look like indecision to your ${scenario.playerPrincipalLabel}, while still falling short of the trust needed for a lasting deal.`,
         philosopherVoice: leadPhilosophers[1],
       };
     }
@@ -96,39 +96,39 @@ function buildSocraticObjections(
   return {
     'duty-before-outcome': {
       challenger: 'machiavelli',
-      objectionHeading: 'Steadfast rules do not bind a rival who ignores them',
-      objectionBody: `Holding to an unyielding maxim in ${scenario.title} honours moral consistency, yet ${scenario.counterpartyName} answers to its own ${scenario.opponentPrincipalLabel} rather than your code. When strict duty invites unilateral loss, principled restraint can quietly surrender the field.`,
-      sharpQuestion: `What authority survives in a rule if your ${scenario.playerPrincipalLabel} pays the full cost of ${scenario.counterpartyName} breaking it?`,
+      objectionHeading: 'Firm rules do not bind a rival who ignores them',
+      objectionBody: `Sticking to an unbending rule in ${scenario.title} keeps your own hands clean, but ${scenario.counterpartyName} answers to its own ${scenario.opponentPrincipalLabel}, not to your code. When strict duty hands a rival an easy win, restraint can simply give away the field.`,
+      sharpQuestion: `What good is a rule if your ${scenario.playerPrincipalLabel} pays the entire bill while ${scenario.counterpartyName} breaks it?`,
     },
     'greatest-shared-good': {
       challenger: 'kant',
-      objectionHeading: 'Aggregate welfare can mask unfair trade-offs',
-      objectionBody: `Weighing ${scenario.title} strictly by total shared benefit risks treating binding commitments as negotiable inputs whenever forecasts shift. Even an appealing collective projection loses moral force if it rests on shortcuts that stakeholders never consented to accept.`,
-      sharpQuestion: `Are you genuinely safeguarding the widest public good, or using projected totals to justify a compromise of principle?`,
+      objectionHeading: 'Big totals can hide unfair trade-offs',
+      objectionBody: `Judging ${scenario.title} purely by total combined benefit turns firm commitments into bargaining chips the moment a forecast shifts. Even an impressive collective number rings hollow if it relies on shortcuts that stakeholders never agreed to.`,
+      sharpQuestion: `Are you genuinely protecting the wider public good, or using projected totals to excuse a broken promise?`,
     },
     'protect-the-vulnerable': {
       challenger: 'aristotle',
-      objectionHeading: 'Protection without strategic durability fades quickly',
-      objectionBody: `Placing the most exposed stakeholders at the centre of ${scenario.title} reflects genuine moral seriousness, yet institutions cannot shield anyone once their own standing erodes. Practical wisdom asks how your protective stance endures if ${scenario.counterpartyName} presses an advantage.`,
-      sharpQuestion: `How will you protect the most vulnerable participants tomorrow if your stance weakens your capacity to govern today?`,
+      objectionHeading: 'Protection fades fast if you lose your footing',
+      objectionBody: `Putting the most exposed stakeholders first in ${scenario.title} shows real seriousness, but an institution cannot shield anyone once its own authority gives way. Practical judgement asks whether your stance can survive if ${scenario.counterpartyName} presses its advantage.`,
+      sharpQuestion: `How will you protect the most vulnerable tomorrow if today's stance strips away your capacity to govern?`,
     },
     'practical-prudence': {
       challenger: 'arendt',
-      objectionHeading: 'Pragmatism easily slides into quiet evasion',
-      objectionBody: `Calibrated flexibility sounds sensible amid the pressures of ${scenario.title}, yet institutional norms rarely collapse through grand defiance; they erode through small, reasonable-sounding accommodations. Calling every concession prudent can obscure the exact moment a standard was abandoned.`,
+      objectionHeading: 'Pragmatism can easily slip into evasion',
+      objectionBody: `Staying flexible sounds sensible amid the pressures of ${scenario.title}. In practice, norms rarely fall to a dramatic stand; they wear down through small, reasonable-sounding compromises. Calling every concession prudent makes it hard to tell when a standard was actually dropped.`,
       sharpQuestion: `Where does measured judgement end and convenient accommodation of ${scenario.counterpartyName} begin?`,
     },
     'relational-harmony': {
       challenger: 'sen',
-      objectionHeading: 'Cordial alignment is not the same as real fairness',
-      objectionBody: `Preserving smooth relations with ${scenario.counterpartyName} lowers immediate friction, yet polite equilibrium between two powerful institutions can leave wider public needs unaddressed. True capability demands examining whether harmony delivers tangible improvements on the ground.`,
-      sharpQuestion: `If harmony with ${scenario.counterpartyName} postpones necessary reform, whose interests are truly being served?`,
+      objectionHeading: 'Polite alignment is not the same as fairness',
+      objectionBody: `Keeping relations smooth with ${scenario.counterpartyName} cuts down immediate friction, but a cosy truce between two strong institutions can leave wider public needs untouched. Real progress means checking whether harmony actually improves things on the ground.`,
+      sharpQuestion: `If staying cordial with ${scenario.counterpartyName} delays needed reform, who is really benefiting?`,
     },
     'institutional-responsibility': {
       challenger: 'zhuangzi',
-      objectionHeading: 'Rigid guardianship can mistake control for stewardship',
-      objectionBody: `Defending the formal charter of your office in ${scenario.title} reflects admirable seriousness, yet institutions exist to serve living communities rather than their own permanence. Clinging tightly to yesterday framework can prevent the adaptation required by shifting realities.`,
-      sharpQuestion: `Are you protecting a living public trust, or defending institutional pride long after the landscape has moved?`,
+      objectionHeading: 'Strict guardianship can confuse control with stewardship',
+      objectionBody: `Defending the formal remit of your office in ${scenario.title} shows discipline, but institutions exist to serve living communities, not to preserve themselves. Clinging to yesterday's playbook can block the adaptation new realities demand.`,
+      sharpQuestion: `Are you defending a living public trust, or protecting institutional pride long after the ground has shifted?`,
     },
   };
 }
@@ -144,24 +144,24 @@ function buildFallbackDispatch(scenario: ScenarioConfig): EditorialDispatch {
     scenarioId: scenario.id,
     motif,
     kicker: `${scenario.domainLabel} | Editorial Dispatch`,
-    subtitle: `${scenario.playerRole} weighs shared order against strategic self-defence opposite ${scenario.counterpartyName}.`,
+    subtitle: `${scenario.playerRole} weighs shared rules against self-defence opposite ${scenario.counterpartyName}.`,
     leadPhilosophers,
     openingEssay: [
-      `${scenario.framing} Seated as ${scenario.playerRole}, you face a decision whose consequences will outlast the immediate review cycle of your ${scenario.playerPrincipalLabel}.`,
-      `Across the table stands ${scenario.counterpartyName}, described in public briefings as a ${scenario.counterpartyPublicBrief.charAt(0).toLowerCase()}${scenario.counterpartyPublicBrief.slice(1)} Its leadership reports to the ${scenario.opponentPrincipalLabel}, creating an asymmetric contest of horizons where every visible move reshapes trust across the wider system.`,
-      `Beneath the mechanics of ${archetype.name} lies a deeper philosophical tension framed by ${firstPhilosopher} and ${secondPhilosopher}. One asks what enduring standard of fairness or stewardship should govern the settlement; the other presses for clear-eyed accountability to real-world consequences when counterparties face competing pressures of their own.`,
+      `${scenario.framing} As ${scenario.playerRole}, you are making a call whose consequences will outlast the next review cycle of your ${scenario.playerPrincipalLabel}.`,
+      `Across the table sits ${scenario.counterpartyName}, described in public briefings as a ${scenario.counterpartyPublicBrief.charAt(0).toLowerCase()}${scenario.counterpartyPublicBrief.slice(1)} Its leadership reports to the ${scenario.opponentPrincipalLabel}, which creates an uneven clash of timelines where every visible move shifts trust across the system.`,
+      `Behind the structure of ${archetype.name} sits an older argument between ${firstPhilosopher} and ${secondPhilosopher}. One asks what lasting standard of fairness or stewardship should anchor the deal; the other insists on facing real-world consequences when the other side has its own pressures to answer.`,
     ],
     positionEssays: buildPositionEssays(scenario, leadPhilosophers),
     escalationProse: {
-      cooperativeResponse: `${scenario.counterpartyName} has answered with visible restraint, signalling willingness to honour shared rules even under scrutiny from its ${scenario.opponentPrincipalLabel}. Early stability across the corridor suggests that mutual discipline remains achievable if both offices stay steady.\n\nYet calm rarely eliminates internal pressure. Your ${scenario.playerPrincipalLabel} continues to measure near-term returns closely, reminding you that cooperative order survives only while leaders can defend its value at home.`,
-      mixedResponse: `Signals from ${scenario.counterpartyName} remain carefully hedged, blending constructive public language with selective safeguards aimed at appeasing its ${scenario.opponentPrincipalLabel}. Neither open breakdown nor full alignment has settled the room.\n\nThat ambiguity leaves you on a narrow ridge: committing further without verification invites unilateral exposure, whereas retaliating prematurely could extinguish a settlement that is still within reach.`,
-      defectiveResponse: `${scenario.counterpartyName} has moved sharply toward unilateral advantage, prioritising near-term leverage under mounting pressure from its ${scenario.opponentPrincipalLabel}. Whatever informal understanding held at the start of ${scenario.title} is now under severe strain.\n\nInside your own organisation, calls to respond in kind are growing louder by the hour. The choice before you is no longer theoretical: it is whether your stated principle can withstand live escalation without losing your mandate.`,
+      cooperativeResponse: `${scenario.counterpartyName} has answered with clear restraint, showing it is prepared to honour shared rules even under scrutiny from its ${scenario.opponentPrincipalLabel}. That early calm suggests mutual discipline is still within reach if both sides hold steady.\n\nCalm outside rarely stops pressure inside, though. Your ${scenario.playerPrincipalLabel} is still watching short-term returns closely, a reminder that cooperation only survives while leaders can justify it at home.`,
+      mixedResponse: `${scenario.counterpartyName} is hedging its bets, pairing constructive public remarks with selective safeguards meant to keep its ${scenario.opponentPrincipalLabel} satisfied. Neither open breakdown nor genuine alignment has taken hold.\n\nThat leaves you in a tight spot: pushing further without proof invites unilateral exposure, while hitting back too early could wreck a deal that is still salvageable.`,
+      defectiveResponse: `${scenario.counterpartyName} has broken towards unilateral advantage, chasing immediate leverage under growing pressure from its ${scenario.opponentPrincipalLabel}. Whatever informal understanding held at the start of ${scenario.title} is now cracking fast.\n\nInside your own organisation, demands to hit back in kind are getting louder by the hour. This is no longer an abstract debate: can your stated principle survive live escalation without costing you your mandate?`,
     },
     socraticObjections: buildSocraticObjections(scenario),
     closingReflections: {
-      heldPrinciple: `You carried your opening commitment through the full arc of ${scenario.title}, refusing to let pressure from ${scenario.counterpartyName} rewrite the standard you set at the outset. In high-stakes governance, consistency creates a legible record that outlasts any single cycle, even when the immediate ledger feels unforgiving.`,
-      revisedPrinciple: `Confronted by shifting evidence and live pressure from ${scenario.counterpartyName}, you revised your initial posture rather than let an untested commitment collide with reality. Reassessment under uncertainty can be a mark of mature judgement, provided the institution remembers why it moved and what boundaries still hold.`,
-      mandateLost: `Your ${scenario.playerPrincipalLabel} withdrew its backing before the full consequences of your stance in ${scenario.title} could mature. Strategic ethics is always tested against institutional patience, and even a coherent diagnosis cannot govern once the mandate to act has expired.`,
+      heldPrinciple: `You carried your opening commitment all the way through ${scenario.title}, refusing to let pressure from ${scenario.counterpartyName} rewrite the standard you set at the start. In high-stakes governance, consistency leaves a clear record that outlasts any single cycle, even when the immediate numbers sting.`,
+      revisedPrinciple: `Faced with new evidence and live pressure from ${scenario.counterpartyName}, you changed course instead of letting an untested commitment collide with reality. Adjusting under uncertainty can be a sign of sound judgement, as long as the organisation remembers why it moved and which lines still hold.`,
+      mandateLost: `Your ${scenario.playerPrincipalLabel} pulled its backing before the full results of your stance in ${scenario.title} could play out. Ethics in practice is always tested against institutional patience, and even a sound plan stops mattering once you lose the mandate to carry it out.`,
     },
     handCrafted: false,
   };
