@@ -5,96 +5,96 @@ export const POLICY_DISPATCHES: Record<string, EditorialDispatch> = {
     scenarioId: 'policy-carbon-tariff',
     motif: 'carbon-border',
     kicker: 'Public Policy | Dispatch I',
-    subtitle: 'When a climate border levy must prove it is an instrument of decarbonisation rather than a tariff in green livery.',
+    subtitle: 'Prove this border tax is about cutting carbon, not dressing up protectionism in green paint.',
     leadPhilosophers: ['kant', 'sen'],
     openingEssay: [
-      'Across the customs desks of two major manufacturing blocs, industrial decarbonisation has entered its most politically treacherous phase. Domestic steelworks and chemical complexes have absorbed years of rising emissions-trading costs, and every parliamentary trade debate now carries an urgent demand to shield local plants from cheaper, higher-carbon imports. Yet as Director-General for Trade and Industrial Policy, you know that the border mechanism sitting on your desk is as much a diplomatic instrument as an environmental one.',
-      'Mutual recognition of audited domestic carbon pricing with the Continental Trade Directorate would keep cross-border supply chains open while preserving credible incentives to cut industrial emissions. Unilateral border surcharges, by contrast, offer immediate political relief to steelmaking constituencies and satisfy an impatient Industrial Competitiveness Cabinet Committee, yet they risk triggering retaliatory customs adjustments that fragment regional trade and slow the diffusion of cleaner industrial technology.',
-      'Immanuel Kant and Amartya Sen illuminate the twin pressures behind this trade stand-off. Kant demands that any border rule be one you could universalise across sovereign trading partners without hypocrisy, refusing to dress protectionist advantage in the language of climate duty. Sen presses beyond formal symmetry to examine real-world consequences for human capability: a carbon regime succeeds only if it genuinely lowers emissions while protecting livelihoods and industrial transition across both blocs.',
+      'Home-grown steelworks and chemical plants have paid rising carbon bills for years. Now MPs want you to stop cheaper, dirtier imports from undercutting local factories. As trade chief, you have a border tax sitting on your desk, and it is half climate tool, half diplomatic trap.',
+      'You have two clear options. Accept checked carbon prices from the Continental Trade Directorate, and trade keeps flowing while climate rules hold. Slap a solo tax on heavy imports, and you calm angry steel towns and impatient ministers. The risk is obvious: a tit-for-tat trade fight that slows down green tech.',
+      'Immanuel Kant and Amartya Sen pull in different directions here. Kant asks a simple test: would you accept this exact border rule if every partner used it on you? Sen cares more about real lives. A climate rule only works if it cuts carbon without wrecking livelihoods on either side of the border.',
     ],
     positionEssays: {
       cooperate: {
-        heading: 'Recognise Verified Carbon Equivalence',
+        heading: 'Accept Checked Carbon Rules',
         argument:
-          'Granting reciprocal border exemptions where audited domestic pricing meets agreed baselines treats climate policy as a universalisable rule rather than a disguised trade weapon. Under Kantian discipline, mutual recognition sustains open commerce while keeping both blocs accountable to transparent emissions verification.',
+          'Waiving the border tax when a partner proves real carbon pricing keeps climate policy honest. In Kant\'s terms, you set a fair rule both sides can live with, so trade stays open and carbon checks still bite.',
         moralCost:
-          'Extending equivalence leaves domestic steel and chemical producers exposed if the Continental Trade Directorate quietly tolerates generous free allowances at home, drawing fierce fire from your cabinet committee.',
+          'If the Continental Directorate hands out free carbon passes behind closed doors, your local steelworks take the hit and ministers will blame you.',
         philosopherVoice: 'kant',
       },
       defect: {
-        heading: 'Impose Unilateral Border Surcharges',
+        heading: 'Impose a Solo Border Tax',
         argument:
-          'Levying protective customs adjustments on heavy-industry imports acknowledges the political reality that domestic decarbonisation collapses if voters watch local mills close while rivals export freely. Framed through Sen\'s attention to tangible livelihoods, defending domestic plant utilisation preserves the industrial base required for a durable green transition.',
+          'Taxing heavy imports faces a plain political fact: voters will drop climate action if local mills close while foreign rivals dodge the bill. For Sen, keeping factories running protects real jobs while industry cleans up.',
         moralCost:
-          'Acting unilaterally invites immediate retaliatory safeguards from the Continental Parliamentary Trade Council, turning climate alignment into a tit-for-tat tariff spiral that raises costs for downstream manufacturers and households.',
+          'Going it alone invites quick payback from the Continental Trade Council, turning climate policy into a tariff war that raises prices for everyone.',
         philosopherVoice: 'sen',
       },
     },
     escalationProse: {
       cooperativeResponse:
-        'Technical customs delegations from the Continental Trade Directorate have tabled a verifiable emissions-equivalence ledger, pairing gradual phase-outs of free industrial allowances with reciprocal border relief for certified producers. Trade associations across both blocs report cautious optimism that heavy manufacturing can decarbonise without fractured supply lines.\n\nYet diplomatic symmetry seldom quiets domestic chambers for long. Members of your Industrial Competitiveness Cabinet Committee are already asking whether reciprocal exemptions leave domestic furnaces too exposed during the next cyclical downturn in global steel demand.',
+        'Talks with the Continental Trade Directorate have brought a shared carbon log onto the table. They offer to phase out free factory passes if you waive border taxes for certified firms. Industry groups on both sides sound relieved.\n\nGood diplomacy rarely buys patience at home. Your cabinet committee already worries that waivers will leave local furnaces exposed when steel prices dip.',
       mixedResponse:
-        'Signals from the Continental customs union remain finely hedged. While its trade commissioners publicly endorse mutual carbon recognition in multilateral forums, customs impact papers reveal new administrative verification hurdles that slow clearance for foreign chemical shipments without formally imposing a headline surcharge.\n\nThat grey zone places your directorate in an exacting bind: formal cooperation remains intact on paper, yet domestic manufacturers feel the quiet friction of asymmetric enforcement at every border post.',
+        'The Continental customs union is sending mixed signals. Its leaders praise shared carbon rules in speeches, while its border teams add slow paperwork that holds up your chemical exports without naming a new tax.\n\nYour team is stuck in the middle. Cooperation looks fine on paper, while your factories face lopsided delays at the port.',
       defectiveResponse:
-        'The Continental Trade Directorate has moved first, enacting unilateral border adjustments on imported steel and basic chemicals under intense pressure from its parliamentary climate caucus and regional plant lobbies. Exporters in your own industrial heartlands are already reporting delayed consignments and sudden margin compression.\n\nInside Whitehall, cabinet ministers are demanding swift retaliatory tariffs before factory utilisation drops further. What opened as a question of shared climate architecture has hardened into a test of sovereign nerve.',
+        'The Continental Trade Directorate struck first. Under pressure from its own plant lobbies, it put a solo border tax on imported steel and chemicals. Your exporters already report stuck shipments and shrinking margins.\n\nBack in Whitehall, ministers want payback tariffs before output falls further. Talks about shared climate rules have turned into a test of nerve.',
     },
     socraticObjections: {
       'duty-before-outcome': {
         challenger: 'sen',
-        objectionHeading: 'Formal symmetry can blind policy to uneven industrial pain',
+        objectionHeading: 'A neat rule can still hurt struggling towns',
         objectionBody:
-          'Immanuel Kant asks you to uphold a clean universal trade rule regardless of domestic fallout, yet carbon pricing rules never land evenly across regions. If strict adherence to reciprocal equivalence accelerates plant closures in vulnerable steel towns before alternative employment exists, moral purity may erode the very social consent climate policy requires.',
+          'Kant wants one clean rule for everyone, no matter the local fallout. Carbon costs never land evenly, though, and closing steelworks before new jobs arrive can turn voters against climate action for good.',
         sharpQuestion:
-          'What remains of a universal climate rule if the communities asked to bear its transitional cost turn against decarbonisation altogether?',
+          'What is a fair rule worth if the towns paying for it walk away from climate policy?',
       },
       'greatest-shared-good': {
         challenger: 'kant',
-        objectionHeading: 'Aggregate trade volume cannot excuse quiet protectionism',
+        objectionHeading: 'Trade maths can hide plain protectionism',
         objectionBody:
-          'Utilitarian modelling can easily be tuned to justify either open exemptions or protective levies depending on whose surplus you weight more heavily. Treating border carbon rules as a flexible lever for domestic welfare invites every customs union to bend climate standards whenever political pressure rises.',
+          'Spreadsheets can justify either open waivers or steep taxes depending on whose profits you count first. Treat border rules as a dial for local votes, and every bloc will bend its climate standards whenever lobbies shout.',
         sharpQuestion:
-          'If every trade bloc invokes aggregate national welfare to alter border rules at will, how can any international climate standard remain credible?',
+          'If every country rewrites climate rules when local numbers dip, how can any global standard last?',
       },
       'protect-the-vulnerable': {
         challenger: 'machiavelli',
-        objectionHeading: 'Goodwill at the border will not defend an exposed steelworks',
+        objectionHeading: 'Goodwill at customs will not save a steelworks',
         objectionBody:
-          'John Rawls urges you to look first to industrial workers and low-income households bearing the sharpest edge of transition, yet unilateral openness does not guarantee reciprocal restraint from a rival customs union. Without credible willingness to impose border counter-measures, your domestic industries become the easiest target for external lobbying.',
+          'John Rawls asks you to put factory workers and poorer families first. Staying open on your own will not make a rival bloc play fair, though, and if they think you will never hit back, your plants become easy targets.',
         sharpQuestion:
-          'How do you safeguard vulnerable manufacturing towns if the Continental Directorate believes you will never retaliate?',
+          'How do you shield steel towns if the other side assumes you will never retaliate?',
       },
       'practical-prudence': {
         challenger: 'arendt',
-        objectionHeading: 'Administrative hedging corrodes the integrity of public law',
+        objectionHeading: 'Red tape hides real political choices',
         objectionBody:
-          'Aristotelian balance favours calibrated customs adjustments over stark choices, yet in trade diplomacy subtle technical barriers routinely disguise protectionism without admitting it publicly. Hannah Arendt warns that when officials hide political choices behind procedural fog, democratic accountability quietly evaporates.',
+          'Aristotle favours a careful middle ground over blunt fights. In trade, though, officials often use technical checks to block imports without admitting it, and Hannah Arendt warns that burying choices in paperwork kills public trust.',
         sharpQuestion:
-          'Are you exercising mature diplomatic prudence, or masking a trade barrier behind technical compliance language?',
+          'Are you showing good judgement, or hiding a trade barrier behind customs forms?',
       },
       'relational-harmony': {
         challenger: 'mill',
-        objectionHeading: 'Diplomatic smoothness can delay real emissions cuts',
+        objectionHeading: 'Polite summits do not cut carbon',
         objectionBody:
-          'Confucian stewardship prizes steady relations and mutual face-saving between neighbouring trade blocs, yet cordial communiques do not reduce atmospheric carbon. If preserving harmony with the Continental Trade Directorate means tolerating weak verification and generous free allowances, the climate ledger pays the price.',
+          'Confucius values steady ties and saving face between neighbours. Warm statements do not pull carbon out of the air, though, and tolerating weak audits just to keep the peace makes the climate pay the price.',
         sharpQuestion:
-          'Does your pursuit of cross-border cordiality accelerate industrial decarbonisation, or simply postpone hard enforcement?',
+          'Does keeping talks friendly actually cut factory emissions, or just delay real checks?',
       },
       'institutional-responsibility': {
         challenger: 'zhuangzi',
-        objectionHeading: 'Multilateral frameworks can harden into brittle orthodoxies',
+        objectionHeading: 'Old trade panels can become dead weight',
         objectionBody:
-          'Hannah Arendt calls on public servants to defend multilateral trade rules as durable civic architecture, yet dispute panels built for an older industrial era often struggle to accommodate urgent climate transition. Clinging rigidly to inherited customs doctrine can paralyse action while industrial emissions continue unchecked.',
+          'Hannah Arendt urges officials to protect shared trade rules as vital public groundwork. Panels built for an older world often move too slowly for climate change, though, stalling action while emissions keep rising.',
         sharpQuestion:
-          'Are you defending living international institutions, or preserving procedural habits that no longer fit the climate emergency?',
+          'Are you defending useful rules, or clinging to old habits while the climate clock runs down?',
       },
     },
     closingReflections: {
       heldPrinciple:
-        'You carried your opening trade and climate standard through the entire customs stand-off, refusing to let parliamentary noise rewrite the terms of industrial stewardship. In international economic policy, trading partners study deeds far more closely than communiques, and your consistency leaves a clear marker for future climate negotiations. Whether the Continental Directorate meets you on common ground or tests the border again, your ministry leaves the chamber with a coherent doctrine.',
+        'You stuck to your trade and climate line from start to finish, refusing to let parliamentary noise rewrite your terms. Partners judge a ministry by what it does under stress, and your consistency sets a clear mark for future talks.',
       revisedPrinciple:
-        'Confronted by live customs friction and domestic industrial pressure, you recalibrated your border posture rather than watch an abstract trade ideal collide with factory closures. Amartya Sen would recognise the seriousness of weighing lived livelihoods alongside formal rules, yet every shift in tariff policy reshapes expectations across diplomatic capitals. The enduring task now is proving that your adjustment remains tethered to verified decarbonisation rather than permanent protection.',
+        'Border delays and pressure from home factories forced a rethink, so you adjusted before a tidy theory caused real closures. Sen would respect putting livelihoods beside formal rules, though now you must prove the shift stays tied to real carbon cuts.',
       mandateLost:
-        'The Industrial Competitiveness Cabinet Committee withdrew its confidence before the trade cycle could validate your line, unwilling to shoulder either the immediate plant utilisation losses or the diplomatic fallout of a wider border dispute. Trade policy sits permanently at the intersection of domestic constituencies and foreign treaties, and ministries rarely forgive a gap between the two. The border mechanism will continue under new direction, carrying the unresolved tension you left on the table.',
+        'The cabinet committee pulled its backing before your plan could play out, unwilling to stomach either plant losses or a wider trade fight. Trade sits right between local seats and foreign deals, and ministers rarely forgive a gap between the two.',
     },
     handCrafted: true,
   },
@@ -103,96 +103,96 @@ export const POLICY_DISPATCHES: Record<string, EditorialDispatch> = {
     scenarioId: 'policy-grid-compact',
     motif: 'grid-pylons',
     kicker: 'Public Policy | Dispatch II',
-    subtitle: 'When two neighbouring capitals must decide whether energy security is built in common or hoarded behind borders.',
+    subtitle: 'Two neighbouring capitals must decide whether to share a power link or hoard backup plants at home.',
     leadPhilosophers: ['confucius', 'machiavelli'],
     openingEssay: [
-      'Across a windy border valley where transmission corridors have sat half-surveyed for a decade, two energy ministries face a classic infrastructure crossroads. As Permanent Secretary for Energy Security, you hold the treasury dossier for a high-voltage cross-border interconnector and shared reserve compact with the Danube Federal Energy Authority. On engineering grounds alone, pooling generation reserves across both grids dampens wholesale volatility, integrates variable renewables, and lowers the cost of keeping factories lit through winter peaks.',
-      'Yet electricity is never merely a commodity; it is the lifeline of hospitals, rail networks, and political survival during a cold snap. If both capitals co-fund the interconnector and honour cross-border dispatch rules, each nation gains a sturdier, cheaper system than it could finance alone. If your ministry commits public capital while the Danube authority retreats into domestic gas peakers under parliamentary pressure, you are left defending stranded transmission expenditure and awkward questions over import dependence.',
-      'Confucius and Niccolo Machiavelli define the deep fault line of this Stag Hunt. Confucius teaches that enduring regional order rests on cultivated trust and reciprocal reliability: neighbours who keep faith over shared infrastructure achieve a prosperity impossible in isolation. Machiavelli replies with the cold realism of statecraft: a minister who places vital national power supplies at the mercy of a foreign parliament mistakes noble hope for security.',
+      'Survey stakes for a cross-border power link have sat in a windy valley for ten years. As head of Energy Security, you now hold the budget for that line and a shared backup deal with the Danube Energy Authority. On pure engineering, pooling power is a clear win: it smooths out wind and solar swings and keeps winter bills lower.',
+      'Power is never just another trade item, though. It keeps hospitals lit and governments in office during a cold snap. If both capitals fund the link and honour the rules, both get a stronger, cheaper grid. If you pay up while Danube retreats to local gas plants, you are left with wasted cables and awkward exposure.',
+      'Confucius and Niccolo Machiavelli frame this trust test. Confucius says lasting stability grows when neighbours keep their word and build together. Machiavelli is blunter: any minister who leaves national power supply at the mercy of a foreign vote mistakes goodwill for safety.',
     ],
     positionEssays: {
       'hunt-stag': {
-        heading: 'Commit to Joint Interconnector',
+        heading: 'Fund the Shared Power Link',
         argument:
-          'Allocating public capital and reserve guarantees to the shared cross-border transmission compact puts Confucian trustworthiness into concrete steel and cable. If both ministries stay the course, the interconnected grid delivers deeper winter resilience and lower wholesale power bills than fragmented national plants could ever match.',
+          'Backing the cross-border cable with public money turns Confucian trust into steel and wire. If both sides hold their nerve, the linked grid gives better winter backup and lower bills than separate plants ever could.',
         moralCost:
-          'Unilateral commitment exposes the Treasury and domestic consumers to stranded capital and heightened supply vulnerability if the Danube parliament balks at cross-border dispatch during a crisis.',
+          'Going first risks wasted public money and tight power supplies if Danube cuts the link during a freeze.',
         philosopherVoice: 'confucius',
       },
       'hunt-hare': {
-        heading: 'Build Domestic Peakers',
+        heading: 'Build Home Backup Plants',
         argument:
-          'Retaining national capacity funding inside domestic gas and storage peaker assets honours Machiavellian self-reliance by ensuring no foreign parliamentary vote can dim domestic lights. When neighbouring grid politics look uncertain, sovereign control over dispatchable generation offers an immediate floor of operational stability.',
+          'Spending the budget on local gas and battery plants follows Machiavellian self-reliance: no foreign parliament can turn off your lights. When a neighbour\'s politics look shaky, owning your own power gives you immediate control.',
         moralCost:
-          'Choosing domestic peakers forfeits the far greater resilience and cost savings of shared interconnection, locking both countries into higher carbon emissions and pricier peak electricity.',
+          'Going solo throws away the bigger savings of a shared grid, locking both countries into higher carbon and pricier winter power.',
         philosopherVoice: 'machiavelli',
       },
     },
     escalationProse: {
       cooperativeResponse:
-        'Appropriation papers from the Danube Federal Energy Authority confirm full parliamentary clearance for its share of the high-voltage interconnector, alongside binding cross-border reserve protocols. Transmission equipment suppliers report that Danube procurement teams have already locked in transformer slots and route clearances.\n\nThat reciprocal step transforms a fragile memorandum into a shared regional asset. Still, your Cabinet Treasury and Grid Regulator now scrutinise every construction milestone, aware that any delay or winter price spike will revive domestic doubts about relying on a neighbour.',
+        'Budget papers from the Danube Energy Authority confirm full approval for its half of the power link, backed by firm sharing rules. Suppliers say Danube has already booked cables and cleared routes.\n\nA paper promise is turning into real steel. Even so, your Treasury and grid watchdog are watching closely, knowing one winter price spike will revive doubts about relying on a neighbour.',
       mixedResponse:
-        'Procurement soundings from across the border reveal a cautious two-track posture. The Danube Federal Energy Authority continues to attend regional grid working groups and endorses interconnection in principle, yet its parliamentary committee has quietly ring-fenced additional funds for ageing domestic thermal units.\n\nYour ministry now stands midway through a major capital decision with an unconfirmed partner. Moving swiftly could lock in mutual commitment, while holding back risks confirming Danube fears that your own capital lacks staying power.',
+        'Word across the border shows Danube playing both sides. Its energy officials still praise the shared power link at summits, while its parliament has set aside extra cash for old local power stations.\n\nYou are halfway into a huge project with a partner who will not show its hand. Pushing ahead might lock them in, while holding back could make them walk away.',
       defectiveResponse:
-        'The Danube Parliamentary Energy Committee has voted to prioritise sovereign thermal and storage peakers, deferring its cross-border transmission appropriation indefinitely. Official communiques cite domestic baseload anxieties, yet the practical message is unmistakable: Danube has chosen national insulation over shared resilience.\n\nInside your own Treasury review, fiscal hawks are already drafting papers to cancel interconnector commitments and redirect funds to domestic generation. The case for matching Danube retreat looks sober, even as both nations settle for a costlier, narrower energy future.',
+        'Danube\'s parliament has voted to put local backup plants first, putting its share of the cross-border cable on hold. The message is clear: Danube picked going alone over shared security.\n\nInside your Treasury, budget hawks are already drafting papers to scrap the link and build home plants instead. Matching their retreat looks safe, even if both countries end up paying more.',
     },
     socraticObjections: {
       'duty-before-outcome': {
         challenger: 'machiavelli',
-        objectionHeading: 'Keeping faith alone will not keep the lights on in January',
+        objectionHeading: 'Keeping faith will not keep the lights on in January',
         objectionBody:
-          'Kantian fidelity to a regional compact looks admirable inside diplomatic treaties, yet electric grids obey physical load balances rather than moral symmetry. If your ministry binds itself to cross-border dispatch while the Danube parliament retains sovereign override clauses, principle leaves your own citizens exposed.',
+          'Kant\'s loyalty to a shared promise reads well in a treaty, but grids run on live power, not good intentions. If you lock into the link while Danube keeps a switch to cut you off, principle leaves your own citizens in the dark.',
         sharpQuestion:
-          'How do you justify unwavering adherence to a shared rule if a neighbour cuts the line during a severe winter freeze?',
+          'How do you defend sticking to a shared deal if a neighbour pulls the plug in a deep freeze?',
       },
       'greatest-shared-good': {
         challenger: 'rawls',
-        objectionHeading: 'Regional efficiency gains can mask acute local vulnerability',
+        objectionHeading: 'Regional averages hide sharp local pain',
         objectionBody:
-          'Utilitarian grid models rightly show lower aggregate wholesale costs across an interconnected region, yet average savings do not protect rural households or energy-intensive clinics if cross-border congestion hits during a shortage. Optimising system-wide totals is hollow if the worst-case failure falls on those least able to absorb it.',
+          'Utilitarian models rightly show lower bills across a linked region. Averages do not heat rural homes or clinics if the line jams during a shortage, though, and the worst failures hit people with no backup.',
         sharpQuestion:
-          'Who carries the real human cost if your pursuit of regional efficiency leaves domestic reserves too thin in a crisis?',
+          'Who pays the real price if chasing regional savings leaves home reserves too thin in a crisis?',
       },
       'protect-the-vulnerable': {
         challenger: 'mill',
-        objectionHeading: 'Insular caution quietly taxes every low-income household',
+        objectionHeading: 'Playing it safe taxes every poorer household',
         objectionBody:
-          'Protecting domestic grid autonomy in the name of vulnerable citizens sounds prudent, yet building duplicate national peaker fleets drives up retail electricity tariffs for years. John Stuart Mill would point out that fear-driven self-sufficiency often inflicts a guaranteed daily cost on struggling families to avoid a manageable diplomatic risk.',
+          'Keeping power at home in the name of safety sounds careful, until duplicate backup plants push up electricity bills for years. John Stuart Mill would point out that fear-driven isolation locks struggling families into higher bills just to avoid a manageable risk.',
         sharpQuestion:
-          'Are you truly shielding vulnerable households, or charging them a permanent premium for political comfort?',
+          'Are you truly shielding poorer families, or charging them extra every month for political comfort?',
       },
       'practical-prudence': {
         challenger: 'confucius',
-        objectionHeading: 'Defensive hedging destroys the trust needed to coordinate',
+        objectionHeading: 'Waiting for proof kills the trust to build anything',
         objectionBody:
-          'Waiting for absolute certainty from the Danube parliament before committing treasury funds passes for practical prudence in Whitehall, yet in Stag Hunt diplomacy hesitation is read across the border as preparation to defect. Confucius warns that when neither side dares to act with visible trustworthiness, both condemn themselves to inferior outcomes.',
+          'Demanding ironclad proof from Danube before spending cash passes for caution in Whitehall. Across the border, though, hesitation looks like getting ready to quit, and Confucius warns that when neither side dares move first, both settle for worse.',
         sharpQuestion:
-          'If both ministries insist on ironclad guarantees before moving, who is responsible when shared infrastructure never gets built?',
+          'If both capitals wait for total certainty, who is to blame when the shared grid never gets built?',
       },
       'relational-harmony': {
         challenger: 'machiavelli',
-        objectionHeading: 'Warm bilateral communiques are not binding reserve margins',
+        objectionHeading: 'Friendly summits are not backup power',
         objectionBody:
-          'Confucian stewardship prizes patient goodwill and neighbourly harmony, yet energy ministries answer to voters during blackouts, not to regional summits. Relying on cordial diplomacy with Danube without enforceable dispatch penalties leaves your grid vulnerable the moment domestic politics turn nationalist.',
+          'Confucius values patient goodwill between neighbours, but energy ministers answer to voters during blackouts, not to regional dinners. Banking on warm talks with Danube without tough penalties leaves your grid exposed if their politics turn inward.',
         sharpQuestion:
-          'What happens to neighbourly harmony when both capitals face a simultaneous winter shortfall?',
+          'What happens to neighbourly goodwill when both capitals face a power crunch on the same night?',
       },
       'institutional-responsibility': {
         challenger: 'zhuangzi',
-        objectionHeading: 'Mega-projects can lock a nation into yesterday\'s architecture',
+        objectionHeading: 'Giant projects can trap you in yesterday\'s tech',
         objectionBody:
-          'Hannah Arendt urges permanent secretaries to build durable cross-border institutions that outlast election cycles, yet massive central transmission corridors carry decades of capital lock-in. Zhuangzi would ask whether pouring billions into rigid bilateral pylons blinds policymakers to more nimble, decentralised storage and local resilience.',
+          'Hannah Arendt urges leaders to build shared systems that outlast election cycles. Huge power lines also lock up billions for decades, though, and Zhuangzi would ask if rigid pylons blind you to nimbler local batteries and storage.',
         sharpQuestion:
-          'Are you stewarding essential public architecture, or committing taxpayers to a rigid monument while energy technology moves on?',
+          'Are you building vital public groundwork, or tying taxpayers to a rigid project while energy tech moves on?',
       },
     },
     closingReflections: {
       heldPrinciple:
-        'You saw the grid compact through without abandoning the energy doctrine you set at the outset. In infrastructure statecraft, where transmission lines outlast several parliaments, a permanent secretary known for steadiness builds institutional credit that cannot be improvised during a crisis. Whether the border now carries shared megawatts or separate domestic reserves, your ministry leaves a clear account of the security model it chose to defend.',
+        'You saw the power deal through without dropping the security standard you set at the start. Power lines outlast several parliaments, and a steady hand builds trust you cannot invent in a crisis.',
       revisedPrinciple:
-        'As budget signals and parliamentary sentiment shifted across the border, you adjusted your capital posture to match the grid reality in front of you. Revising a national energy strategy when a neighbour hesitates is not a lapse of nerve when public reliability hangs in the balance; still, every pivot teaches regional partners how firm your commitments truly are. The next test will be whether this pragmatic turn leaves room for renewed cooperation once political winds settle.',
+        'When budget news and politics shifted across the border, you adjusted your plan to match reality. Changing course when a partner wavers is not weakness when the lights are at stake, though neighbours will remember how firm your word proved.',
       mandateLost:
-        'The Cabinet Treasury and Grid Regulator withdrew their backing before the transmission plan could settle, concluding that either the stranded capital risk or the domestic tariff burden had breached acceptable bounds. Energy policy sits permanently between two unforgiving nightmares: paying too much for isolation, or trusting too far across a border. Your departure leaves the unfinished corridor as a quiet testament to how fragile regional coordination remains.',
+        'The Treasury and grid watchdog pulled their backing before the plan could settle, deciding the wasted money or higher bills had gone too far. Energy policy always sits between overpaying to go alone and trusting too much across a border.',
     },
     handCrafted: true,
   },
@@ -201,104 +201,104 @@ export const POLICY_DISPATCHES: Record<string, EditorialDispatch> = {
     scenarioId: 'policy-pandemic-stockpile',
     motif: 'vaccine-vault',
     kicker: 'Public Policy | Dispatch III',
-    subtitle: 'In peacetime, an unused vaccine reserve looks like fiscal waste; in an outbreak, it is the only currency that clears.',
+    subtitle: 'In calm years, an idle vaccine reserve looks like waste; in an outbreak, it is all that matters.',
     leadPhilosophers: ['rawls', 'mill'],
     openingEssay: [
-      'Inside the cold-chain planning unit, the numbers on your desk are deceptively quiet. No novel pathogen dominates the morning news, hospital wards are focused on routine winter backlogs, and every finance ministry across the region is hunting for multi-year savings. Yet as Chief Medical Preparedness Commissioner, you are tasked with deciding how much sovereign funding and standby manufacturing capacity to commit to the pooled regional vaccine reserve alongside the Northern Health Preparedness Union.',
-      'Biosecurity preparedness is the purest public-goods test in modern statecraft. Full joint underwriting funds warm fill-and-finish retainers and binding open-access allocation clauses so doses reach every participating population swiftly when an outbreak strikes. Paying only for baseline warehousing or deferring to emergency spot buying frees immediate hospital budgets for visible domestic needs, yet if enough capitals quietly free-ride, the regional vault empties and every nation is left bidding desperately against its neighbours in a crisis.',
-      'John Rawls and John Stuart Mill frame the moral urgency beneath the fiscal ledger. Rawls asks what allocation treaty a health commissioner would design behind a veil of ignorance, unaware whether their own country would be hit first or sit at the back of the global supply queue. Mill weighs the unmistakable utilitarian arithmetic: modest, steady peacetime insurance prevents catastrophic mortality and economic paralysis across millions of lives.',
+      'The charts in the health planning unit look calm. No new virus is on the front pages, hospitals are busy with routine winter backlogs, and every finance ministry wants to cut spending. As head of Health Preparedness, you must decide how much cash to put into a shared regional vaccine reserve with the Northern Health Union.',
+      'Pandemic readiness is a classic shared-cost trap. Full funding pays for standby factory lines and fair sharing rules so doses arrive fast when a crisis hits. Paying only for basic cold storage, or waiting to buy in a rush, frees up cash for hospital wards today. If too many neighbours hold back, though, the shared vault empties out and everyone scrambles in a panic.',
+      'John Rawls and John Stuart Mill spell out the stakes. Rawls asks what sharing treaty you would write without knowing if your country gets hit first or sits at the back of the queue. Mill uses plain maths: steady, modest insurance in calm years prevents massive loss of life and shutdowns later.',
     ],
     positionEssays: {
       'contribute-full': {
-        heading: 'Underwrite Full Standby Allocation',
+        heading: 'Fund Full Standby Production',
         argument:
-          'Committing full multi-year financing and binding open-access allocation clauses embodies Rawlsian solidarity, ensuring that regional citizens are protected by fair rules before panic begins. Under Mill\'s calculus, underwriting warm manufacturing capacity today averts immense human and economic loss when a biosecurity shock arrives.',
+          'Paying for multi-year funding and fair sharing puts Rawlsian fairness into action before panic starts. On Mill\'s maths, keeping factory lines ready now prevents huge loss of life when an outbreak hits.',
         moralCost:
-          'Locking scarce multi-year health funds into idle standby retainers draws sharp scrutiny from Treasury auditors and leaves fewer immediate resources for pressing hospital waiting lists.',
+          'Tying up scarce health money in idle standby factories draws fire from Treasury auditors and leaves less cash for hospital waiting lists.',
         philosopherVoice: 'rawls',
       },
       'contribute-half': {
-        heading: 'Co-Fund Baseline Storage Only',
+        heading: 'Pay for Basic Storage Only',
         argument:
-          'Supporting routine cold-chain warehousing while deferring costly surge fill-and-finish retainers attempts an Aristotelian balance between regional membership and domestic fiscal restraint. It keeps your ministry inside the preparedness framework without over-committing taxpayers if neighbouring capitals shrink their pledges.',
+          'Funding routine cold warehouses while skipping pricey factory retainers aims for Aristotle\'s middle ground between regional duty and tight budgets. It keeps you in the room without over-spending if neighbours trim their share.',
         moralCost:
-          'Warehouses without contracted surge production create an illusion of readiness that fractures at the exact moment rapid dosing is required.',
+          'Warehouses without contracted factory lines look good in a briefing deck and fail the exact week fast vaccines are needed.',
         philosopherVoice: 'aristotle',
       },
       'free-ride': {
-        heading: 'Defer to Emergency Spot Buying',
+        heading: 'Rely on Emergency Buying',
         argument:
-          'Keeping funds inside domestic health accounts prioritises immediate acute-care needs and avoids subsidising a regional facility whose export-control pledges might buckle under political panic. In an era of tight fiscal rules, preserving national cash flexibility can appear the most realistic safeguard for domestic voters.',
+          'Keeping cash inside home health budgets puts today\'s wards first and avoids paying for a shared hub whose export promises might snap under pressure. With tight budgets, holding onto national funds looks like the safest bet for local voters.',
         moralCost:
-          'Withholding contribution hollows out collective regional preparedness and gambles public lives on chaotic emergency spot markets where smaller or slower buyers are shut out.',
+          'Stepping back weakens regional readiness and gambles lives on chaotic emergency markets where smaller buyers get shut out.',
         philosopherVoice: 'machiavelli',
       },
     },
     escalationProse: {
       cooperativeResponse:
-        'Audit releases from the Northern Health Preparedness Union show full multi-year appropriations clearing regional finance ministries, paired with contracted fill-and-finish retainers at European manufacturing plants. Biosecurity treaty officials note that the pooled facility now holds credible surge capacity under binding cross-border distribution rules.\n\nYet peacetime success carries a peculiar political hazard. With no visible emergency on the horizon, your Treasury Oversight Board is already asking how long taxpayers should maintain idle manufacturing lines at full readiness.',
+        'Audit reports from the Northern Health Union show full multi-year budgets clearing finance ministries, paired with ready-to-run factory lines across Europe. Officials confirm the shared hub now has real surge capacity and binding sharing rules.\n\nSuccess in peacetime brings its own headache. With no outbreak in sight, your Treasury board is already asking how long taxpayers must pay for idle factory lines.',
       mixedResponse:
-        'Intelligence from contract vaccine manufacturers points to a partial commitment from the Northern Health Preparedness Union. Its member ministries have funded baseline cold-chain depots and shared surveillance staff, yet they have stopped short of signing binding multi-year surge manufacturing retainers.\n\nThat half-measure leaves your commission carrying a difficult choice: underwrite the missing industrial backbone yourself, or match your neighbour\'s caution and accept a regional reserve that looks stronger in briefings than in a genuine outbreak.',
+        'Word from vaccine makers points to a half-hearted effort from the Northern Health Union. Member states funded basic cold depots and shared tracking staff, then stopped short of paying for standby factory lines.\n\nThat leaves you with an awkward call: pay for the missing factory backbone yourself, or match your neighbours\' caution and live with a reserve that looks stronger on slides than in real life.',
       defectiveResponse:
-        'Northern Regional Finance Ministries have quietly deferred their pooled reserve contributions, citing domestic hospital pressures and opting instead for ad-hoc national procurement contingencies. Contract logistics providers report that reserved surge slots are already being released back to commercial buyers.\n\nInside your own oversight board, fiscal directors argue that continuing to fund an open-access vault alone amounts to subsidising regional neighbours who refuse to pay their share. The temptation to retreat into national stockpiling has never been more acute.',
+        'Northern finance ministries have delayed their shared reserve payments, citing local hospital bills and falling back on national buying plans. Contractors say reserved factory slots are already being sold back to private buyers.\n\nYour own oversight board argues that funding an open vault alone just subsidises neighbours who refuse to pay. Pressure to retreat into a national stockpile is intense.',
     },
     socraticObjections: {
       'duty-before-outcome': {
         challenger: 'mill',
-        objectionHeading: 'Unilateral funding can strain the very health system it aims to save',
+        objectionHeading: 'Paying alone can starve the hospitals you want to save',
         objectionBody:
-          'Kant asks you to uphold the principle of open regional solidarity regardless of what neighbouring treasuries do, yet public health budgets are finite. If underwriting an unreciprocated regional vault starves domestic emergency wards of staffing and beds today, strict adherence to universal duty may reduce real health outcomes overall.',
+          'Kant asks you to back open regional solidarity no matter what neighbours do, yet health budgets have hard limits. If funding a shared vault alone drains beds and staff from local wards today, strict duty can leave public health worse off.',
         sharpQuestion:
-          'Does a universal preparedness maxim still hold if unilateral generosity leaves your own hospitals weaker before an outbreak even begins?',
+          'Does a shared rule still make sense if going it alone weakens your own hospitals before an outbreak starts?',
       },
       'greatest-shared-good': {
         challenger: 'rawls',
-        objectionHeading: 'Aggregate probability tables conceal who pays when panic hits',
+        objectionHeading: 'Regional numbers hide who loses when panic hits',
         objectionBody:
-          'Mill\'s utilitarian case weighs expected mortality avoided across the entire region, yet during real emergencies sovereign capitals routinely impose export bans to serve domestic voters first. Relying on aggregate regional efficiency without enforceable protection for smaller or harder-hit districts risks leaving the most vulnerable stranded.',
+          'Mill\'s maths counts total lives saved across the region. In real emergencies, though, capitals often slap on export bans to look after their own voters first, leaving smaller or harder-hit areas stranded.',
         sharpQuestion:
-          'If an outbreak strikes and neighbouring capitals close their borders, who guarantees that your regional reserve actually reaches the most exposed?',
+          'If neighbours shut their borders during an outbreak, who makes sure vaccines reach the worst-hit towns?',
       },
       'protect-the-vulnerable': {
         challenger: 'machiavelli',
-        objectionHeading: 'Treaty clauses rarely survive sovereign panic without leverage',
+        objectionHeading: 'Treaty promises snap under panic without leverage',
         objectionBody:
-          'John Rawls rightly places high-risk patients and under-resourced regions at the centre of biosecurity design, yet noble allocation clauses mean little if partner finance ministries withhold funding or retain national requisition powers. Without hard reciprocal conditions, generosity invites free-riding.',
+          'John Rawls rightly puts high-risk patients at the centre of health planning. Noble sharing clauses mean little, though, if partner ministries hold back cash or keep emergency seizure powers up their sleeve.',
         sharpQuestion:
-          'How do you protect vulnerable citizens if partner capitals treat your open-access commitment as their own free insurance policy?',
+          'How do you protect vulnerable people if partners treat your open pledge as free insurance?',
       },
       'practical-prudence': {
         challenger: 'arendt',
-        objectionHeading: 'Half-funded preparedness is theatre dressed as caution',
+        objectionHeading: 'Half-funded readiness is theatre, not caution',
         objectionBody:
-          'Funding cold-chain warehouses without surge manufacturing retainers feels like prudent fiscal moderation inside a budget review, yet an empty vault cannot vaccinate a population. Hannah Arendt warns that bureaucratic half-measures allow officials to claim credit for preparedness while quietly abdicating responsibility for the outcome.',
+          'Paying for cold warehouses without standby factory lines feels like sensible moderation in a budget review, yet an empty vault cannot vaccinate anyone. Hannah Arendt warns that half-measures let officials claim credit while dodging real responsibility.',
         sharpQuestion:
-          'Is co-funding baseline storage genuine prudence, or simply a way to look prepared on paper without paying for real capacity?',
+          'Is funding basic storage real caution, or just a cheap way to look ready on paper?',
       },
       'relational-harmony': {
         challenger: 'sen',
-        objectionHeading: 'Polite regional consensus cannot replace verifiable capacity',
+        objectionHeading: 'Polite consensus cannot replace real doses',
         objectionBody:
-          'Confucian harmony prizes smooth ministerial relations and shared declarations across neighbouring health systems, yet pathogens do not respect diplomatic tact. Avoiding hard disputes with the Northern Union over missed funding tranches leaves real human capability undefended.',
+          'Confucius prizes smooth ties and warm joint statements across neighbouring health systems, but viruses do not care about tact. Ducking hard fights over missed payments leaves real human safety undefended.',
         sharpQuestion:
-          'Are you cultivating durable regional solidarity, or merely preserving cordial summits while the reserve quietly erodes?',
+          'Are you building real regional teamwork, or just keeping summits pleasant while the reserve empties?',
       },
       'institutional-responsibility': {
         challenger: 'zhuangzi',
-        objectionHeading: 'Centralised stockpiles can dull nimble local response',
+        objectionHeading: 'Giant central vaults can slow local response',
         objectionBody:
-          'Hannah Arendt calls on public commissioners to defend treaty-backed regional institutions, yet rigid centralised vaults sometimes lock resources into specific platforms that fail to match the next pathogen. Zhuangzi would ask whether obsessing over one grand regional stockpile blinds ministries to adaptable clinical networks.',
+          'Hannah Arendt urges leaders to back treaty-based regional bodies, yet big central stockpiles can lock cash into the wrong tools for the next threat. Zhuangzi would ask whether fixating on one grand hub blinds you to nimble local clinics.',
         sharpQuestion:
-          'Are you strengthening living public health resilience, or building a rigid monument to the last emergency?',
+          'Are you building real resilience, or erecting a rigid monument to the last crisis?',
       },
     },
     closingReflections: {
       heldPrinciple:
-        'You held steady to your opening public-health standard across the budget cycle, refusing to let peacetime complacency or peer hesitation dictate your threshold of preparedness. In biosecurity, the hardest courage is paying visibly for a quiet year so that a chaotic one never overwhelms the country. Whether neighbouring ministries ultimately match your commitment or return in urgency later, your commission leaves a clear institutional benchmark.',
+        'You held your health standard through the whole budget fight, refusing to let calm years or hesitant neighbours lower the bar. Paying visibly in a quiet year so a chaotic one does not break the country is the hardest call in public health.',
       revisedPrinciple:
-        'Watching fiscal reality and regional partner behaviour unfold, you revised your funding commitment before the multi-year appropriations closed. Adapting public health spending when neighbours step back acknowledges that shared reserves require collective underwriting, not solitary martyrdom. The lingering question is whether your adjustment preserves enough industrial readiness to rebuild a genuine regional compact before the next shock arrives.',
+        'As budget limits and partner behaviour became clear, you adjusted your pledge before the funding window closed. Stepping back when neighbours stall accepts a plain truth: shared vaults need shared backing, not solo sacrifice.',
       mandateLost:
-        'The Treasury and Public Health Oversight Board withdrew your mandate before the preparedness cycle reached steady state, judging that either the unreciprocated fiscal outlay or the exposed domestic shortfall had crossed acceptable limits. Peacetime preparedness rarely wins applause while budgets are tight, yet its absence is unforgiven once alarms sound. Your departure leaves the cold-chain ledger open for a successor facing the same unforgiving trade-off.',
+        'The Treasury and Health Oversight Board pulled your mandate before the cycle settled, judging that either the solo bill or the local shortfall went too far. Calm-year readiness rarely wins applause, though nobody forgives its absence once alarms ring.',
     },
     handCrafted: true,
   },
@@ -307,104 +307,104 @@ export const POLICY_DISPATCHES: Record<string, EditorialDispatch> = {
     scenarioId: 'policy-debt-restructuring',
     motif: 'sovereign-ledger',
     kicker: 'Public Policy | Dispatch IV',
-    subtitle: 'When a sovereign debt table divides creditors and citizens, every basis point is paid in human currency.',
+    subtitle: 'At a national debt table, every percentage point argued with lenders gets paid in clinics, schools, and wages.',
     leadPhilosophers: ['sen', 'machiavelli'],
     openingEssay: [
-      'A sovereign bond redemption wall concentrates the mind of a finance ministry like nothing else in public life. As Lead Sovereign Debt Negotiator at the Treasury, you sit across from the Multilateral Official Creditor Secretariat with foreign reserves thinning, domestic banks holding heavy sovereign exposure, and a parliamentary fiscal recovery committee watching every draft term sheet. What is at stake is not merely a refinancing schedule, but whether schools, clinics, and public payrolls remain funded through the decade.',
-      'The bargaining room obeys the stark geometry of an Ultimatum. Offering balanced maturity extensions paired with verifiable primary-balance anchors can restore debt sustainability and preserve market access, yet it requires selling painful domestic discipline to an exhausted parliament. Pressing for deep coupon relief or issuing a unilateral moratorium deadline may extract larger concessions if official creditors fear systemic contagion, but an over-aggressive demand risks a breakdown that triggers disorderly default, credit freezes, and severe hardship across domestic households.',
-      'Amartya Sen and Niccolo Machiavelli bring competing truths to this sovereign ledger. Sen insists that macroeconomic agreements must be judged by their real impact on human capabilities: a tidy debt-sustainability template that starves public health and education is a failure of justice, not a triumph of arithmetic. Machiavelli counters that in negotiations with coordinated sovereign lenders bound by comparability-of-treatment rules, moral appeals move no one without credible leverage and the nerve to walk to the edge.',
+      'Nothing focuses a finance ministry like a huge wave of debt payments coming due. As Lead Debt Negotiator, you sit across from the Official Creditor Secretariat with cash reserves running low, local banks loaded with state bonds, and MPs picking apart every draft deal. This decides whether schools, clinics, and public wages stay funded for the next decade.',
+      'The talks follow the stark rules of an Ultimatum. Offering more time to pay alongside strict budget targets can keep lenders calm and credit open, though selling painful cuts to a tired parliament is brutal. Pushing for deep debt relief, or threatening to stop paying, might win bigger breaks if lenders fear panic. Push too hard, though, and talks collapse into default, frozen credit, and hardship for ordinary families.',
+      'Amartya Sen and Niccolo Machiavelli bring two clashing truths. Sen says debt deals must be judged by what they do to real lives: a tidy spreadsheet that starves health and schools is a failure of justice. Machiavelli replies that coordinated lenders do not bend for moral speeches; they move when they see real leverage and a negotiator willing to walk away.',
     ],
     positionEssays: {
       'fair-split': {
-        heading: 'Offer Balanced Maturity & Reform Deal',
+        heading: 'Offer Balanced Time & Budget Deal',
         argument:
-          'Proposing proportional debt-service relief alongside verifiable medium-term fiscal anchors treats creditors and citizens as partners in a durable recovery rather than adversaries in a zero-sum raid. Under Sen\'s capability lens, restoring predictable market access protects long-term public services from the devastation of chaotic default.',
+          'Pairing fair payment relief with clear budget targets treats lenders and citizens as partners in recovery, not enemies in a smash-and-grab. For Sen, keeping steady credit open shields public services from the wreck of a messy default.',
         moralCost:
-          'Accepting disciplined primary-balance targets imposes immediate domestic austerity and invites sharp accusations from parliamentarians that the Treasury yielded too readily to external lenders.',
+          'Signing up to strict budget targets brings immediate cuts at home, and MPs will accuse you of folding too fast to foreign lenders.',
         philosopherVoice: 'sen',
       },
       'firm-offer': {
-        heading: 'Press for Deep Coupon Relief',
+        heading: 'Push for Deep Interest Relief',
         argument:
-          'Seeking substantial near-term cash-flow reductions while keeping official creditor seniority broadly intact exercises calibrated realism at the bargaining table. It tests how far the Official Creditor Secretariat will bend to avoid arrears without slamming the door on orderly restructuring.',
+          'Pressing for big near-term payment cuts while respecting lenders\' main claims uses measured realism at the table. It tests how far the Creditor Secretariat will bend to avoid missed payments without blowing up the talks.',
         moralCost:
-          'Pushing close to creditor comparability red lines stretches negotiations across anxious redemption dates, raising borrowing spreads and fraying confidence among domestic lenders.',
+          'Pushing right up against lender red lines drags talks close to payment deadlines, raising borrowing costs and rattling local banks.',
         philosopherVoice: 'aristotle',
       },
       'hardball-ultimatum': {
-        heading: 'Issue Unilateral Moratorium Deadline',
+        heading: 'Threaten a Payment Freeze',
         argument:
-          'Demanding an immediate deep principal haircut backed by an explicit threat to suspend scheduled repayments applies Machiavellian leverage where polite diplomacy stalls. If the Official Creditor Secretariat blinks to avert regional contagion, the Treasury wins dramatic fiscal breathing room for domestic recovery.',
+          'Demanding a deep cut to the main debt backed by an open threat to halt payments uses Machiavellian leverage where polite talks stall. If lenders blink to stop wider panic, the Treasury wins vital breathing room for recovery.',
         moralCost:
-          'If official creditors refuse to submit to coercion, disorderly arrears freeze multilateral liquidity, impair domestic bank collateral, and inflict acute economic shock on ordinary citizens.',
+          'If lenders call your bluff, missed payments freeze emergency credit, hit local bank savings, and hurt ordinary households hard.',
         philosopherVoice: 'machiavelli',
       },
     },
     escalationProse: {
       cooperativeResponse:
-        'The Multilateral Official Creditor Secretariat has returned a constructive counter-proposal, signalling openness to extended maturities and modest grace periods provided fiscal milestones remain independently monitored. Sovereign restructuring advisers report that commercial bondholder groups are watching the official tone closely and softening their litigation posture.\n\nYet diplomatic progress rarely silences domestic politics. Inside your Parliamentary Fiscal Recovery Committee, vocal members already question whether an orderly compromise leaves too much debt service draining the national budget for years to come.',
+        'The Official Creditor Secretariat came back with a workable counter-offer, signalling longer timelines and short grace periods if budget targets stay checked by independent watchdogs. Private bondholders are watching the tone and easing off legal threats.\n\nProgress in the room rarely calms parliament, though. Vocal MPs already argue that an orderly deal leaves too much debt draining the budget for years.',
       mixedResponse:
-        'Signals from the Official Creditor Sovereign Finance Board remain taut and conditional. Its technical staff have accepted the need for cash-flow reprofiling, yet senior delegates are holding firm against headline principal reductions out of fear of setting a precedent for other distressed borrowers.\n\nThe negotiation now balances on a narrow ridge: close enough to an orderly deal to keep domestic banks calm, yet tight enough that a misjudged threat could collapse months of painstaking drafting.',
+        'The Creditor Board is keeping its offer tight and conditional. Its staff accept that near-term payments need stretching out, while senior delegates refuse headline debt cuts for fear other borrowers will ask for the same.\n\nTalks sit on a narrow ledge: close enough to an orderly deal to keep local banks steady, yet tight enough that one bad threat could wreck months of work.',
       defectiveResponse:
-        'The Multilateral Official Creditor Secretariat has hardened its line, circulating a rigid debt-sustainability template that demands steep front-loaded primary surpluses while refusing meaningful coupon relief. Back-channel soundings suggest creditor finance ministries are under intense domestic taxpayer scrutiny not to appear soft.\n\nWith the bond redemption wall weeks away and parliamentary pressure rising by the hour, every message sent across the table carries the weight of either painful concession or sovereign default.',
+        'The Official Creditor Secretariat has dug in, handing over a stiff plan that demands steep budget cuts up front and offers almost no interest relief. Back-channel word says lender governments face heavy voter pressure not to look soft.\n\nWith payment dates weeks away and parliament turning angry, every note passed across the table points toward painful retreat or straight into default.',
     },
     socraticObjections: {
       'duty-before-outcome': {
         challenger: 'sen',
-        objectionHeading: 'Honouring every legacy covenant can crush living citizens',
+        objectionHeading: 'Honouring every old contract can crush living citizens',
         objectionBody:
-          'Kantian fidelity to sovereign contracts insists that debts freely incurred must be repaid without coercive threats, yet yesterday\'s borrowing decisions cannot ethically condemn today\'s citizens to collapsing clinics and schools. Treating creditor parity as an absolute moral law ignores the human reality beneath the bond prospectus.',
+          'Kant\'s duty to contracts says debts freely signed must be paid without threats. Yesterday\'s borrowing cannot morally condemn today\'s citizens to closed clinics and schools, though, and treating lender rules as absolute ignores real human cost.',
         sharpQuestion:
-          'When does fidelity to sovereign promises cross the line into sacrificing the basic capabilities of the public you serve?',
+          'When does keeping old debt promises cross the line into gutting the basic services people need?',
       },
       'greatest-shared-good': {
         challenger: 'rawls',
-        objectionHeading: 'Macro stability averages hide who bears the austerity',
+        objectionHeading: 'Market calm hides who eats the budget cuts',
         objectionBody:
-          'Utilitarian arguments for rapid orderly restructuring emphasise preserving regional financial stability and aggregate growth, yet fiscal consolidation packages routinely fall hardest on low-income households reliant on public transfers. A deal praised by bond markets can still deepen domestic injustice.',
+          'Utilitarian cases for fast, orderly deals focus on regional stability and overall growth. Budget cuts almost always hit poorer families hardest when public support shrinks, so a deal that calms bond markets can still deepen unfairness at home.',
         sharpQuestion:
-          'If your settlement calms sovereign spreads by squeezing essential public services, whose good have you actually maximised?',
+          'If your deal steadies markets by squeezing vital public services, whose good did you really serve?',
       },
       'protect-the-vulnerable': {
         challenger: 'machiavelli',
-        objectionHeading: 'Disorderly default punishes the vulnerable most severely',
+        objectionHeading: 'A messy default hits poorer families worst of all',
         objectionBody:
-          'Standing up to foreign creditors in the name of struggling citizens stirs parliamentary applause, yet when a moratorium triggers bank runs, import shortages, and currency collapse, wealthy elites shelter their assets abroad while ordinary families pay the price. Moral defiance without a viable exit harms the very people it claims to defend.',
+          'Standing up to foreign lenders wins loud cheers in parliament. When a payment freeze sparks bank runs, import shortages, and a falling currency, wealthy elites move cash abroad while ordinary families take the blow.',
         sharpQuestion:
-          'Can you truly protect vulnerable households if brinkmanship cuts off the country from trade finance and emergency liquidity?',
+          'Can you protect struggling households if brinkmanship cuts the country off from trade and emergency cash?',
       },
       'practical-prudence': {
         challenger: 'kant',
-        objectionHeading: 'Calculated pressure easily becomes coercive bad faith',
+        objectionHeading: 'Tough pressure slides easily into bad-faith threats',
         objectionBody:
-          'Pressing for deep coupon relief while hinting at arrears looks like savvy Treasury realism, yet using the threat of systemic contagion as a bargaining chip undermines the good faith that sovereign credit depends upon. Once creditors view a finance ministry as opportunistic, future borrowing costs rise for a generation.',
+          'Pushing for deep interest cuts while hinting at default looks like sharp Treasury realism, yet using market panic as a weapon eats away at the trust credit rests on. Once lenders see a ministry as opportunistic, future borrowing stays pricey for a generation.',
         sharpQuestion:
-          'Where does firm sovereign advocacy end and bad-faith coercion begin?',
+          'Where does tough bargaining end and bad-faith coercion begin?',
       },
       'relational-harmony': {
         challenger: 'machiavelli',
-        objectionHeading: 'Polite deference buys no debt relief from creditor boards',
+        objectionHeading: 'Polite manners win zero relief from creditor boards',
         objectionBody:
-          'Confucian stewardship values dignified mutual respect between sovereign borrowers and multilateral lenders, yet creditor secretariats answer to strict comparability rules and sceptical home parliaments. Excessive politeness signals that your Treasury will absorb domestic austerity rather than risk an impasse.',
+          'Confucius values dignified respect between borrowers and lenders, but creditor boards answer to strict rules and sceptical parliaments at home. Too much politeness tells them your Treasury will swallow harsh cuts before ever walking out.',
         sharpQuestion:
-          'If creditors believe you will never walk away from an unfair template, why would they offer meaningful relief?',
+          'If lenders think you will never walk away from an unfair offer, why would they give real relief?',
       },
       'institutional-responsibility': {
         challenger: 'zhuangzi',
-        objectionHeading: 'Defending old credit norms can trap a nation in perpetual debt',
+        objectionHeading: 'Defending old credit norms can trap a country in crises',
         objectionBody:
-          'Hannah Arendt stresses responsibility for the international financial institutions that sustain sovereign trust, yet creditor architectures often move too slowly to grant genuine fresh starts. Clinging rigidly to standard restructuring orthodoxy can condemn a country to repeat crises cycle after cycle.',
+          'Hannah Arendt stresses duty to the global financial rules that uphold trust. Creditor frameworks often move far too slowly to give a real fresh start, though, locking countries into repeat crises decade after decade.',
         sharpQuestion:
-          'Are you protecting a durable international financial order, or prolonging an unsustainable debt cycle in its name?',
+          'Are you protecting a workable global system, or keeping a broken debt cycle alive in its name?',
       },
     },
     closingReflections: {
       heldPrinciple:
-        'You carried your opening standard of sovereign stewardship through the final restructuring markup, refusing to let redemption-wall panic reduce public finance to mere theatre. International creditors and domestic citizens alike judge a treasury not only by the headline haircut, but by whether its word holds under acute fiscal stress. The years ahead will test whether your steadiness laid the floor for genuine recovery.',
+        'You held your opening standard of public finance through the final markup, refusing to let deadline panic turn serious talks into theatre. Lenders and citizens alike judge a treasury by whether its word holds under stress.',
       revisedPrinciple:
-        'Facing unyielding creditor red lines and domestic parliamentary pressure, you adapted your bargaining posture before the redemption deadline passed. Revising a sovereign negotiating line under live market stress recognises that neither abstract fiscal purity nor reckless defiance feeds a nation. What matters now is whether the settlement you secured buys genuine breathing room for investment and institutional repair.',
+        'Faced with hard lender red lines and parliamentary heat, you shifted your line before the deadline hit. Adjusting under live market pressure accepts a plain fact: neither rigid purity nor reckless defiance feeds a country.',
       mandateLost:
-        'The Parliamentary Fiscal Recovery Committee withdrew its mandate before the debt package could close, unwilling to endorse either the domestic austerity required by creditors or the contagion risks of a harder stand-off. Sovereign restructuring is among the most unforgiving arenas in public life because the bill for past decades falls due in a single parliamentary term. Your successor inherits the same bond calendar and the same narrow room for manoeuvre.',
+        'Parliament\'s recovery committee pulled your mandate before the deal could close, unwilling to back either the lenders\' cuts or the risk of a harder fight. Debt talks are brutal because decades of bills land in a single term.',
     },
     handCrafted: true,
   },
@@ -413,96 +413,96 @@ export const POLICY_DISPATCHES: Record<string, EditorialDispatch> = {
     scenarioId: 'policy-strait-transit',
     motif: 'maritime-strait',
     kicker: 'Public Policy | Dispatch V',
-    subtitle: 'In a narrow shipping lane, one misread signal can turn a customs dispute into a global supply freeze.',
+    subtitle: 'In a narrow shipping lane, one misread signal turns a customs row into a global supply freeze.',
     leadPhilosophers: ['arendt', 'machiavelli'],
     openingEssay: [
-      'On the maritime charts inside the national situation room, the contested strait looks deceptively slender: a few nautical miles of deep-water channel carrying grain bulkers, liquefied gas tankers, and container vessels bound for ports across two continents. Yet as National Maritime Security Coordinator, you know that narrow water concentrates sovereign pride as sharply as commercial tonnage. The Eastern Straits Coastal Directorate has begun asserting unilateral boarding and inspection rules, testing both international transit norms and your government\'s resolve.',
-      'Maritime brinkmanship follows the unforgiving logic of Hawk-Dove escalation. Accepting joint traffic de-escalation and referring inspection claims to international arbitration keeps war-risk insurance affordable and vital food and energy cargoes moving, yet risks domestic criticism that you yielded sovereign transit rights under pressure. Deploying visible naval escorts asserts freedom of navigation if the coastal directorate backs down, but if neither side blinks, a single collision or warning shot can freeze global shipping and spike prices for millions of distant households.',
-      'Hannah Arendt and Niccolo Machiavelli frame the stark burden of office on this bridge. Arendt reminds leaders that institutional responsibility means preserving the fragile web of international law and public order against the reckless momentum of escalation, refusing to let bureaucratic pride manufacture catastrophe. Machiavelli replies with the hard warning of geopolitics: in contested waters, yielding to unilateral coercion rarely purchases peace; it merely teaches an ambitious coastal authority to demand a higher toll tomorrow.',
+      'On the charts in the situation room, the contested strait looks tiny: a few miles of deep water carrying grain, gas, and container ships for two continents. As Maritime Security Coordinator, you know narrow water concentrates national pride as tightly as cargo. The Eastern Straits Directorate has started enforcing solo ship inspections, testing sea law and your government\'s nerve.',
+      'This stand-off follows the blunt rules of Hawk and Dove. Accepting shared traffic rules and taking inspection claims to international courts keeps insurance affordable and food moving, though critics at home will say you folded. Sending armed naval escorts defends free passage if the coastal authority blinks. If neither side turns, one crash or warning shot can freeze global trade and raise prices for millions.',
+      'Hannah Arendt and Niccolo Machiavelli mark the two sides of this bridge. Arendt says public duty means guarding fragile international law and refusing to let pride spark a disaster. Machiavelli gives a colder warning: giving way to solo force in contested waters rarely buys peace; it just teaches a coastal power to raise the toll next month.',
     ],
     positionEssays: {
       'yield-dove': {
-        heading: 'Accept Joint Traffic De-Escalation',
+        heading: 'Accept Shared Traffic Rules',
         argument:
-          'Routing vessels through shared international lanes while referring contested inspection claims to maritime arbitration upholds Arendt\'s commitment to lawful public order over theatrical force. De-escalation shields commercial crews, keeps hull insurance viable, and prevents a regional customs quarrel from derailing global grain and energy flows.',
+          'Routing ships through shared lanes while taking inspection rows to international courts puts Arendt\'s respect for lawful order ahead of showy force. Cooling things down protects crews, keeps insurance steady, and stops a local row from choking food and fuel supplies.',
         moralCost:
-          'Accepting interim traffic protocols risks appearing conciliatory toward unilateral coastal pressure, inviting domestic political backlash and encouraging further creeping claims by the Eastern Straits Directorate.',
+          'Accepting temporary traffic rules looks soft under pressure, drawing anger at home and inviting fresh claims from the Eastern Straits Directorate.',
         philosopherVoice: 'arendt',
       },
       'escalate-hawk': {
-        heading: 'Enforce Armed Escort Transit',
+        heading: 'Send Armed Naval Escorts',
         argument:
-          'Asserting unilateral right of passage with visible naval escorts applies Machiavellian deterrence to prove that vital international sea lanes cannot be enclosed by local fiat. If the Eastern Straits Sovereign Defence Committee stands down rather than risk confrontation, freedom of navigation is vindicated decisively.',
+          'Backing free passage with visible warships uses Machiavellian deterrence to show that vital sea lanes cannot be fenced off by local decree. If the coastal defence committee backs down to avoid a clash, free passage holds firmly.',
         moralCost:
-          'If both authorities hold firm in cramped waters, a miscalculation between patrol craft risks casualties, soaring war-risk surcharges, and a prolonged maritime closure.',
+          'If both sides hold course in tight water, one slip between patrol boats risks casualties, soaring insurance bills, and a long shutdown.',
         philosopherVoice: 'machiavelli',
       },
     },
     escalationProse: {
       cooperativeResponse:
-        'Maritime traffic reports confirm that the Eastern Straits Coastal Directorate has pulled back its most assertive inspection cutters, routing commercial vessels through standard separation lanes while its legal advisers engage with international arbitration channels. London marine underwriters have already paused threatened war-risk surcharge hikes.\n\nYet quiet water rarely ends strategic competition. Inside your National Security Council, hawkish advisers caution that tactical restraint from the Eastern Straits may simply reflect port-revenue calculations rather than a settled acceptance of transit law.',
+        'Traffic reports show the Eastern Straits Directorate has pulled back its toughest patrol boats, letting cargo ships use normal lanes while its lawyers join court talks. Marine insurers have already paused planned rate hikes.\n\nCalm water does not end rivalry, though. Hawks on your security council warn that the Directorate\'s restraint may be about short-term port fees, not real respect for sea law.',
       mixedResponse:
-        'Patrol notices from the strait reveal a calculated policy of calibrated friction. The Eastern Straits Coastal Directorate has allowed flagship energy tankers through without incident, yet its coastguard vessels continue shadowing mid-sized dry-bulk carriers and issuing selective administrative boarding delays.\n\nThat ambiguous posture puts your office on a razor edge: too restrained to justify full naval confrontation, yet too disruptive to ignore without eroding confidence among charterers and allied capitals.',
+        'Patrol notices from the strait point to selective harassment. The Eastern Straits Directorate lets flagship gas tankers pass cleanly, while its coastguard shadows smaller grain ships and hands out targeted boarding delays.\n\nYour office sits on a knife-edge: too measured for a full naval showdown, yet too disruptive to ignore without losing the trust of shippers and allies.',
       defectiveResponse:
-        'The Eastern Straits Coastal Directorate has escalated visibly, deploying additional armed coastguard cutters across the primary transit channel and issuing formal notices refusing passage to vessels that decline local inspection fees. Marine insurers have immediately widened war-risk spreads, and several dry-bulk operators are holding outside the strait.\n\nAcross your situation room, naval commanders and trade officials are pressing for an unmistakable response. Two coastal authorities are now converging on the same narrow lane, each watching to see who alters course first.',
+        'The Eastern Straits Directorate has raised the stakes, putting extra armed patrol boats across the main lane and blocking ships that refuse local inspection fees. Marine insurers immediately raised rates, and several cargo firms have anchored outside the strait.\n\nIn your situation room, naval chiefs and trade officials want a clear answer. Two coastal powers are steaming toward the same narrow lane, watching to see who blinks first.',
     },
     socraticObjections: {
       'duty-before-outcome': {
         challenger: 'machiavelli',
-        objectionHeading: 'Legal purity offers thin armour in contested waters',
+        objectionHeading: 'Legal purity is thin armour in contested waters',
         objectionBody:
-          'Kantian adherence to non-coercive maritime norms treats international law as self-enforcing, yet freedom of navigation has historically survived only where states were willing to back it with credible presence. If your principled refusal to escalate allows the Eastern Straits Directorate to normalise arbitrary tolls, your restraint erodes the very law you revere.',
+          'Kant\'s loyalty to peaceful sea rules treats international law as if it enforces itself. Free passage has only ever lasted when states backed it with real presence, and letting solo tolls become normal hollows out the law you respect.',
         sharpQuestion:
-          'What authority remains in international transit law if only one side feels bound to obey it?',
+          'What force is left in sea law if only one side feels bound to obey it?',
       },
       'greatest-shared-good': {
         challenger: 'arendt',
-        objectionHeading: 'Short-term trade calm can conceal long-term legal erosion',
+        objectionHeading: 'Short-term calm can hide long-term legal decay',
         objectionBody:
-          'Utilitarian calculation favours immediate de-escalation because open lanes keep grain prices steady and insurers calm this month, yet appeasing unlawful maritime claims creates a precedent that destabilises other chokepoints worldwide. Avoiding friction today can multiply systemic disorder tomorrow.',
+          'Utilitarian maths favours cooling things down right away because open lanes keep grain prices flat this month. Giving in to unlawful claims, though, sets a precedent that puts other vital sea lanes at risk around the world.',
         sharpQuestion:
-          'Are you genuinely securing the widest public good, or trading away durable maritime law for a season of quiet shipping?',
+          'Are you securing the wider good, or trading away lasting sea law for one calm season?',
       },
       'protect-the-vulnerable': {
         challenger: 'machiavelli',
-        objectionHeading: 'Vulnerable importing nations need open straits, not just calm speeches',
+        objectionHeading: 'Food-importing nations need open lanes, not speeches',
         objectionBody:
-          'John Rawls directs attention to civilian merchant crews and food-importing households exposed to shipping shocks, yet a strait placed permanently under arbitrary nationalist tolls taxes those exact populations indefinitely. Sometimes deterring coercion early is the only way to keep essential corridors genuinely open.',
+          'John Rawls points you toward merchant crews and families hit by food-price shocks. A strait stuck under arbitrary nationalist tolls taxes those exact people forever, though, and stopping coercion early may be the only way to keep lanes open.',
         sharpQuestion:
-          'Which vulnerability weighs heavier: the acute risk of a naval stand-off today, or permanent exposure to political blackmail over vital food lanes?',
+          'Which risk is worse: a sharp stand-off today, or permanent blackmail over food routes?',
       },
       'practical-prudence': {
         challenger: 'arendt',
-        objectionHeading: 'Controlled brinkmanship assumes machines and sailors never err',
+        objectionHeading: 'Controlled brinkmanship assumes sailors never slip',
         objectionBody:
-          'Aristotelian prudence suggests you can calibrate naval presence just short of open conflict, yet narrow shipping channels at night leave almost no margin for human error or rogue radio calls. Hannah Arendt warns that leaders routinely overestimate their command over events once armed vessels close distance.',
+          'Aristotle\'s balance suggests you can dial naval pressure right up to the edge without crossing it. Narrow lanes at night leave almost no room for human error or a hot-headed radio call, and Hannah Arendt warns that leaders always overestimate their control once armed ships close in.',
         sharpQuestion:
-          'At what point does calibrated deterrence become reckless gambling with civilian crews and regional peace?',
+          'Where does careful deterrence turn into gambling with civilian crews and peace?',
       },
       'relational-harmony': {
         challenger: 'sen',
-        objectionHeading: 'Diplomatic quiet must not legitimise arbitrary control',
+        objectionHeading: 'Diplomatic calm must not rubber-stamp unfair tolls',
         objectionBody:
-          'Confucian stewardship prizes mutual restraint and face-saving dialogue between neighbouring coastal authorities, yet quiet accommodation can quietly ratify unfair port fees and selective harassment of smaller flag states. Real security requires transparent rules, not merely lowered voices.',
+          'Confucius prizes mutual restraint and face-saving talks between neighbours. Smooth compromises can easily lock in unfair port fees and harassment of smaller nations, though, and real safety needs open rules, not just quiet voices.',
         sharpQuestion:
-          'Does your pursuit of bilateral calm protect universal transit rights, or merely satisfy the louder coastal power?',
+          'Does chasing calm talks protect everyone\'s right to pass, or just keep the louder power happy?',
       },
       'institutional-responsibility': {
         challenger: 'zhuangzi',
-        objectionHeading: 'Sovereign pride often wears the uniform of institutional duty',
+        objectionHeading: 'National pride often wears the uniform of duty',
         objectionBody:
-          'Hannah Arendt calls on security coordinators to stand guard over international norms, yet nations have marched into needless crises for centuries insisting that prestige equals order. Zhuangzi would ask whether flexing warships over a contested inspection rule defends global law or merely flatters domestic pride.',
+          'Hannah Arendt calls on officials to guard international rules, yet states have marched into needless fights for centuries insisting pride equals order. Zhuangzi would ask if flexing warships defends global law or just flatters vanity at home.',
         sharpQuestion:
-          'Are you upholding an essential international institution, or mistaking national vanity for strategic necessity?',
+          'Are you defending vital sea law, or mistaking national pride for real necessity?',
       },
     },
     closingReflections: {
       heldPrinciple:
-        'You guided the maritime corridor crisis without abandoning the standard of lawful restraint or strategic resolve you declared before the first patrol notice arrived. In security coordination, where crises unfold under intense public glare, steadiness of judgement is often the surest check against miscalculation. Both merchant fleets and foreign chancelleries take quiet note of an office that keeps its compass when the waters narrow.',
+        'You steered the crisis without dropping the standard of lawful restraint or firm resolve you set at the start. When every move plays out under public glare, steady judgement is often the best guard against a fatal slip.',
       revisedPrinciple:
-        'As coastguard deployments and underwriting spreads shifted in real time, you adjusted your maritime posture to meet the channel as it stood rather than as peacetime treaties sketched it. Revising course in a live stand-off is a recognised mark of practical statecraft, provided tactical adaptation does not dissolve long-term legal clarity. The lasting test will be whether shipping lanes remain both peaceful and genuinely open once the headlines move on.',
+        'As patrol boats and insurance costs moved in real time, you adjusted your stance to deal with the strait as it actually was. Shifting course during a live stand-off is normal statecraft, as long as flexibility does not blur long-term legal clarity.',
       mandateLost:
-        'The National Security and Trade Continuity Council withdrew its backing before the transit dispute could settle, unable to reconcile the competing risks of diplomatic concession and naval escalation. Maritime security sits permanently on an unforgiving ridge where caution looks like weakness and firmness looks like provocation. The strait remains busy tonight, under a new coordinator facing the same narrow channel.',
+        'The National Security Council withdrew its backing before the row settled, unable to square the risks of giving ground with those of a naval clash. Maritime security sits on a harsh ridge where caution looks weak and firmness looks reckless.',
     },
     handCrafted: true,
   },
@@ -511,104 +511,104 @@ export const POLICY_DISPATCHES: Record<string, EditorialDispatch> = {
     scenarioId: 'policy-central-bank-guidance',
     motif: 'anchor-pendulum',
     kicker: 'Public Policy | Dispatch VI',
-    subtitle: 'When inflation expectations begin to drift, reassuring words spend credibility faster than hard rates earn it.',
+    subtitle: 'Once people expect prices to keep rising, soothing words burn trust faster than rate hikes can rebuild it.',
     leadPhilosophers: ['kant', 'aristotle'],
     openingEssay: [
-      'Ahead of national wage settlements and a crowded sovereign gilt issuance calendar, the monetary policy briefing book reads like a barometer under falling pressure. Supply-driven price shocks have begun seeping into core services and household expectations, while primary bond dealers study every adjective in your minutes for signs of hesitation. As Deputy Governor for Monetary Stability, you must decide how credibly to defend the inflation anchor while the Sovereign Fiscal and Debt Management Office juggles coalition spending pledges.',
-      'Central banking is the classic arena of costly signalling. Delivering pre-emptive rate tightening and binding balance-sheet guardrails inflicts unmistakable short-term growth pain and raises government debt-service costs, yet proves beyond doubt that price stability will not be bargained away. Issuing stern forward guidance without moving rates, or smoothing uncomfortable forecast revisions until after debt auctions clear, buys temporary political calm at the risk of unmooring market trust and triggering a far costlier tightening later.',
-      'Immanuel Kant and Aristotle anchor the philosophical core of monetary credibility. Kant treats institutional truthfulness as an inviolable duty: smoothing forecasts to ease a treasury auction treats bondholders, workers, and savers as instruments to be managed rather than rational citizens entitled to candid reality. Aristotle adds the discipline of character and practical wisdom: credibility is not a speech delivered in a crisis, but a habit forged through consistent, proportionate action over time.',
+      'Ahead of national pay talks and heavy government borrowing, the central bank briefing looks grim. Supply-driven price jumps are spilling into everyday bills, and bond traders are scanning every word in your minutes for signs of nerve. As Deputy Governor, you must keep prices steady while the Treasury juggles coalition spending promises.',
+      'Central banking runs on costly signals. Raising interest rates early and setting clear limits hurts growth and pushes up government debt bills, yet it proves you are serious about inflation. Giving stern warnings while leaving rates flat, or softening ugly forecasts until debt sales finish, buys brief calm at the risk of losing trust and needing a harsher squeeze later.',
+      'Immanuel Kant and Aristotle sit at the heart of monetary trust. Kant treats honesty as non-negotiable: massaging forecasts to help a Treasury sale treats workers and savers as pawns, not citizens owed the truth. Aristotle adds character: credibility is not one clever speech in a crisis, it is a habit built by steady, measured action.',
     ],
     positionEssays: {
       'costly-signal': {
-        heading: 'Commit Pre-Emptive Tightening & Guardrails',
+        heading: 'Raise Rates Early & Set Clear Limits',
         argument:
-          'Delivering decisive rate tightening alongside published balance-sheet milestones honours Kantian candour by backing words with verifiable, costly action. Anchoring inflation expectations early protects wage earners and savers from the silent erosion of currency trust, even when growth headwinds are politically unpopular.',
+          'Lifting rates early alongside published limits puts Kantian honesty into action by backing words with real steps. Holding down inflation expectations shields workers and savers from losing trust in their money, even when slower growth is unpopular.',
         moralCost:
-          'Tightening pre-emptively squeezes mortgage holders, slows near-term employment, and heightens friction with the Cabinet Economic Committee over rising gilt refinancing costs.',
+          'Moving early squeezes mortgage holders, slows hiring, and sparks open rows with ministers over higher government borrowing bills.',
         philosopherVoice: 'kant',
       },
       'cheap-talk': {
-        heading: 'Issue Vigilant Forward Guidance',
+        heading: 'Give Stern Warnings, Hold Rates',
         argument:
-          'Publishing stern policy minutes and conditional warnings while holding rates steady seeks an Aristotelian mean between premature austerity and reckless complacency. It gives supply-side inflation shocks time to fade while signalling readiness to act if domestic wage settlements break higher.',
+          'Issuing tough minutes and clear warnings while holding rates steady aims for Aristotle\'s balance between acting too soon and doing nothing. It gives supply shocks time to fade while signalling you will move if pay deals jump.',
         moralCost:
-          'If bond dealers and wage negotiators conclude that vigilant speeches are a substitute for action, term premia widen and credibility decays quietly behind polite prose.',
+          'If traders and unions decide stern speeches are replacing real action, borrowing costs jump and trust leaks away behind polished words.',
         philosopherVoice: 'aristotle',
       },
       'bluff-conceal': {
-        heading: 'Smooth Headline Forecast Revisions',
+        heading: 'Soften Headline Forecast Updates',
         argument:
-          'Emphasising benign core components and deferring uncomfortable inflation upgrades until after sovereign debt auctions clear aims to prevent disorderly gilt volatility during a fragile fiscal window. Under short-term crisis management, avoiding an immediate market shock can look like protecting financial stability.',
+          'Highlighting calmer numbers and delaying ugly inflation updates until after bond sales clear tries to prevent market panic during a tight budget window. In short-term crisis handling, heading off a sudden wobble can look like keeping things steady.',
         moralCost:
-          'Curating official forecasts to ease treasury issuance breaches public trust and invites a violent credibility reckoning once lived prices expose the gap.',
+          'Editing official forecasts to help government borrowing breaks public trust and sets up a harsh reckoning once shop prices show the gap.',
         philosopherVoice: 'machiavelli',
       },
     },
     escalationProse: {
       cooperativeResponse:
-        'The Sovereign Fiscal and Debt Management Office has matched your monetary posture with unexpected discipline, publishing a tighter medium-term issuance calendar and backing independent fiscal watchdog baselines without public dissent. Primary bond dealers report firmer gilt auction cover and steadier long-dated inflation expectations.\n\nYet coordinated restraint carries its own political strain. Backbench coalition voices and regional business groups are already warning that joint monetary and fiscal tightness risks choking off investment just as household budgets feel the squeeze.',
+        'The Treasury has matched your stance with rare discipline, publishing a tighter borrowing plan and accepting watchdog numbers without complaint. Bond dealers report healthy demand and steadier long-term inflation expectations.\n\nJoint restraint brings its own political heat. Backbench MPs and local business groups already warn that tight rates and tight budgets will choke off investment as households feel the pinch.',
       mixedResponse:
-        'Signals from the Treasury remain carefully split between reassurance and fiscal ambition. While debt managers publicly affirm respect for central-bank independence, coalition spending pledges continue to expand around the edges of the budget, leaving independent fiscal watchdogs flagging wider medium-term borrowing needs.\n\nYour Monetary Policy Court now operates in an awkward twilight: fiscal policy is neither openly reckless nor fully aligned, forcing you to judge whether verbal vigilance still holds the anchor or whether markets are quietly testing your nerve.',
+        'The Treasury is sending split messages. Debt chiefs publicly praise central-bank independence, while coalition spending pledges keep creeping wider, leaving watchdogs flagging higher borrowing ahead.\n\nYour policy board sits in a grey area: budget policy is neither openly reckless nor lined up with yours, leaving you to judge whether tough words still hold or traders are testing your nerve.',
       defectiveResponse:
-        'The Sovereign Fiscal and Debt Management Office has pressed ahead with unfunded spending commitments ahead of heavy gilt auctions, while senior treasury briefings openly hint that the central bank should look through temporary inflation pressures to protect growth. Term premia have jumped across the yield curve, and collective wage negotiators are revising their opening claims upward.\n\nInside the Monetary Policy Court, the illusion of painless consensus has vanished. Every phrase in your upcoming policy statement will be tested instantly by bond desks watching whether independence survives fiscal pressure.',
+        'The Treasury has pushed ahead with unfunded spending pledges right before big bond sales, while senior briefings hint the bank should ignore inflation to help growth. Borrowing costs have jumped, and unions are raising their opening pay claims.\n\nInside the central bank, any hope of easy agreement is gone. Bond desks will test every line of your next statement the second it lands to see if independence still holds.',
     },
     socraticObjections: {
       'duty-before-outcome': {
         challenger: 'mill',
-        objectionHeading: 'Orthodox toughness can inflict avoidable human recession',
+        objectionHeading: 'Strict toughness can trigger an avoidable downturn',
         objectionBody:
-          'Immanuel Kant demands unwavering fidelity to your statutory inflation remit regardless of political pain, yet supply-driven price shocks do not originate in overheating wages. Tightening aggressively to prove institutional purity can push viable businesses into insolvency and throw ordinary workers out of jobs without fixing the underlying supply bottleneck.',
+          'Kant demands strict loyalty to your inflation target no matter the pain, yet supply shocks do not come from booming wages. Hiking hard just to prove your resolve can push sound firms under and cost real jobs without fixing the supply crunch.',
         sharpQuestion:
-          'If your costly signal anchors bond yields by engineering an unnecessary downturn, have you served the public or merely protected central-bank prestige?',
+          'If your rate hike steadies bond yields by causing a needless slump, did you serve the public or just protect bank prestige?',
       },
       'greatest-shared-good': {
         challenger: 'kant',
-        objectionHeading: 'Managing market mood cannot justify doctoring public truth',
+        objectionHeading: 'Calming markets never excuses doctoring the truth',
         objectionBody:
-          'Defending smoothed forecasts on the grounds that they calm gilt auctions and protect short-term economic stability treats public honesty as a disposable instrument. Once citizens and bondholders suspect the central bank edits uncomfortable data for treasury convenience, the entire foundation of fiat trust cracks.',
+          'Softening forecasts to steady bond sales treats public honesty as a tool to bend when convenient. Once citizens and investors suspect the bank trims awkward numbers for the Treasury, trust in the currency cracks.',
         sharpQuestion:
-          'Would any public institution remain trustworthy if it edited its own forecasts whenever candour became inconvenient?',
+          'Can any public body stay trusted if it edits its own forecasts whenever honesty gets awkward?',
       },
       'protect-the-vulnerable': {
         challenger: 'aristotle',
-        objectionHeading: 'Both runaway prices and harsh rates injure the exposed',
+        objectionHeading: 'High prices and high rates both hurt poorer families',
         objectionBody:
-          'John Rawls urges you to judge monetary policy from the vantage of low-income households with no financial buffer, yet those families stand trapped between two hazards. Unchecked inflation erodes groceries and rent every week, while abrupt rate hikes threaten jobs and variable housing costs.',
+          'John Rawls asks you to judge policy through the eyes of low-income families with no cushion. Those families are caught between two fires, though: rising prices eat into food and rent every week, while sharp rate hikes threaten jobs and housing bills.',
         sharpQuestion:
-          'Which injury will you answer for first: the quiet regressive tax of persistent inflation, or the sharp shock of tighter credit?',
+          'Which harm do you answer for first: steady inflation eating wages, or tighter credit costing jobs?',
       },
       'practical-prudence': {
         challenger: 'arendt',
-        objectionHeading: 'Vigilant rhetoric easily becomes institutional evasion',
+        objectionHeading: 'Tough talk easily becomes a way to duck action',
         objectionBody:
-          'Issuing stern minutes while keeping rates unchanged feels like Aristotelian balance inside a divided committee, yet monetary history is full of central banks that spoke sternly while inflation embedded itself into wage contracts. Hannah Arendt warns that polished caution can disguise a refusal to accept responsibility for an unpopular decision.',
+          'Issuing stern minutes while leaving rates flat feels like sensible balance inside a split board. History is full of central banks that talked tough while inflation baked into pay deals, and Hannah Arendt warns that polished caution often hides a refusal to own an unpopular call.',
         sharpQuestion:
-          'How can markets tell the difference between patient practical wisdom and simple reluctance to act?',
+          'How can markets tell the difference between patient judgement and simple fear of acting?',
       },
       'relational-harmony': {
         challenger: 'kant',
-        objectionHeading: 'Cosy coordination with the Treasury undermines independence',
+        objectionHeading: 'Cosy ties with the Treasury wreck independence',
         objectionBody:
-          'Confucian harmony prizes smooth alignment between monetary and fiscal organs of state, yet central-bank independence exists precisely because elected treasuries face relentless short-term spending pressures. Prioritising cordial relations with the Cabinet Economic Committee risks subordinating price stability to the electoral calendar.',
+          'Confucius values smooth teamwork between arms of the state, yet central banks stay independent precisely because elected treasuries face constant pressure to spend. Putting warm ties with ministers first hands price stability over to the election calendar.',
         sharpQuestion:
-          'When fiscal ambition collides with price stability, does institutional harmony mean cooperation or capitulation?',
+          'When spending plans clash with stable prices, does harmony mean teamwork or surrender?',
       },
       'institutional-responsibility': {
         challenger: 'sen',
-        objectionHeading: 'A narrow remit does not exhaust economic responsibility',
+        objectionHeading: 'One number does not cover your whole public duty',
         objectionBody:
-          'Hannah Arendt stresses strict fidelity to the constitutional role of one\'s own office, yet Amartya Sen reminds us that economic institutions exist to expand human freedom and security, not merely to hit a single statistical target. Treating the inflation number in isolation from employment and household resilience risks mistaking technical compliance for public stewardship.',
+          'Hannah Arendt stresses strict loyalty to your official role, yet Amartya Sen reminds us that economic bodies exist to support human security, not just hit one statistical target. Treating inflation in isolation from jobs mistakes box-ticking for real stewardship.',
         sharpQuestion:
-          'Does guarding your statutory remit mean ignoring the broader human fallout of how you achieve it?',
+          'Does guarding your official target mean tuning out the human cost of how you hit it?',
       },
     },
     closingReflections: {
       heldPrinciple:
-        'You saw the inflation credibility test through without abandoning the standard of candour and stewardship you declared before the gilt calendar peaked. In central banking, trust is built slowly over decades of unglamorous decisions and lost in a single afternoon of evasion. Whether growth softens or bond yields settle, your Monetary Policy Court leaves a legible record of what its word was worth when pressure mounted.',
+        'You saw the test through without dropping the honesty and discipline you set before borrowing peaked. In central banking, trust takes decades of unglamorous calls to build and one afternoon of evasion to lose.',
       revisedPrinciple:
-        'Confronted by shifting fiscal signals and live bond-market tension, you recalibrated your monetary stance before expectations could slip further. Aristotle himself recognised that practical judgement in public office requires reading live evidence rather than reciting yesterday\'s minutes. The true verdict on your pivot will be written in next year\'s wage settlements and whether markets still take the central bank\'s guidance at face value.',
+        'Shifting budget news and live bond strain pushed you to adjust before expectations slipped further. Aristotle knew that practical judgement means reading live evidence, though next year\'s pay deals will show whether markets still take your word.',
       mandateLost:
-        'The Monetary Policy and Financial Stability Court lost confidence in your course before the inflation cycle could turn, caught between markets demanding harder anchors and political principals resisting tighter credit. Monetary leadership sits permanently in the crossfire of competing time horizons, where every rate decision creates visible losers today to protect invisible stability tomorrow. The anchor remains contested, now resting in another pair of hands.',
+        'The policy board lost faith in your line before inflation turned, squeezed between markets demanding firmer action and ministers resisting higher rates. Central banking always sits across clashing timelines, where visible pain today buys invisible safety tomorrow.',
     },
     handCrafted: true,
   },
@@ -617,104 +617,104 @@ export const POLICY_DISPATCHES: Record<string, EditorialDispatch> = {
     scenarioId: 'policy-offshore-wind-tender',
     motif: 'offshore-turbines',
     kicker: 'Public Policy | Dispatch VII',
-    subtitle: 'When sovereign bidders chase the wind at any price, the seabed auction can stall the very transition it promised to fund.',
+    subtitle: 'When state bidders chase seabed leases at any price, the auction stalls the clean energy it meant to fund.',
     leadPhilosophers: ['mill', 'zhuangzi'],
     openingEssay: [
-      'Out beyond the North Sea shipping lanes, prime seabed zones with steady winds and viable grid-connection corridors have become some of the most contested public assets in Europe. As Chief Auction Commissioner at Crown Maritime Energy, you are weighing sealed bids against the Nordic Offshore State Consortium, a sovereign-backed developer with deep state capital and sweeping clean-energy targets. Every envelope sealed in this tender ties together exchequer revenues, turbine supply chains, and household electricity bills for decades.',
-      'Offshore leasing obeys the subtle hazard of a Sealed-Bid Auction under shifting industrial costs. Anchoring bids strictly to bankable turbine and cable-vessel cost curves ensures that winning zones actually get built on time and deliver affordable low-carbon power, yet risks losing prime acreage and disappointing an Exchequer Infrastructure Revenue Committee hungry for headline option fees. Bidding aggressively to sweep the best sites wins immediate political applause, but invites the winner\'s curse: inflated option payments that force projects into delay, renegotiation, or costly strike-price relief once steel and vessel rates climb.',
-      'John Stuart Mill and Zhuangzi offer a remarkably apt pairing for this maritime tender. Mill widens the calculus beyond the auction night press release to the millions of ratepayers and the climate ledger: a public concession succeeds only when it produces real, bankable gigawatts of clean electricity at fair cost. Zhuangzi adds an ancient warning against acquisitive fever: grasping greedily for every prime zone turns triumph into entanglement, whereas knowing when to let an overpriced parcel pass preserves the strength to build well.',
+      'Beyond the North Sea shipping lanes, prime seabed zones with steady wind have become some of Europe\'s hottest public assets. As Chief Auction Commissioner at Crown Maritime Energy, you are bidding against the Nordic State Consortium, a rich state-backed rival with huge green targets. Every sealed bid locks in treasury income, turbine jobs, and household power bills for decades.',
+      'Offshore auctions carry the classic winner\'s curse when build costs are moving fast. Tying bids to realistic turbine and ship costs means winning sites actually get built on time for fair bills, though you risk losing prime plots and angering a revenue committee hungry for big upfront fees. Bidding high to sweep the best zones wins cheers on auction night, then leads to stalled builds or bailouts when steel and vessel prices climb.',
+      'John Stuart Mill and Zhuangzi make a sharp pair for this tender. Mill looks past auction headlines to millions of bill-payers: a lease only works if it puts real, affordable clean power onto the grid. Zhuangzi adds an older warning against greed: grabbing blindly for every prime plot turns a win into a trap, while letting an overpriced site go leaves you strong enough to build properly.',
     ],
     positionEssays: {
       'disciplined-bid': {
-        heading: 'Anchor Bids to Bankable Cost Curves',
+        heading: 'Tie Bids to Realistic Build Costs',
         argument:
-          'Capping option fee commitments strictly to verified turbine-supply and grid-connection baselines reflects Zhuangzi\'s restraint, refusing to let sovereign rivalry turn clean-energy development into an unbuildable balance-sheet trap. Letting inflated parcels pass preserves capital for real steel in the water rather than paper headlines.',
+          'Capping lease fees at checked turbine and grid costs puts Zhuangzi\'s restraint to work, refusing to let rivalry turn green energy into an unbuildable mess. Letting overpriced plots go keeps cash free for real turbines in the water, not paper headlines.',
         moralCost:
-          'Strict cost-curve discipline risks ceding prime North Sea seabed zones to the Nordic Consortium, drawing sharp criticism from the Exchequer Infrastructure Revenue Committee.',
+          'Strict cost limits risk handing prime North Sea zones to the Nordic Consortium, drawing heavy fire from the revenue committee.',
         philosopherVoice: 'zhuangzi',
       },
       'market-bid': {
-        heading: 'Track European Clearing Benchmarks',
+        heading: 'Match European Market Rates',
         argument:
-          'Submitting competitive bids aligned with prevailing North Sea lease valuations and balanced inflation indexation aims for Mill\'s greatest shared good: fair public revenues for the Exchequer alongside realistic build economics for ratepayers. It keeps Crown Maritime Energy in contention without abandoning commercial gravity.',
+          'Setting bids in line with current North Sea lease prices and fair inflation adjustments aims for Mill\'s widest good: solid treasury income alongside workable power bills. It keeps Crown Maritime competitive without losing touch with reality.',
         moralCost:
-          'Tracking prevailing European benchmarks still leaves projects vulnerable if specialist vessel shortages or interest-rate shifts push actual build costs above consensus.',
+          'Matching market rates still leaves projects exposed if ship shortages or higher interest rates push build costs past forecasts.',
         philosopherVoice: 'mill',
       },
       'overbid-blitz': {
-        heading: 'Bid Aggressively to Sweep Prime Zones',
+        heading: 'Bid High to Sweep Prime Zones',
         argument:
-          'Committing headline seabed option fees well above build-cost baselines seeks to lock rival state-backed developers out of the most productive wind corridors and secure long-term national energy sovereignty. In finite coastal waters, capturing prime acreage first can look like the only way to guarantee strategic scale.',
+          'Putting upfront fees well above build-cost limits tries to lock rival state firms out of the best wind spots and secure long-term national power. In limited coastal waters, grabbing the best sites first can look like the only way to win scale.',
         moralCost:
-          'Winning through overbidding inflates strike prices, strains public finances, and risks stalled construction or forfeiture disputes when turbine supply chains tighten.',
+          'Overbidding drives up power prices, strains public cash, and risks stalled builds or cancelled leases when turbine supply tightens.',
         philosopherVoice: 'machiavelli',
       },
     },
     escalationProse: {
       cooperativeResponse:
-        'Soundings from turbine manufacturers and specialist cable-laying vessel operators suggest that the Nordic Offshore State Consortium is bidding with unexpected valuation discipline. Despite deep sovereign backing, its transition ministry appears chastened by recent offshore impairments elsewhere in Europe and is pricing bids around realistic delivery curves.\n\nRational restraint from a state-backed rival clears the path for bankable North Sea build-out, yet it also creates a quiet temptation inside your own revenue committee: if Nordic is holding back, a sharper push could sweep the premier zones and deliver a headline windfall.',
+        'Word from turbine makers and cable-ship crews suggests the Nordic Consortium is bidding with surprise restraint. Despite deep state pockets, its ministry looks shaken by recent offshore losses elsewhere and is pricing bids around real build costs.\n\nSensible restraint from a rival opens the door to a buildable North Sea plan. It also brings a clear temptation inside your revenue committee: if Nordic is holding back, a higher bid could sweep the best zones and bring a quick windfall.',
       mixedResponse:
-        'Market intelligence around the Nordic Consortium points to a calibrated middle course. Sovereign guarantee disclosures indicate ample capacity to match prevailing European clearing benchmarks, though treasury advisers in the Nordic ministry have resisted authorising an open-ended bidding war.\n\nYour commission now faces the classic sealed-tender inflection point: close enough to bankable clearing value to build responsibly, yet close enough to competitive anxiety that a small misjudgement could cost either prime seabed or future project viability.',
+        'Market checks around the Nordic Consortium point to a middle line. State guarantee papers show room to match European market rates, though treasury advisers in the Nordic ministry have resisted signing off on an all-out bidding war.\n\nYour team sits right at the turning point: close enough to fair value to build responsibly, yet close enough to competitive nerves that one slip costs either prime seabed or future viability.',
       defectiveResponse:
-        'Channel checks across European offshore supply chains confirm that the Nordic Offshore State Consortium has secured expanded sovereign guarantees aimed at sweeping the premier North Sea zones regardless of near-term turbine congestion. Its ministry appears focused on locking up strategic clean-energy territory first and absorbing cost overruns later.\n\nInside the Exchequer Infrastructure Revenue Committee, pressure is mounting not to be outbid on national seabed. The sealed tender now tests whether you fear losing acreage today more than presiding over stranded, overpriced wind farms tomorrow.',
+        'Supply-chain checks confirm the Nordic Consortium has extra state backing to sweep the top North Sea zones despite tight turbine supplies. Its ministry looks set on locking up prime green territory first and dealing with cost overruns later.\n\nInside your revenue committee, pressure is building not to be outbid on national seabed. The tender now comes down to what you fear more: losing prime plots today, or owning stranded, overpriced wind farms tomorrow.',
     },
     socraticObjections: {
       'duty-before-outcome': {
         challenger: 'mill',
-        objectionHeading: 'Rigid cost formulas can miss the public stakes of control',
+        objectionHeading: 'Rigid cost formulas can miss the stakes of control',
         objectionBody:
-          'Kantian adherence to strict valuation rules treats your internal baseline as an inviolable boundary, yet if a foreign state consortium sweeps every prime domestic seabed corridor, national energy planning and grid integration grow harder to coordinate. Pure fidelity to spreadsheet discipline does not automatically safeguard public energy resilience.',
+          'Kant\'s loyalty to strict rules treats your cost spreadsheet as an untouchable line, yet if a foreign state firm sweeps every prime seabed corridor, national grid planning gets much harder. Sticking faithfully to a formula does not automatically protect public power.',
         sharpQuestion:
-          'If sticking rigidly to your cost curve hands the best North Sea wind zones to a rival state consortium, have you truly fulfilled your public trust?',
+          'If clinging to your cost limit hands the best wind zones to a foreign state rival, did you keep public trust?',
       },
       'greatest-shared-good': {
         challenger: 'zhuangzi',
-        objectionHeading: 'Overreaching for green scale can stall the transition itself',
+        objectionHeading: 'Chasing green scale too hard can stall the transition',
         objectionBody:
-          'Mill\'s utilitarian urgency for rapid offshore capacity can tempt commissioners to stretch option fees in the name of climate leadership, yet stalled, bankrupt wind tenders generate zero clean electricity. Zhuangzi observes that forcing grand outcomes beyond natural limits often breaks the very vessel meant to carry them.',
+          'Mill\'s push for fast offshore power can tempt officials to overpay in the name of climate leadership, yet stalled, bankrupt wind farms produce zero electricity. Zhuangzi points out that forcing grand plans past real limits breaks the very vessel meant to carry them.',
         sharpQuestion:
-          'Does winning an overpriced seabed concession accelerate decarbonisation, or simply trade real turbines for years of renegotiation?',
+          'Does winning an overpriced lease speed up green power, or just trade real turbines for years of renegotiation?',
       },
       'protect-the-vulnerable': {
         challenger: 'machiavelli',
-        objectionHeading: 'Ceding prime wind sites still leaves households exposed',
+        objectionHeading: 'Giving up prime wind sites still leaves families exposed',
         objectionBody:
-          'John Rawls asks you to protect low-income electricity consumers from inflated strike prices caused by auction fever, yet walking away from the most productive wind corridors forces domestic power systems onto pricier marginal generation. Financial restraint alone does not lower winter heating bills if cleaner supply never materialises.',
+          'John Rawls asks you to shield poorer bill-payers from inflated power prices caused by auction fever. Walking away from the windiest sites pushes the grid onto pricier backup power, though, and restraint alone will not cut winter bills if cheap clean power never arrives.',
         sharpQuestion:
-          'How do you shield ordinary ratepayers if your caution leaves the country reliant on costlier backup power?',
+          'How do you protect ordinary bill-payers if caution leaves the country relying on costlier backup power?',
       },
       'practical-prudence': {
         challenger: 'kant',
-        objectionHeading: 'Following market benchmarks can disguise collective folly',
+        objectionHeading: 'Following market rates can disguise group folly',
         objectionBody:
-          'Tracking prevailing European clearing prices sounds admirably prudent in a treasury briefing, yet offshore auctions have repeatedly seen entire sectors bid past buildable economics together. Borrowing consensus valuations does not make an unviable bid responsible; it merely ensures you fail in respectable company.',
+          'Matching current European lease prices sounds sensible in a briefing, yet offshore auctions have repeatedly seen whole sectors bid past buildable costs together. Copying the crowd does not make a bad bid wise; it just lets you fail in polite company.',
         sharpQuestion:
-          'Are you exercising independent public judgement, or hiding behind European benchmarks so no one can blame your bid alone?',
+          'Are you using your own judgement, or hiding behind market rates so nobody blames your bid alone?',
       },
       'relational-harmony': {
         challenger: 'sen',
-        objectionHeading: 'Quiet sovereign accommodation can shortchange taxpayers',
+        objectionHeading: 'Cosy restraint between states can shortchange taxpayers',
         objectionBody:
-          'Confucian restraint values balanced regional coexistence between neighbouring North Sea energy authorities, yet a sealed public concession exists to secure fair value for a shared national resource. Too much implicit deference between state bidders risks underpricing public seabed assets needed to fund wider infrastructure.',
+          'Confucius values balanced coexistence between neighbouring energy ministries, yet a public auction exists to get fair value for a shared national asset. Too much unspoken deference between state bidders risks selling public seabed too cheaply.',
         sharpQuestion:
-          'Where does disciplined valuation end and quiet comfort at the taxpayer\'s expense begin?',
+          'Where does disciplined pricing end and undercharging at the taxpayer\'s expense begin?',
       },
       'institutional-responsibility': {
         challenger: 'zhuangzi',
-        objectionHeading: 'Sweeping every parcel can turn a steward into a hostage',
+        objectionHeading: 'Sweeping every plot can turn a steward into a hostage',
         objectionBody:
-          'Hannah Arendt reminds public commissioners that energy infrastructure carries generational duty beyond annual revenue tables, yet institutional pride can easily morph into territorial obsession. Winning every contested North Sea zone on punishing terms locks the public balance sheet into years of supply-chain vulnerability.',
+          'Hannah Arendt reminds officials that energy infrastructure carries a duty to future generations, yet institutional pride easily turns into a land grab. Winning every contested North Sea zone on harsh terms locks public finances into years of supply-chain risk.',
         sharpQuestion:
-          'Does responsible stewardship mean claiming the largest map, or retaining the freedom to deliver clean power that actually gets built?',
+          'Does good stewardship mean claiming the biggest map, or keeping the freedom to deliver wind farms that actually get built?',
       },
     },
     closingReflections: {
       heldPrinciple:
-        'You sealed Crown Maritime Energy\'s final tender without surrendering the valuation discipline or public-interest lens you set before the envelopes opened. In high-profile state auctions where political prestige routinely drowns out engineering arithmetic, keeping a clear compass is rare statecraft. Long after the option-fee press releases fade, the turbines turning steadily offshore will deliver the truer judgement.',
+        'You sealed Crown Maritime\'s final bid without dropping the cost discipline or public-interest lens you set before the envelopes opened. In big state auctions where prestige often drowns out simple maths, holding a steady line is rare.',
       revisedPrinciple:
-        'Reading the competitive heat from the Nordic Consortium and the expectations of the Exchequer, you adjusted your bidding line before the tender closed. Revising valuation boundaries under live sovereign competition captures the real tension between avoiding the winner\'s curse and defending strategic energy assets. The measure of your pivot will be whether steel enters the water on schedule without passing auction fever onto household bills.',
+        'Reading the heat from the Nordic Consortium and the mood at the Exchequer, you adjusted your bid before the tender closed. Shifting limits under live competition reflects the real tug-of-war between dodging the winner\'s curse and defending key energy sites.',
       mandateLost:
-        'The Exchequer Infrastructure Revenue Committee withdrew its backing before the concession strategy could prove itself across the build-out cycle, dissatisfied with either the foregone seabed acreage or the fiscal exposure left on the ledger. Public auctions for finite natural resources sit permanently between impatient revenue targets and slow industrial reality. Your departure leaves the North Sea horizon waiting on a successor to balance the same unforgiving equation.',
+        'The revenue committee pulled its backing before the build cycle could play out, unhappy with either the lost seabed or the financial risk left on the books. Auctions for scarce natural resources always sit between impatient revenue targets and slow industrial reality.',
     },
     handCrafted: true,
   },

@@ -19,9 +19,9 @@ export const PRINCIPLE_DEFINITIONS: Record<PrincipleId, PrincipleDefinition> = {
     philosopherId: 'kant',
     tradition: 'Deontological Ethics',
     maxim:
-      'Honour universal rules and refuse to treat counterparties merely as instruments of short-term leverage.',
+      'Stick to rules that apply to everyone, and do not treat people as tools for quick gain.',
     testQuestion:
-      'Could this conduct stand as a universal rule if every actor in the system adopted it?',
+      'Would this choice still hold up if everyone followed the same rule?',
     alignedCategories: ['cooperative'],
   },
   'greatest-shared-good': {
@@ -30,9 +30,9 @@ export const PRINCIPLE_DEFINITIONS: Record<PrincipleId, PrincipleDefinition> = {
     philosopherId: 'mill',
     tradition: 'Classical Utilitarianism',
     maxim:
-      'Pursue the course that yields the largest durable aggregate welfare across all affected parties.',
+      'Back the choice that brings the biggest lasting gain for everyone affected.',
     testQuestion:
-      'Does this move enlarge total shared surplus over the full horizon, or merely shift value onto one ledger?',
+      'Does this move grow the shared pie over time, or just take from one side to pay the other?',
     alignedCategories: ['cooperative', 'mixed'],
   },
   'protect-the-vulnerable': {
@@ -41,9 +41,9 @@ export const PRINCIPLE_DEFINITIONS: Record<PrincipleId, PrincipleDefinition> = {
     philosopherId: 'rawls',
     tradition: 'Justice as Fairness',
     maxim:
-      'Guard the worst-off position first and refuse bargains that push exposed parties below a fair floor.',
+      'Protect the worst-off side first, and reject deals that leave exposed people below a fair floor.',
     testQuestion:
-      'Would you endorse this settlement behind a veil of ignorance without knowing which side of the table you occupy?',
+      'Would you still back this deal if you did not know which side of the table you would sit on?',
     alignedCategories: ['cooperative', 'mixed'],
   },
   'practical-prudence': {
@@ -52,9 +52,9 @@ export const PRINCIPLE_DEFINITIONS: Record<PrincipleId, PrincipleDefinition> = {
     philosopherId: 'machiavelli',
     tradition: 'Political Realism',
     maxim:
-      'Protect institutional survival and realistic leverage before offering unilateral concessions.',
+      'Protect your own survival and real leverage before giving ground on your own.',
     testQuestion:
-      'Does this move safeguard your standing against an aggressive counterparty, or expose the mandate to ruin?',
+      'Does this move protect your position against a tough rival, or leave your mandate exposed?',
     alignedCategories: ['mixed', 'defective'],
   },
   'relational-harmony': {
@@ -63,9 +63,9 @@ export const PRINCIPLE_DEFINITIONS: Record<PrincipleId, PrincipleDefinition> = {
     philosopherId: 'confucius',
     tradition: 'Confucian Role Ethics',
     maxim:
-      'Sustain reciprocal trust and faithful role obligations so long-term institutional order can hold.',
+      'Keep trust and shared obligations intact so long-term partnerships can hold.',
     testQuestion:
-      'Does this decision strengthen mutual credibility and honour the duties owed to peers and principals?',
+      'Does this choice build mutual trust and honour what you owe to partners and bosses?',
     alignedCategories: ['cooperative', 'mixed'],
   },
   'institutional-responsibility': {
@@ -74,9 +74,9 @@ export const PRINCIPLE_DEFINITIONS: Record<PrincipleId, PrincipleDefinition> = {
     philosopherId: 'arendt',
     tradition: 'Civic Republicanism & Responsibility',
     maxim:
-      'Exercise independent public judgement rather than sheltering behind narrow mandates or procedural routine.',
+      'Use your own public judgement instead of hiding behind a narrow brief or routine rules.',
     testQuestion:
-      'Can you defend this choice openly in the public square as your own considered judgement?',
+      'Could you stand up in public and defend this choice as your own considered call?',
     alignedCategories: ['cooperative'],
   },
 };
@@ -160,14 +160,14 @@ export function evaluateEditorialConsistency(
 
   let commentary: string;
   if (verdict === 'Steadfast') {
-    commentary = `Your record matched ${principle.label} (${philosopher.name}) across ${alignedChapters} of ${totalChapters} ${totalChapters === 1 ? 'chapter' : 'chapters'}, holding your line under strategic pressure.`;
+    commentary = `Your choices matched ${principle.label} (${philosopher.name}) in ${alignedChapters} of ${totalChapters} ${totalChapters === 1 ? 'chapter' : 'chapters'}. You held your line under pressure.`;
   } else if (verdict === 'Pragmatic shift') {
     commentary =
       commitment.socraticStance === 'revised'
-        ? `After facing the Socratic challenge, you revised your commitment to ${principle.label} (${philosopher.name}), aligning ${alignedChapters} of ${totalChapters} ${totalChapters === 1 ? 'chapter' : 'chapters'} with your opening maxim.`
-        : `Your actions aligned with ${principle.label} (${philosopher.name}) in ${alignedChapters} of ${totalChapters} chapters, adjusting course once the counterparty's incentives came into view.`;
+        ? `After the challenge, you changed your stance on ${principle.label} (${philosopher.name}), matching your opening rule in ${alignedChapters} of ${totalChapters} ${totalChapters === 1 ? 'chapter' : 'chapters'}.`
+        : `Your choices matched ${principle.label} (${philosopher.name}) in ${alignedChapters} of ${totalChapters} chapters. You changed course once the other side's motives became clear.`;
   } else {
-    commentary = `You declared ${principle.label} (${philosopher.name}) but acted outside its aligned categories in ${totalChapters === 1 ? 'the opening chapter' : 'both chapters'}, exposing a sharp gap between stated principle and strategic conduct.`;
+    commentary = `You picked ${principle.label} (${philosopher.name}) but acted against it in ${totalChapters === 1 ? 'the opening chapter' : 'both chapters'}, leaving a clear gap between your words and your moves.`;
   }
 
   return {
