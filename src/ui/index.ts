@@ -7,5 +7,13 @@ export {
 export { DebriefView, type DebriefViewProps } from './DebriefView';
 export { FieldGuideView, type FieldGuideViewProps } from './FieldGuideView';
 export { Header, type AppView, type HeaderProps } from './Header';
+export {
+  MacroProjectionChart,
+  type MacroProjectionChartProps,
+} from './MacroProjectionChart';
 export { PayoffMatrix, type PayoffMatrixProps } from './PayoffMatrix';
 export { PlayView, type PlayViewProps } from './PlayView';
+export {
+  PolicyEncoreView,
+  type PolicyEncoreViewProps,
+} from './PolicyEncoreView';

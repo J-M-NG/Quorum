@@ -15,6 +15,7 @@ import {
   FieldGuideView,
   Header,
   PlayView,
+  PolicyEncoreView,
 } from './ui';
 
 function getInitialTheme(): 'light' | 'dark' {
@@ -139,6 +140,17 @@ export function App() {
             onNextRandomSeed={handleLoadRandom}
             onReplaySeed={() => dispatch({ type: 'RESTART_SEED' })}
             onLoadDaily={handleLoadDaily}
+            onEnterEncore={() => dispatch({ type: 'ENTER_ENCORE' })}
+          />
+        );
+
+      case 'encore':
+        return (
+          <PolicyEncoreView
+            run={state.run}
+            onReturnToDebrief={() => dispatch({ type: 'RETURN_TO_DEBRIEF' })}
+            onNextRandomSeed={handleLoadRandom}
+            onReplaySeed={() => dispatch({ type: 'RESTART_SEED' })}
           />
         );
     }

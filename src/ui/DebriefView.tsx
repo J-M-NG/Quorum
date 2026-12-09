@@ -5,12 +5,14 @@ import { buildSeedUrl } from '../engine/dailySeed';
 import { getRegimeMeta } from '../engine/macroState';
 import type { ActionId, RunState } from '../engine/types';
 import { CounterfactualSimulator } from './CounterfactualSimulator';
+import { MacroProjectionChart } from './MacroProjectionChart';
 
 export interface DebriefViewProps {
   run: RunState;
   onNextRandomSeed: () => void;
   onReplaySeed: () => void;
   onLoadDaily: () => void;
+  onEnterEncore?: () => void;
 }
 
 type DebriefTabId = 'incentive-map' | 'value-leakage' | 'philosophical-lens';
@@ -33,6 +35,7 @@ export function DebriefView({
   onNextRandomSeed,
   onReplaySeed,
   onLoadDaily,
+  onEnterEncore,
 }: DebriefViewProps) {
   const { debrief, config, rounds, mandate, hypothesis } = run;
   const [activeTab, setActiveTab] = useState<DebriefTabId>('incentive-map');
@@ -416,6 +419,8 @@ export function DebriefView({
               </p>
             </div>
 
+            <MacroProjectionChart projection={debrief.macroProjection} />
+
             <div className="jm-stack jm-stack--tight">
               <h3>Active strategic concepts</h3>
               <ul className="jm-list">
@@ -517,6 +522,15 @@ export function DebriefView({
           >
             Next random seed
           </button>
+          {onEnterEncore ? (
+            <button
+              type="button"
+              className="jm-button jm-button--tonal"
+              onClick={onEnterEncore}
+            >
+              Act 4: Fix the rules
+            </button>
+          ) : null}
           <button
             type="button"
             className="jm-button jm-button--secondary"

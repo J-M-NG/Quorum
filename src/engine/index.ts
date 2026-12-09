@@ -10,4 +10,6 @@ export * from './agents';
 export * from './calibration';
 export * from './debriefPyramid';
 export * from './counterfactual';
+export * from './macroProjection';
+export * from './policyEncore';
 export * from './simulation';
