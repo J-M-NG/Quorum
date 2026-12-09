@@ -6,6 +6,10 @@ export {
 } from './CounterfactualSimulator';
 export { DebriefView, type DebriefViewProps } from './DebriefView';
 export { FieldGuideView, type FieldGuideViewProps } from './FieldGuideView';
+export {
+  FieldNotebookView,
+  type FieldNotebookViewProps,
+} from './FieldNotebookView';
 export { Header, type AppView, type HeaderProps } from './Header';
 export {
   MacroProjectionChart,

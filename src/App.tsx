@@ -7,12 +7,20 @@ import {
   parseSeedFromSearch,
   todayUtcIso,
 } from './engine';
+import {
+  createEmptyNotebook,
+  loadNotebookFromStorage,
+  recordRunToNotebook,
+  saveNotebookToStorage,
+  type FieldNotebookState,
+} from './state/fieldNotebook';
 import { appReducer, createInitialAppState } from './state/runReducer';
 import {
   BriefingView,
   CheckpointView,
   DebriefView,
   FieldGuideView,
+  FieldNotebookView,
   Header,
   PlayView,
   PolicyEncoreView,
@@ -31,6 +39,9 @@ function getInitialTheme(): 'light' | 'dark' {
 
 export function App() {
   const randomNonceRef = useRef(1);
+  const mainRef = useRef<HTMLElement | null>(null);
+  const hasMountedRef = useRef(false);
+  const lastRecordedDebriefRef = useRef<object | null>(null);
 
   const [state, dispatch] = useReducer(appReducer, undefined, () => {
     const dailySeed = formatDailySeed(todayUtcIso());
@@ -43,6 +54,9 @@ export function App() {
   });
 
   const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
+  const [notebook, setNotebook] = useState<FieldNotebookState>(() =>
+    loadNotebookFromStorage(),
+  );
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -57,6 +71,34 @@ export function App() {
       window.history.replaceState(null, '', nextUrl);
     }
   }, [state.run.config.seed]);
+
+  useEffect(() => {
+    saveNotebookToStorage(notebook);
+  }, [notebook]);
+
+  useEffect(() => {
+    const debrief = state.run.debrief;
+    if (!debrief) {
+      lastRecordedDebriefRef.current = null;
+      return;
+    }
+    if (lastRecordedDebriefRef.current === debrief) {
+      return;
+    }
+    lastRecordedDebriefRef.current = debrief;
+    const recordedAtIso = new Date().toISOString();
+    setNotebook((current) =>
+      recordRunToNotebook(current, state.run, recordedAtIso),
+    );
+  }, [state.run]);
+
+  useEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+    mainRef.current?.focus({ preventScroll: false });
+  }, [state.view, state.run.phase]);
 
   const handleLoadDaily = () => {
     const dailySeed = formatDailySeed(todayUtcIso());
@@ -90,6 +132,18 @@ export function App() {
     if (state.view === 'guide') {
       return (
         <FieldGuideView
+          onBackToPlay={() => dispatch({ type: 'SET_VIEW', view: 'play' })}
+        />
+      );
+    }
+
+    if (state.view === 'notebook') {
+      return (
+        <FieldNotebookView
+          notebook={notebook}
+          onReplaySeed={handleLoadCustomSeed}
+          onReplaceNotebook={(next) => setNotebook(next)}
+          onClearNotebook={() => setNotebook(createEmptyNotebook())}
           onBackToPlay={() => dispatch({ type: 'SET_VIEW', view: 'play' })}
         />
       );
@@ -167,7 +221,12 @@ export function App() {
         theme={theme}
         onToggleTheme={handleToggleTheme}
       />
-      <main id="main-content" className="jm-container jm-stack jm-stack--loose">
+      <main
+        ref={mainRef}
+        id="main-content"
+        tabIndex={-1}
+        className="jm-container jm-stack jm-stack--loose"
+      >
         {renderMainContent()}
       </main>
       <footer className="jm-footer">
