@@ -6,6 +6,7 @@ import {
 } from './agents';
 import { getArchetype, getParetoOptimalPlayerPayoff, getPayoff } from './archetypes';
 import { scoreCalibration } from './calibration';
+import { projectMacroTrajectory } from './macroProjection';
 import {
   applyMacroTransition,
   evaluateRegimes,
@@ -585,6 +586,12 @@ export function buildDebriefPyramid(state: RunState): DebriefPyramid {
 
   const framingSummary = `${config.scenario.title} (${archetype.name}, ${config.scenario.domainLabel}) completed ${state.rounds.length} of ${config.totalRounds} rounds under ${modifierLabels}. Final score: ${state.playerTotal} to ${state.opponentTotal}.`;
 
+  const macroProjection = projectMacroTrajectory({
+    config,
+    rounds: state.rounds,
+    macro: state.macro,
+  });
+
   return {
     governingThought,
     framingSummary,
@@ -627,5 +634,6 @@ export function buildDebriefPyramid(state: RunState): DebriefPyramid {
       lensCard: getConceptCard(trueLens),
       modifierCards: config.modifiers.map((id) => getConceptCard(id)),
     },
+    macroProjection,
   };
 }

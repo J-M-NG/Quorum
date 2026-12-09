@@ -27,6 +27,8 @@ export type RunAction =
   | { type: 'USE_DILIGENCE'; kind: DiligenceKind }
   | { type: 'PLAY_ROUND'; action: ActionId }
   | { type: 'SUBMIT_CHECKPOINT'; hypothesis: MidRunHypothesis }
+  | { type: 'ENTER_ENCORE' }
+  | { type: 'RETURN_TO_DEBRIEF' }
   | { type: 'RESTART_SEED'; seed?: string; isDailySeed?: boolean; scenarioId?: string };
 
 /**
@@ -74,6 +76,7 @@ export function appReducer(state: AppState, action: RunAction): AppState {
     case 'USE_DILIGENCE':
       if (
         state.run.phase === 'debrief' ||
+        state.run.phase === 'encore' ||
         !canUseDiligence(state.run, action.kind)
       ) {
         return state;
@@ -99,6 +102,30 @@ export function appReducer(state: AppState, action: RunAction): AppState {
       return {
         ...state,
         run: submitCheckpoint(state.run, action.hypothesis),
+      };
+
+    case 'ENTER_ENCORE':
+      if (state.run.phase !== 'debrief') {
+        return state;
+      }
+      return {
+        ...state,
+        run: {
+          ...state.run,
+          phase: 'encore',
+        },
+      };
+
+    case 'RETURN_TO_DEBRIEF':
+      if (state.run.phase !== 'encore') {
+        return state;
+      }
+      return {
+        ...state,
+        run: {
+          ...state.run,
+          phase: 'debrief',
+        },
       };
 
     case 'RESTART_SEED': {

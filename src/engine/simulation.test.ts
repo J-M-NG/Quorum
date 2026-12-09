@@ -152,6 +152,7 @@ describe('simulation engine', () => {
       expect(state.debrief?.mandateHeld).toBe(true);
       expect(state.debrief?.calibration).not.toBeNull();
       expect(state.debrief?.valueLeakage.counterfactuals).toHaveLength(3);
+      expect(state.debrief?.macroProjection.points).toHaveLength(51);
       expect(state.debrief?.governingThought).not.toContain('\u2014');
     }
   });
@@ -385,6 +386,11 @@ describe('simulation engine', () => {
     expect(alwaysCoop.opponentTotal).toBe(state.opponentTotal);
     expect(alwaysCoop.finalMandate).toBe(state.mandate.score);
     expect(alwaysCoop.deltaVsActual).toBe(0);
+
+    expect(debriefA.macroProjection.points).toHaveLength(51);
+    expect(debriefA.macroProjection.points.map((point) => point.cycle)).toEqual(
+      Array.from({ length: 51 }, (_, index) => index),
+    );
   });
 
   it('validates that SCENARIOS actionCopy and diligencePrompts match ARCHETYPES', () => {
@@ -568,8 +574,10 @@ describe('simulation engine', () => {
       (file) => file.endsWith('.ts') && !file.endsWith('.test.ts'),
     );
 
-    expect(files.length).toBeGreaterThanOrEqual(12);
+    expect(files.length).toBeGreaterThanOrEqual(14);
     expect(files).toContain('counterfactual.ts');
+    expect(files).toContain('macroProjection.ts');
+    expect(files).toContain('policyEncore.ts');
 
     for (const file of files) {
       const content = readFileSync(join(engineDir, file), 'utf8');

@@ -265,9 +265,10 @@ export interface DebriefPyramid {
     lensCard: ConceptCard;
     modifierCards: ConceptCard[];
   };
+  macroProjection: MacroProjectionResult;
 }
 
-export type RunPhase = 'briefing' | 'playing' | 'checkpoint' | 'debrief';
+export type RunPhase = 'briefing' | 'playing' | 'checkpoint' | 'debrief' | 'encore';
 
 export interface RunConfig {
   seed: string;
@@ -316,4 +317,99 @@ export interface CustomCounterfactualResult {
   revokedRound: number | null;
   finalMacro: MacroGauges;
   finalRegimes: RegimeShiftId[];
+}
+
+export type MacroEquilibriumLabel =
+  | 'Cooperative lock-in'
+  | 'Fragile mixed balance'
+  | 'Defection cascade'
+  | 'Captured concentration';
+
+export interface MacroProjectionPoint {
+  cycle: number;
+  coopShare: number;
+  trust: number;
+  stability: number;
+  concentration: number;
+  activeRegimes: RegimeShiftId[];
+}
+
+export interface MacroTippingEvent {
+  regime: RegimeShiftId;
+  label: string;
+  cycle: number;
+  direction: 'triggered' | 'recovered';
+}
+
+export interface MacroProjectionResult {
+  cycles: number;
+  points: MacroProjectionPoint[];
+  finalPoint: MacroProjectionPoint;
+  equilibriumLabel: MacroEquilibriumLabel;
+  tippingEvents: MacroTippingEvent[];
+  summary: string;
+}
+
+export type PolicyLeverId =
+  | 'mandatory-disclosure'
+  | 'defection-levy'
+  | 'shared-escrow'
+  | 'mandate-horizon-extension'
+  | 'concentration-cap'
+  | 'public-backstop';
+
+export interface PolicyLeverDefinition {
+  id: PolicyLeverId;
+  name: string;
+  mechanismSummary: string;
+  tradeoffHint: string;
+}
+
+export type UnintendedConsequenceMechanism =
+  | "Goodhart's Law"
+  | 'Cobra Effect'
+  | 'Moral Hazard'
+  | 'Coordination Chill'
+  | 'Club Capture'
+  | 'Accountability Drift';
+
+export interface UnintendedConsequence {
+  id: string;
+  mechanism: UnintendedConsequenceMechanism;
+  severity: 'warning' | 'error';
+  title: string;
+  explanation: string;
+  triggeredByLevers: PolicyLeverId[];
+}
+
+export type PolicyEncorePosture = 'actual' | 'cooperative';
+
+export interface PolicyEncoreResult {
+  selectedLevers: PolicyLeverId[];
+  posture: PolicyEncorePosture;
+  verdictHeadline: string;
+  verdictSummary: string;
+  baseline: {
+    playerTotal: number;
+    opponentTotal: number;
+    finalMandate: number;
+    mandateHeld: boolean;
+    overrideCount: number;
+    finalRegimes: RegimeShiftId[];
+    projection: MacroProjectionResult;
+  };
+  reformed: {
+    rounds: RoundRecord[];
+    playerTotal: number;
+    opponentTotal: number;
+    deltaPlayerTotal: number;
+    finalMandate: number;
+    mandateHeld: boolean;
+    revokedRound: number | null;
+    overrideCount: number;
+    finalMacro: MacroGauges;
+    finalRegimes: RegimeShiftId[];
+    projection: MacroProjectionResult;
+  };
+  unintendedConsequences: UnintendedConsequence[];
 }
