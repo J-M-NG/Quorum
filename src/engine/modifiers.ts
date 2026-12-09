@@ -1,0 +1,300 @@
+import { getArchetype, getPayoff } from './archetypes';
+import type { Rng } from './prng';
+import type {
+  ActionId,
+  ArchetypeActionMeta,
+  ArchetypeDefinition,
+  ArchetypeId,
+  MacroDelta,
+  MacroGauges,
+  ModifierId,
+  PayoffPair,
+} from './types';
+
+export interface ModifierDefinition {
+  id: ModifierId;
+  name: string;
+  shortLabel: string;
+  summary: string;
+  mechanicalNote: string;
+}
+
+export interface ApplyModifierPayoffsParams {
+  basePayoff?: PayoffPair;
+  playerAction: ActionId;
+  opponentAction: ActionId;
+  archetype: ArchetypeDefinition | ArchetypeId;
+  modifiers: readonly ModifierId[];
+  round?: number;
+  totalRounds?: number;
+  macro?: MacroGauges;
+}
+
+export interface ApplyModifierMacroDeltaParams {
+  baseDelta: MacroDelta;
+  modifiers: readonly ModifierId[];
+  playerAction?: ActionId;
+  opponentAction?: ActionId;
+  archetype?: ArchetypeDefinition | ArchetypeId;
+  round?: number;
+  totalRounds?: number;
+  macro?: MacroGauges;
+}
+
+export interface ApplyModifierObservationParams {
+  actualOpponentAction: ActionId;
+  archetype: ArchetypeDefinition | ArchetypeId;
+  modifiers: readonly ModifierId[];
+  rng: Rng;
+}
+
+export interface ModifierObservationResult {
+  observedOpponentAction: ActionId;
+  signalNoisy: boolean;
+}
+
+export const NOISY_SIGNALS_FLIP_PROBABILITY = 0.25;
+
+const DEFAULT_MACRO: MacroGauges = {
+  trust: 50,
+  stability: 50,
+  concentration: 50,
+};
+
+export const MODIFIER_DEFINITIONS: Record<ModifierId, ModifierDefinition> = {
+  'noisy-signals': {
+    id: 'noisy-signals',
+    name: 'Noisy Signals',
+    shortLabel: 'Noisy Signals',
+    summary:
+      'Imperfect monitoring obscures counterpart behaviour, inverting observed actions on a quarter of rounds.',
+    mechanicalNote:
+      '25% probability per round that the observed counterpart action differs from the true action.',
+  },
+  'asymmetric-stakes': {
+    id: 'asymmetric-stakes',
+    name: 'Asymmetric Stakes',
+    shortLabel: 'Asymmetric Stakes',
+    summary:
+      'Skewed exposure gives the counterpart higher upside while compressing your margin and raising concentration.',
+    mechanicalNote:
+      'Player payoffs fall by 1 (minimum 0), positive counterpart payoffs rise by 2, and concentration gains +2.',
+  },
+  'reputation-spillover': {
+    id: 'reputation-spillover',
+    name: 'Reputation Spillover',
+    shortLabel: 'Reputation Spillover',
+    summary:
+      'Actions echo beyond the table, amplifying macro trust and stability swings while rewarding or penalising standing.',
+    mechanicalNote:
+      'Macro trust swings scale by 1.5x and stability by 1.25x; defection loses 1 point and high trust rewards cooperation.',
+  },
+  'shadow-of-the-future': {
+    id: 'shadow-of-the-future',
+    name: 'Shadow of the Future',
+    shortLabel: 'Shadow of the Future',
+    summary:
+      'Early rounds prize long-term cooperation, whereas the approaching final horizon weakens cooperative incentives.',
+    mechanicalNote:
+      'Early cooperative moves earn a continuation bonus; endgame rounds remove it and boost defection temptation.',
+  },
+};
+
+export const MODIFIER_LIST: ModifierDefinition[] = [
+  MODIFIER_DEFINITIONS['noisy-signals'],
+  MODIFIER_DEFINITIONS['asymmetric-stakes'],
+  MODIFIER_DEFINITIONS['reputation-spillover'],
+  MODIFIER_DEFINITIONS['shadow-of-the-future'],
+];
+
+function resolveArchetype(archetype: ArchetypeDefinition | ArchetypeId): ArchetypeDefinition {
+  return typeof archetype === 'string' ? getArchetype(archetype) : archetype;
+}
+
+function getActionMeta(
+  archetype: ArchetypeDefinition,
+  actionId: ActionId,
+  role: 'player' | 'opponent',
+): ArchetypeActionMeta {
+  const found = archetype.actions.find((action) => action.id === actionId);
+  if (!found) {
+    throw new Error(
+      `Invalid ${role} action "${actionId}" for archetype "${archetype.id}"`,
+    );
+  }
+  return found;
+}
+
+function normalizeZero(value: number): number {
+  return value === 0 ? 0 : value;
+}
+
+function scaleSigned(value: number, factor: number): number {
+  if (value === 0) {
+    return 0;
+  }
+  const scaled = value * factor;
+  const rounded = value > 0 ? Math.round(scaled) : -Math.round(-scaled);
+  return normalizeZero(rounded);
+}
+
+function computeRemainingRatio(round: number, totalRounds: number): number {
+  if (totalRounds <= 1) {
+    return 0;
+  }
+  const ratio = (totalRounds - round) / (totalRounds - 1);
+  return Math.max(0, Math.min(1, ratio));
+}
+
+/**
+ * Applies active structural modifiers to a round's base payoff pair deterministically.
+ */
+export function applyModifierPayoffs(params: ApplyModifierPayoffsParams): PayoffPair {
+  const archetypeDef = resolveArchetype(params.archetype);
+  const playerMeta = getActionMeta(archetypeDef, params.playerAction, 'player');
+  const opponentMeta = getActionMeta(archetypeDef, params.opponentAction, 'opponent');
+
+  const base =
+    params.basePayoff ??
+    getPayoff(archetypeDef.id, params.playerAction, params.opponentAction);
+
+  let player = base.player;
+  let opponent = base.opponent;
+
+  const active = new Set<ModifierId>(params.modifiers);
+  const round = params.round ?? 1;
+  const totalRounds = params.totalRounds ?? 10;
+  const macro = params.macro ?? DEFAULT_MACRO;
+  const remainingRatio = computeRemainingRatio(round, totalRounds);
+
+  if (active.has('asymmetric-stakes')) {
+    player = player > 0 ? player - 1 : 0;
+    opponent = opponent > 0 ? opponent + 2 : 0;
+  }
+
+  if (active.has('reputation-spillover')) {
+    if (playerMeta.category === 'defective') {
+      player -= macro.trust < 40 ? 2 : 1;
+    } else if (playerMeta.category === 'cooperative' && macro.trust >= 60) {
+      player += 1;
+    }
+
+    if (opponentMeta.category === 'defective') {
+      opponent -= macro.trust < 40 ? 2 : 1;
+    } else if (opponentMeta.category === 'cooperative' && macro.trust >= 60) {
+      opponent += 1;
+    }
+  }
+
+  if (active.has('shadow-of-the-future')) {
+    if (round < totalRounds) {
+      if (
+        playerMeta.category === 'cooperative' &&
+        opponentMeta.category === 'cooperative'
+      ) {
+        const mutualBonus = remainingRatio >= 0.5 ? 2 : 1;
+        player += mutualBonus;
+        opponent += mutualBonus;
+      } else if (remainingRatio >= 0.5) {
+        if (playerMeta.category === 'cooperative') {
+          player += 1;
+        }
+        if (opponentMeta.category === 'cooperative') {
+          opponent += 1;
+        }
+      }
+    } else {
+      if (playerMeta.category === 'defective') {
+        player += 1;
+      }
+      if (opponentMeta.category === 'defective') {
+        opponent += 1;
+      }
+    }
+  }
+
+  return {
+    player: normalizeZero(Math.max(0, player)),
+    opponent: normalizeZero(Math.max(0, opponent)),
+  };
+}
+
+/**
+ * Applies active structural modifiers to a round's macro gauge deltas deterministically.
+ */
+export function applyModifierMacroDelta(params: ApplyModifierMacroDeltaParams): MacroDelta {
+  let { trust, stability, concentration } = params.baseDelta;
+
+  const active = new Set<ModifierId>(params.modifiers);
+  const round = params.round ?? 1;
+  const totalRounds = params.totalRounds ?? 10;
+  const remainingRatio = computeRemainingRatio(round, totalRounds);
+
+  if (active.has('asymmetric-stakes')) {
+    trust -= 1;
+    concentration += 2;
+  }
+
+  if (active.has('reputation-spillover')) {
+    trust = scaleSigned(trust, 1.5);
+    stability = scaleSigned(stability, 1.25);
+  }
+
+  if (active.has('shadow-of-the-future')) {
+    if (remainingRatio >= 0.5 && trust > 0) {
+      trust += 1;
+      stability += 1;
+    } else if (remainingRatio < 0.25 && trust < 0) {
+      stability -= 2;
+    }
+  }
+
+  return {
+    trust: normalizeZero(trust),
+    stability: normalizeZero(stability),
+    concentration: normalizeZero(concentration),
+  };
+}
+
+/**
+ * Resolves the observed counterpart action, flipping with 25% probability when noisy-signals is active.
+ */
+export function applyModifierObservation({
+  actualOpponentAction,
+  archetype,
+  modifiers,
+  rng,
+}: ApplyModifierObservationParams): ModifierObservationResult {
+  const archetypeDef = resolveArchetype(archetype);
+  getActionMeta(archetypeDef, actualOpponentAction, 'opponent');
+
+  if (!modifiers.includes('noisy-signals')) {
+    return {
+      observedOpponentAction: actualOpponentAction,
+      signalNoisy: false,
+    };
+  }
+
+  if (rng.next() >= NOISY_SIGNALS_FLIP_PROBABILITY) {
+    return {
+      observedOpponentAction: actualOpponentAction,
+      signalNoisy: false,
+    };
+  }
+
+  const alternatives = archetypeDef.actions
+    .map((action) => action.id)
+    .filter((id) => id !== actualOpponentAction);
+
+  if (alternatives.length === 0) {
+    return {
+      observedOpponentAction: actualOpponentAction,
+      signalNoisy: false,
+    };
+  }
+
+  return {
+    observedOpponentAction: rng.pick(alternatives),
+    signalNoisy: true,
+  };
+}
