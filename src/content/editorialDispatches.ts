@@ -11,8 +11,18 @@ import type {
   SocraticObjection,
 } from '../engine/types';
 import { CORPORATE_DISPATCHES } from './corporateDispatches';
+import { FRONTIER_DISPATCHES } from './frontierDispatches';
+import { POLICY_DISPATCHES } from './policyDispatches';
 
-export const HAND_CRAFTED_DISPATCH_IDS: readonly string[] = Object.keys(CORPORATE_DISPATCHES);
+export const HAND_CRAFTED_DISPATCHES: Record<string, EditorialDispatch> = {
+  ...CORPORATE_DISPATCHES,
+  ...POLICY_DISPATCHES,
+  ...FRONTIER_DISPATCHES,
+};
+
+export const HAND_CRAFTED_DISPATCH_IDS: readonly string[] = Object.keys(
+  HAND_CRAFTED_DISPATCHES,
+);
 
 const DOMAIN_MOTIFS: Record<DomainId, IllustrationMotifId> = {
   corporate: 'scales-of-quorum',
@@ -158,7 +168,7 @@ function buildFallbackDispatch(scenario: ScenarioConfig): EditorialDispatch {
 }
 
 export function getEditorialDispatch(scenario: ScenarioConfig): EditorialDispatch {
-  const handCrafted = CORPORATE_DISPATCHES[scenario.id];
+  const handCrafted = HAND_CRAFTED_DISPATCHES[scenario.id];
   if (handCrafted) {
     return handCrafted;
   }

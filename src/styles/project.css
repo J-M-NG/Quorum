@@ -897,9 +897,10 @@ div.jm-payoff-matrix {
 }
 
 /* Main landmark focus reset */
-#main-content:focus,
-#main-content:focus-visible {
+main#main-content:focus,
+main#main-content:focus-visible {
   outline: none;
+  box-shadow: none;
 }
 
 /* Wave 4 Field Notebook */
