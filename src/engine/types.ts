@@ -1,0 +1,282 @@
+export type DomainId = 'corporate' | 'policy' | 'frontier';
+
+export type ArchetypeId = 'prisoners-dilemma' | 'stag-hunt' | 'public-goods';
+
+export type ActionId = string;
+
+export type ObjectiveId =
+  | 'utilitarian'
+  | 'realist'
+  | 'deontologist'
+  | 'reciprocator'
+  | 'rawlsian'
+  | 'egoist';
+
+export type LensId = 'quarterly-board' | 'loss-aversion' | 'regulatory-capture';
+
+export type ModifierId =
+  | 'noisy-signals'
+  | 'asymmetric-stakes'
+  | 'reputation-spillover'
+  | 'shadow-of-the-future';
+
+export type DiligenceKind = 'filings-check' | 'channel-check' | 'regulatory-sounding';
+
+export type RegimeShiftId = 'trust-collapse' | 'systemic-fragility' | 'monopoly-capture';
+
+export type PrincipalBias = 'short-term-returns' | 'stability-first' | 'market-share';
+
+export type ConfidenceLevel = 50 | 75 | 90;
+
+export interface PayoffPair {
+  player: number;
+  opponent: number;
+}
+
+export interface ArchetypeActionMeta {
+  id: ActionId;
+  category: 'cooperative' | 'mixed' | 'defective';
+  defaultLabel: string;
+}
+
+export interface MacroGauges {
+  trust: number;
+  stability: number;
+  concentration: number;
+}
+
+export interface MacroDelta {
+  trust: number;
+  stability: number;
+  concentration: number;
+}
+
+export interface ArchetypeDefinition {
+  id: ArchetypeId;
+  name: string;
+  summary: string;
+  actions: ArchetypeActionMeta[];
+  payoffMatrix: Record<ActionId, Record<ActionId, PayoffPair>>;
+  macroImpact: (playerAction: ActionId, opponentAction: ActionId) => MacroDelta;
+}
+
+export interface RegimeEvent {
+  id: RegimeShiftId;
+  label: string;
+  round: number;
+  effectSummary: string;
+}
+
+export interface MandateState {
+  score: number;
+  floor: number;
+  principalLabel: string;
+  principalBias: PrincipalBias;
+  revoked: boolean;
+  revokedRound: number | null;
+  lastDelta: number;
+  lastReason: string;
+}
+
+export interface OpponentPrincipalState {
+  pressure: number;
+  pressureThreshold: number;
+  principalLabel: string;
+  overrideActive: boolean;
+  overrideCount: number;
+}
+
+export interface OpponentProfile {
+  objective: ObjectiveId;
+  lens: LensId;
+  initialPressure: number;
+  pressureThreshold: number;
+}
+
+export interface DiligenceFinding {
+  kind: DiligenceKind;
+  roundUsed: number;
+  headline: string;
+  evidence: string;
+  eliminatedObjectives?: ObjectiveId[];
+  implicatedLens?: LensId;
+  regimeHint?: string;
+}
+
+export interface DiligenceState {
+  tokensRemaining: number;
+  maxTokens: number;
+  usedKinds: DiligenceKind[];
+  findings: DiligenceFinding[];
+}
+
+export interface MidRunHypothesis {
+  submittedAfterRound: number;
+  suspectedObjective: ObjectiveId;
+  suspectedLens: LensId;
+  predictedNextMove: ActionId;
+  confidence: ConfidenceLevel;
+}
+
+export interface CalibrationResult {
+  totalScore: number;
+  objectiveCorrect: boolean;
+  lensCorrect: boolean;
+  predictionCorrect: boolean;
+  brierScore: number;
+  confidenceBonusOrPenalty: number;
+  summary: string;
+}
+
+export interface RoundRecord {
+  round: number;
+  playerAction: ActionId;
+  opponentAction: ActionId;
+  observedOpponentAction: ActionId;
+  signalNoisy: boolean;
+  playerPayoff: number;
+  opponentPayoff: number;
+  paretoOptimalPlayerPayoff: number;
+  mandateBefore: number;
+  mandateAfter: number;
+  mandateDelta: number;
+  mandateReason: string;
+  opponentPrincipalOverride: boolean;
+  macroBefore: MacroGauges;
+  macroAfter: MacroGauges;
+  activeRegimes: RegimeShiftId[];
+  newlyTriggeredRegimes: RegimeShiftId[];
+  narrativeNote: string;
+}
+
+export interface ScenarioActionCopy {
+  label: string;
+  shortLabel: string;
+  description: string;
+}
+
+export interface ScenarioConfig {
+  id: string;
+  domain: DomainId;
+  domainLabel: string;
+  archetype: ArchetypeId;
+  title: string;
+  framing: string;
+  playerRole: string;
+  counterpartyName: string;
+  counterpartyPublicBrief: string;
+  playerPrincipalLabel: string;
+  playerPrincipalBias: PrincipalBias;
+  opponentPrincipalLabel: string;
+  actionCopy: Record<ActionId, ScenarioActionCopy>;
+  diligencePrompts: Record<DiligenceKind, { label: string; scope: string }>;
+}
+
+export type OutcomeTag =
+  | 'cooperation'
+  | 'defection-trap'
+  | 'mandate-revoked'
+  | 'regime-collapse'
+  | 'capture';
+
+export interface HistoricalCase {
+  id: string;
+  title: string;
+  year: string;
+  domain: DomainId;
+  archetype: ArchetypeId;
+  outcomeTags: OutcomeTag[];
+  summary: string;
+  lesson: string;
+}
+
+export interface ConceptCard {
+  id: string;
+  category: 'archetype' | 'objective' | 'lens' | 'modifier' | 'framework';
+  title: string;
+  summary: string;
+  watchFor: string;
+}
+
+export interface CounterfactualOutcome {
+  id: string;
+  label: string;
+  description: string;
+  playerTotal: number;
+  opponentTotal: number;
+  finalMandate: number;
+  mandateHeld: boolean;
+  finalRegimes: RegimeShiftId[];
+  deltaVsActual: number;
+}
+
+export interface DebriefPyramid {
+  governingThought: string;
+  framingSummary: string;
+  outcomeScore: number;
+  opponentScore: number;
+  mandateHeld: boolean;
+  mandateRevokedRound: number | null;
+  calibration: CalibrationResult | null;
+  incentiveMap: {
+    trueObjective: ObjectiveId;
+    trueObjectiveName: string;
+    trueLens: LensId;
+    trueLensName: string;
+    opponentPrincipalLabel: string;
+    opponentOverrideCount: number;
+    playerPrincipalLabel: string;
+    playerPrincipalSummary: string;
+    hypothesisComparison: {
+      objectiveMatch: boolean;
+      lensMatch: boolean;
+      predictionMatch: boolean;
+    } | null;
+  };
+  valueLeakage: {
+    actualPlayerTotal: number;
+    paretoFrontierTotal: number;
+    mandateSafeBestTotal: number;
+    leakagePoints: number;
+    counterfactuals: CounterfactualOutcome[];
+  };
+  philosophicalLens: {
+    historicalCase: HistoricalCase;
+    archetypeCard: ConceptCard;
+    objectiveCard: ConceptCard;
+    lensCard: ConceptCard;
+    modifierCards: ConceptCard[];
+  };
+}
+
+export type RunPhase = 'briefing' | 'playing' | 'checkpoint' | 'debrief';
+
+export interface RunConfig {
+  seed: string;
+  isDailySeed: boolean;
+  totalRounds: number;
+  checkpointAfterRound: number;
+  scenario: ScenarioConfig;
+  modifiers: ModifierId[];
+  opponentProfile: OpponentProfile;
+  initialMacro: MacroGauges;
+  initialMandate: MandateState;
+  initialOpponentPrincipal: OpponentPrincipalState;
+}
+
+export interface RunState {
+  config: RunConfig;
+  phase: RunPhase;
+  currentRound: number;
+  playerTotal: number;
+  opponentTotal: number;
+  mandate: MandateState;
+  opponentPrincipal: OpponentPrincipalState;
+  macro: MacroGauges;
+  activeRegimes: RegimeShiftId[];
+  regimeEvents: RegimeEvent[];
+  diligence: DiligenceState;
+  rounds: RoundRecord[];
+  hypothesis: MidRunHypothesis | null;
+  debrief: DebriefPyramid | null;
+}
