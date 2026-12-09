@@ -19,6 +19,7 @@ export {
   type FieldNotebookViewProps,
 } from './FieldNotebookView';
 export { Header, type AppView, type HeaderProps } from './Header';
+export { IntroView, type IntroViewProps } from './IntroView';
 export {
   EditorialHeroSvg,
   type EditorialHeroSvgProps,

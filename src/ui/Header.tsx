@@ -1,4 +1,4 @@
-export type AppView = 'play' | 'notebook' | 'guide';
+export type AppView = 'intro' | 'play' | 'notebook' | 'guide';
 
 export interface HeaderProps {
   activeView: AppView;
@@ -18,6 +18,16 @@ export function Header({
       <div className="jm-header__inner">
         <span className="jm-header__name">Quorum</span>
         <nav className="jm-header__nav" aria-label="Primary">
+          <a
+            href="#intro"
+            aria-current={activeView === 'intro' ? 'page' : undefined}
+            onClick={(event) => {
+              event.preventDefault();
+              onSelectView('intro');
+            }}
+          >
+            Intro
+          </a>
           <a
             href="#play"
             aria-current={activeView === 'play' ? 'page' : undefined}
