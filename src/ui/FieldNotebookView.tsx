@@ -4,7 +4,10 @@ import {
   exportNotebookJson,
   importNotebookJson,
   type FieldNotebookState,
+  type NotebookRunEntry,
+  type NotebookSummary,
 } from '../state/fieldNotebook';
+import { EditorialHeroSvg } from './illustrations/EditorialHeroSvg';
 
 export interface FieldNotebookViewProps {
   notebook: FieldNotebookState;
@@ -12,6 +15,27 @@ export interface FieldNotebookViewProps {
   onReplaceNotebook: (next: FieldNotebookState) => void;
   onClearNotebook: () => void;
   onBackToPlay: () => void;
+}
+
+type EditorialNotebookEntry = NotebookRunEntry & {
+  principleLabel?: string;
+  consistencyVerdict?: string;
+  marginNote?: string;
+};
+
+type EditorialDiscovered = NotebookSummary['discovered'] & {
+  philosophers?: number;
+  totalPhilosophers?: number;
+};
+
+function getConsistencyStatusClass(verdict: string): string {
+  if (verdict === 'Steadfast') {
+    return 'jm-status jm-status--success';
+  }
+  if (verdict === 'Pragmatic shift') {
+    return 'jm-status jm-status--warning';
+  }
+  return 'jm-status jm-status--error';
 }
 
 const SPARK_WIDTH = 320;
@@ -58,9 +82,17 @@ export function FieldNotebookView({
   const [confirmClear, setConfirmClear] = useState(false);
 
   const summary = computeNotebookSummary(notebook);
+  const discovered = summary.discovered as EditorialDiscovered;
+  const philosophersCount = discovered.philosophers ?? 0;
+  const totalPhilosophers = discovered.totalPhilosophers ?? 9;
   const hasRuns = notebook.entries.length > 0;
 
   const discoveryRows: Array<{ label: string; count: number; total: number }> = [
+    {
+      label: 'Philosophers',
+      count: philosophersCount,
+      total: totalPhilosophers,
+    },
     {
       label: 'Scenarios',
       count: summary.discovered.scenarios,
@@ -175,41 +207,51 @@ export function FieldNotebookView({
 
   return (
     <div className="jm-stack jm-stack--loose">
-      <div className="jm-stack jm-stack--tight">
-        <ul className="jm-meta" aria-label="Field notebook metadata">
-          <li>Local browser storage</li>
-          <li>
-            {summary.totalRuns} recorded{' '}
-            {summary.totalRuns === 1 ? 'run' : 'runs'}
-          </li>
-        </ul>
-        <h1>Field notebook</h1>
-        <p>
-          Completed runs stay locally in this browser, with optional JSON backup
-          to export or restore your history.
-        </p>
-      </div>
+      <header className="jm-editorial-header">
+        <div className="jm-stack jm-stack--tight">
+          <ul className="jm-meta" aria-label="Commonplace book metadata">
+            <li>Local browser storage</li>
+            <li>
+              {summary.totalRuns} recorded{' '}
+              {summary.totalRuns === 1 ? 'dispatch' : 'dispatches'}
+            </li>
+          </ul>
+          <h1>Commonplace book</h1>
+          <p className="jm-editorial-deck">
+            Completed dispatches, stated principles, and margin notes stay
+            locally in this browser, with optional JSON backup to export or
+            restore your record.
+          </p>
+        </div>
+        <EditorialHeroSvg motif="scales-of-quorum" />
+      </header>
 
       {!hasRuns ? (
         <div className="jm-empty">
-          <p className="jm-empty__title">No completed runs recorded yet</p>
+          <p className="jm-empty__title">No completed dispatches recorded yet</p>
           <p>
-            Finish a run through Act 3 debrief to log your calibration score,
-            discovered models, and historical parallels here.
+            Finish a dispatch through the closing essay to record your stated
+            principle, philosophers encountered, and historical parallels here.
           </p>
           <button type="button" className="jm-button" onClick={onBackToPlay}>
-            Start a run
+            Open a dispatch
           </button>
         </div>
       ) : (
         <>
           <dl
             className="jm-figures jm-figures--hero"
-            aria-label="Field notebook summary"
+            aria-label="Commonplace book summary"
           >
             <div>
-              <dt>Completed runs</dt>
+              <dt>Completed dispatches</dt>
               <dd>{summary.totalRuns}</dd>
+            </div>
+            <div>
+              <dt>Philosophers encountered</dt>
+              <dd>
+                {philosophersCount} / {totalPhilosophers}
+              </dd>
             </div>
             <div>
               <dt>Mandate survival</dt>
@@ -218,20 +260,6 @@ export function FieldNotebookView({
                 <span className="jm-figures__note">
                   {summary.mandateHeldCount} of {summary.totalRuns} held
                 </span>
-              </dd>
-            </div>
-            <div>
-              <dt>Average calibration</dt>
-              <dd>
-                {summary.averageCalibration !== null
-                  ? `${summary.averageCalibration} / 100`
-                  : 'No checkpoints'}
-                {summary.calibrationTrend.length > 0 && (
-                  <span className="jm-figures__note">
-                    {summary.calibrationTrend.length} calibrated{' '}
-                    {summary.calibrationTrend.length === 1 ? 'run' : 'runs'}
-                  </span>
-                )}
               </dd>
             </div>
             <div>
@@ -328,67 +356,97 @@ export function FieldNotebookView({
             className="jm-section jm-stack"
             aria-labelledby="notebook-runs-heading"
           >
-            <h2 id="notebook-runs-heading">Recorded runs</h2>
+            <h2 id="notebook-runs-heading">Recorded dispatches</h2>
             <div
               className="jm-table-wrap"
               role="region"
-              aria-label="Recorded runs"
+              aria-label="Recorded dispatches"
               tabIndex={0}
             >
               <table className="jm-table jm-table--compact">
                 <thead>
                   <tr>
-                    <th scope="col">Scenario</th>
+                    <th scope="col">Dispatch</th>
+                    <th scope="col">Principle and verdict</th>
                     <th scope="col">Seed</th>
                     <th scope="col" className="jm-table__num">
                       Score
                     </th>
                     <th scope="col">Mandate</th>
-                    <th scope="col" className="jm-table__num">
-                      Calibration
-                    </th>
                     <th scope="col">Case parallel</th>
                     <th scope="col">Replay</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {notebook.entries.map((entry) => (
-                    <tr key={entry.id}>
-                      <td>{entry.scenarioTitle}</td>
-                      <td>
-                        <code className="jm-seed-code">{entry.seed}</code>
-                      </td>
-                      <td className="jm-table__num">
-                        {entry.playerTotal} / {entry.opponentTotal}
-                      </td>
-                      <td>
-                        <span
-                          className={
-                            entry.mandateHeld
-                              ? 'jm-status jm-status--success'
-                              : 'jm-status jm-status--error'
-                          }
-                        >
-                          {entry.mandateHeld ? 'Held' : 'Revoked'}
-                        </span>
-                      </td>
-                      <td className="jm-table__num">
-                        {entry.calibrationScore !== null
-                          ? `${entry.calibrationScore} / 100`
-                          : 'Skipped'}
-                      </td>
-                      <td>{entry.historicalCaseTitle}</td>
-                      <td>
-                        <button
-                          type="button"
-                          className="jm-button jm-button--secondary"
-                          onClick={() => onReplaySeed(entry.seed)}
-                        >
-                          Load seed
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
+                  {notebook.entries.map((entry) => {
+                    const editorialEntry = entry as EditorialNotebookEntry;
+                    const principleLabel = editorialEntry.principleLabel?.trim();
+                    const consistencyVerdict =
+                      editorialEntry.consistencyVerdict?.trim();
+                    const marginNote = editorialEntry.marginNote?.trim();
+
+                    return (
+                      <tr key={entry.id}>
+                        <td>
+                          <strong>{entry.scenarioTitle}</strong>
+                          {marginNote ? (
+                            <div className="jm-secondary-text">
+                              Margin note: {marginNote}
+                            </div>
+                          ) : null}
+                        </td>
+                        <td>
+                          {principleLabel || consistencyVerdict ? (
+                            <div className="jm-stack jm-stack--tight">
+                              {principleLabel ? (
+                                <span>{principleLabel}</span>
+                              ) : null}
+                              {consistencyVerdict ? (
+                                <span
+                                  className={getConsistencyStatusClass(
+                                    consistencyVerdict,
+                                  )}
+                                >
+                                  {consistencyVerdict}
+                                </span>
+                              ) : null}
+                            </div>
+                          ) : (
+                            <span className="jm-secondary-text">
+                              Not recorded
+                            </span>
+                          )}
+                        </td>
+                        <td>
+                          <code className="jm-seed-code">{entry.seed}</code>
+                        </td>
+                        <td className="jm-table__num">
+                          {entry.playerTotal} / {entry.opponentTotal}
+                        </td>
+                        <td>
+                          <span
+                            className={
+                              entry.mandateHeld
+                                ? 'jm-status jm-status--success'
+                                : 'jm-status jm-status--error'
+                            }
+                          >
+                            {entry.mandateHeld ? 'Held' : 'Revoked'}
+                          </span>
+                        </td>
+                        <td>{entry.historicalCaseTitle}</td>
+                        <td>
+                          <button
+                            type="button"
+                            className="jm-button jm-button--secondary"
+                            onClick={() => onReplaySeed(entry.seed)}
+                          >
+                            Load seed
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

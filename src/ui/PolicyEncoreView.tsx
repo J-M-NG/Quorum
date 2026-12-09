@@ -86,8 +86,8 @@ export function PolicyEncoreView({
   return (
     <div className="jm-stack jm-stack--loose">
       <div className="jm-stack jm-stack--tight">
-        <ul className="jm-meta" aria-label="Policy encore metadata">
-          <li>Act 4: Policy Encore</li>
+        <ul className="jm-meta" aria-label="Institutional ethics epilogue metadata">
+          <li>Institutional ethics epilogue</li>
           <li>{scenario.domainLabel}</li>
           <li>
             Seed <code className="jm-seed-code">{config.seed}</code>
@@ -96,11 +96,11 @@ export function PolicyEncoreView({
             {selectedLevers.length} / {MAX_POLICY_LEVERS} levers active
           </li>
         </ul>
-        <h1>Fix the rules</h1>
-        <p>
+        <h1>Rewrite the charter</h1>
+        <p className="jm-editorial-deck">
           You have a {MAX_POLICY_LEVERS}-lever reform budget to reshape the
-          institutional rules and test how a rational counterparty adapts to
-          your constraints.
+          institutional charter and test how a rational counterparty adapts to
+          your new constraints.
         </p>
       </div>
 
@@ -279,21 +279,21 @@ export function PolicyEncoreView({
             className="jm-button jm-button--secondary"
             onClick={onReturnToDebrief}
           >
-            Return to Act 3 debrief
+            Return to closing essay
           </button>
           <button
             type="button"
             className="jm-button"
             onClick={onNextRandomSeed}
           >
-            Next random seed
+            Next dispatch
           </button>
           <button
             type="button"
             className="jm-button jm-button--secondary"
             onClick={onReplaySeed}
           >
-            Replay seed
+            Replay dispatch
           </button>
         </div>
       </section>

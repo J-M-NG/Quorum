@@ -413,3 +413,110 @@ export interface PolicyEncoreResult {
   };
   unintendedConsequences: UnintendedConsequence[];
 }
+
+export type PhilosopherId =
+  | 'aristotle'
+  | 'kant'
+  | 'mill'
+  | 'rawls'
+  | 'machiavelli'
+  | 'arendt'
+  | 'confucius'
+  | 'zhuangzi'
+  | 'sen';
+
+export type PrincipleId =
+  | 'duty-before-outcome'
+  | 'greatest-shared-good'
+  | 'protect-the-vulnerable'
+  | 'practical-prudence'
+  | 'relational-harmony'
+  | 'institutional-responsibility';
+
+export type IllustrationMotifId =
+  | 'scales-of-quorum'
+  | 'pricing-pillars'
+  | 'clearing-bridge'
+  | 'shield-lattice'
+  | 'split-compass'
+  | 'runway-horizon'
+  | 'audit-prism'
+  | 'spectrum-arch'
+  | 'civic-forum'
+  | 'frontier-loom';
+
+export interface PhilosopherProfile {
+  id: PhilosopherId;
+  name: string;
+  era: string;
+  tradition: string;
+  coreThesis: string;
+  keyTension: string;
+  signatureQuote: string;
+  citation: string;
+}
+
+export interface PrincipleDefinition {
+  id: PrincipleId;
+  label: string;
+  philosopherId: PhilosopherId;
+  tradition: string;
+  maxim: string;
+  testQuestion: string;
+  alignedCategories: Array<'cooperative' | 'mixed' | 'defective'>;
+}
+
+export interface EditorialPositionEssay {
+  heading: string;
+  argument: string;
+  moralCost: string;
+  philosopherVoice: PhilosopherId;
+}
+
+export interface SocraticObjection {
+  challenger: PhilosopherId;
+  objectionHeading: string;
+  objectionBody: string;
+  sharpQuestion: string;
+}
+
+export interface EditorialDispatch {
+  scenarioId: string;
+  motif: IllustrationMotifId;
+  kicker: string;
+  subtitle: string;
+  leadPhilosophers: [PhilosopherId, PhilosopherId];
+  openingEssay: string[];
+  positionEssays: Record<ActionId, EditorialPositionEssay>;
+  escalationProse: {
+    cooperativeResponse: string;
+    mixedResponse: string;
+    defectiveResponse: string;
+  };
+  socraticObjections: Record<PrincipleId, SocraticObjection>;
+  closingReflections: {
+    heldPrinciple: string;
+    revisedPrinciple: string;
+    mandateLost: string;
+  };
+  handCrafted: boolean;
+}
+
+export interface PrincipleCommitment {
+  principleId: PrincipleId;
+  openingAction: ActionId;
+  socraticStance: 'held' | 'revised' | null;
+  decisiveAction: ActionId | null;
+  marginNote: string;
+}
+
+export interface EditorialConsistencyResult {
+  principleId: PrincipleId;
+  principleLabel: string;
+  philosopherName: string;
+  alignedChapters: number;
+  totalChapters: number;
+  consistencyPct: number;
+  verdict: 'Steadfast' | 'Pragmatic shift' | 'Principled tension';
+  commentary: string;
+}
