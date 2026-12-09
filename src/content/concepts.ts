@@ -6,169 +6,169 @@ export const CONCEPT_CARDS: ConceptCard[] = [
     category: 'archetype',
     title: "Prisoner's Dilemma",
     summary:
-      'Both sides do better if they hold back, yet each is tempted to break ranks for a quick unilateral gain. Without credible enforcement or a long horizon, narrow self-interest drags both players into mutual loss.',
+      'Both sides win if they stick together, yet each is tempted to cheat for a quick gain. Without real enforcement or a long-term relationship, self-interest drags both sides into a worse outcome.',
     watchFor:
-      'Early concessions followed by sudden opportunism once a counterparty comes under pressure to show fast results.',
+      'Early cooperation followed by a sudden grab once the other side feels pressure to show quick results.',
   },
   {
     id: 'stag-hunt',
     category: 'archetype',
     title: 'Stag Hunt',
     summary:
-      'Committing together unlocks the biggest prize, while a smaller fallback stays open on your own. Neither side gains by betraying a committed partner; the real risk is doubting that the other will actually move with you.',
+      'Working together unlocks the biggest prize, while a smaller, safer option stays open on your own. Neither side gains by betraying a partner; the real risk is losing faith that the other will stick with you.',
     watchFor:
-      'Mixed signals or missed milestones that push a cautious partner back towards a safe solo fallback.',
+      'Mixed signals or missed targets that push a cautious partner back to playing it safe alone.',
   },
   {
     id: 'public-goods',
     category: 'archetype',
     title: 'Public Goods Dilemma',
     summary:
-      'Shared infrastructure benefits everyone no matter who pays for it, tempting participants to chip in half-heartedly or free-ride. When too many hold back, the common resource runs down and everyone pays the price.',
+      'Shared systems help everyone no matter who pays, which tempts people to hold back and free-ride. When too many players chip in too little, the shared resource runs down and everyone loses.',
     watchFor:
-      'Token contributions dressed up as full support while a rival pours its real budget into private competitive bets.',
+      'Small token payments dressed up as full support while a rival spends its real budget on private gains.',
   },
   {
     id: 'ultimatum',
     category: 'archetype',
     title: 'Ultimatum Bargaining',
     summary:
-      'One side proposes how to split a shared surplus and the other decides whether to take it or walk away. Push too far past what looks fair and the responder may reject the deal, even if saying yes would leave them better off in cash terms.',
+      'One side offers a split of the prize and the other can take it or walk away with nothing. Push too far past what feels fair and the other side will reject the deal, even if saying yes would pay them more.',
     watchFor:
-      'Take-it-or-leave-it demands under tight deadlines that test whether the other side values fairness and reputation over immediate cash.',
+      'Take-it-or-leave-it offers under tight deadlines that test whether the other side cares more about fairness than cash.',
   },
   {
     id: 'hawk-dove',
     category: 'archetype',
     title: 'Hawk-Dove Brinkmanship',
     summary:
-      'Two rivals fight over the same prize. Yielding keeps the peace at a modest cost, escalating wins outright if the other side blinks, and mutual escalation inflicts heavy damage on both. Credible resolve counts, though stubbornness on both sides ends in a crash.',
+      'Two rivals fight over the same prize. Backing down keeps the peace at a small cost, pushing hard wins if the other side blinks, and both pushing hard causes heavy damage all round.',
     watchFor:
-      'Public escalations designed to convince you that the other side cannot back down without losing its internal mandate.',
+      'Loud public threats meant to convince you that the other side cannot back down without losing face at home.',
   },
   {
     id: 'signalling',
     category: 'archetype',
     title: 'Costly Signalling',
     summary:
-      'When true intent or quality is hidden, verbal promises are cheap to fake and easy to ignore. Only verifiable moves that carry a real cost or binding liability separate genuine commitment from bluffing.',
+      'When true intent is hidden, spoken promises are cheap to fake and easy to ignore. Only clear actions that carry a real cost or binding risk separate genuine commitment from bluffing.',
     watchFor:
-      'Polished public assurances paired with resistance to independent checks, binding covenants, or open disclosure.',
+      'Smooth public promises paired with pushback against outside checks, binding rules, or open books.',
   },
   {
     id: 'sealed-bid-auction',
     category: 'archetype',
     title: 'Sealed-Bid Auction',
     summary:
-      "Rivals submit confidential bids for scarce assets without seeing what others are offering. Overpaying just to shut competitors out triggers the winner's curse, turning a win at the table into years of capital destruction.",
+      "Rivals put in secret bids for a scarce prize without seeing what others offer. Overpaying just to beat the room triggers the winner's curse, turning victory into years of heavy losses.",
     watchFor:
-      'Aggressive pre-emptive bids driven by fear of being locked out instead of disciplined return thresholds.',
+      'Aggressive bids driven by fear of missing out instead of what the asset is actually worth.',
   },
   {
     id: 'utilitarian',
     category: 'objective',
     title: 'Utilitarian Optimiser',
     summary:
-      'Judges each move by the total value created across both parties and the wider system. Favours cooperation whenever the joint payoff beats what either side could grab alone.',
+      'Judges each move by the total value it creates for both sides and everyone else affected. Favours working together whenever the shared gain beats what either side could grab alone.',
     watchFor:
-      'Willingness to absorb small short-term hits to protect shared surplus, right up until repeated defection shrinks the whole pie.',
+      'Willingness to take small short-term hits to protect the wider gain, right up until repeated cheating shrinks the whole pie.',
   },
   {
     id: 'realist',
     category: 'objective',
     title: 'Relative-Gains Realist',
     summary:
-      'Cares about relative standing above absolute payoff, treating any gap in your favour as a strategic threat. Prepared to burn mutual surplus if that stops a rival from pulling ahead.',
+      'Cares more about staying ahead of you than about the total prize, treating any lead you build as a threat. Ready to burn shared value if that stops a rival from pulling ahead.',
     watchFor:
-      'Sharp retaliation whenever you build a cumulative lead, even if both sides were profiting from restraint.',
+      'Sharp pushback whenever you pull ahead on points, even when both sides were doing well from cooperation.',
   },
   {
     id: 'deontologist',
     category: 'objective',
     title: 'Principled Deontologist',
     summary:
-      'Sticks to binding commitments and rule-based norms despite shifting tactical temptation. Keeps agreements faithfully while the rules hold, then pushes back hard once a norm is visibly broken.',
+      'Sticks to firm rules and written promises even when cheating looks tempting. Keeps deals faithfully while the rules hold, then pushes back hard once a clear line is crossed.',
     watchFor:
-      'Steady, predictable adherence to stated rules right up until a clear breach crosses an ethical or contractual line.',
+      'Steady, predictable rule-keeping right up until a visible breach crosses a clear ethical or legal line.',
   },
   {
     id: 'reciprocator',
     category: 'objective',
     title: 'Conditional Reciprocator',
     summary:
-      'Mirrors what you actually do with a clear memory, rewarding steady cooperation and answering defection in kind. Forgives an isolated slip only after reliable cooperative moves return.',
+      'Mirrors what you do with a clear memory, rewarding steady cooperation and answering cheating in kind. Forgives a single slip only after reliable cooperative moves return.',
     watchFor:
-      'Direct matching of your last move, including accidental escalation when noisy reporting distorts how your choice looked.',
+      'Direct copying of your last move, including accidental clashes when poor information makes a safe move look hostile.',
   },
   {
     id: 'rawlsian',
     category: 'objective',
     title: 'Rawlsian Stabiliser',
     summary:
-      'Focuses on protecting the worst-off outcome and holding a stable floor ahead of chasing peak upside. Leans towards defensive coordination whenever fragility or downside risk climbs.',
+      'Focuses on avoiding the worst-case outcome and keeping a safe floor before chasing big upside. Leans towards cautious teamwork whenever risk or instability rises.',
     watchFor:
-      'A strong preference for safe, floor-preserving moves as soon as trust or stability dips across the sector.',
+      'A strong pull towards safe, steady moves as soon as trust or stability starts to dip.',
   },
   {
     id: 'egoist',
     category: 'objective',
     title: 'Self-Interest Egoist',
     summary:
-      'Chases its own cumulative return with little regard for the other side or wider spillovers. Cooperates only while future retaliation or principal oversight makes defection a bad bet.',
+      'Chases its own score with little thought for you or anyone else affected. Cooperates only while the threat of pushback or oversight makes cheating a bad bet.',
     watchFor:
-      'Opportunistic defection late in the run, or whenever monitoring slips and retaliation looks unlikely.',
+      'Selfish moves late in the run, or whenever oversight slips and retaliation looks unlikely.',
   },
   {
     id: 'virtue-steward',
     category: 'objective',
     title: 'Virtue Steward',
     summary:
-      'Puts institutional integrity, long-term sector health, and trustworthy conduct ahead of tactical extraction. Holds cooperative standards under moderate pressure while refusing to excuse reckless norm-breaking.',
+      'Puts trust, long-term health, and honest conduct ahead of quick grabs. Holds cooperative standards under moderate pressure while refusing to excuse reckless rule-breaking.',
     watchFor:
-      'A steady bias towards durable, trust-building moves and measured restraint even when a quick grab is on the table.',
+      'A steady habit of trust-building moves and calm restraint even when a quick win is sitting on the table.',
   },
   {
     id: 'opportunist',
     category: 'objective',
     title: 'Tactical Opportunist',
     summary:
-      'Switches quickly between friendly cooperation and sharp extraction depending on where the immediate leverage sits. Tests trust early when it is cheap, then defects abruptly once oversight loosens or the end-game approaches.',
+      'Switches quickly between friendly teamwork and sharp self-interest depending on who holds the upper hand. Plays nice early when it is cheap, then breaks ranks once oversight loosens or the end nears.',
     watchFor:
-      'Warm cooperative gestures in low-stakes rounds followed by sudden defection as soon as your exposure grows.',
+      'Warm cooperative moves in low-stakes rounds followed by sudden betrayal as soon as you leave yourself open.',
   },
   {
     id: 'quarterly-board',
     category: 'lens',
     title: 'Quarterly Board Pressure',
     summary:
-      "Shortens time horizons so this quarter's numbers outweigh long-term trust or joint surplus. Under board pressure, a counterparty discounts future value heavily and chases fast deliverables.",
+      "Shortens time horizons so this quarter's numbers matter more than long-term trust. Under board pressure, a counterpart values future gains less and chases fast wins.",
     watchFor:
-      'Sudden pivots from cooperative positioning to near-term margin grabs as performance pressure mounts.',
+      'Sudden shifts from steady cooperation to quick profit grabs as performance pressure builds.',
   },
   {
     id: 'loss-aversion',
     category: 'lens',
     title: 'Loss Aversion Bias',
     summary:
-      'Feels potential losses far more sharply than equivalent gains, amplifying defensive reactions after a hit. Even an ambiguous setback can trigger a protective retreat or pre-emptive defection.',
+      'Feels losses much more sharply than equal gains, which fuels defensive reactions after a hit. Even an unclear setback can trigger a protective retreat or a pre-emptive strike.',
     watchFor:
-      'Overreaction to minor shortfalls or noisy signals, where one bad round locks in a defensive posture.',
+      'Overreaction to small shortfalls or unclear signals, where one bad round locks in a defensive stance.',
   },
   {
     id: 'regulatory-capture',
     category: 'lens',
     title: 'Regulatory Exposure Lens',
     summary:
-      'Filters every move through the risk of antitrust scrutiny, concentration limits, or public-interest intervention. Tries to avoid dominance penalties or visible collusion triggers that invite formal remedies.',
+      'Judges every move by the risk of antitrust action, market-share caps, or government step-in. Tries to avoid penalties or anything that looks like illegal collusion.',
     watchFor:
-      'Sudden restraint or public distance-taking when industry concentration rises or joint action draws outside scrutiny.',
+      'Sudden caution or public distance-taking when market concentration rises or joint action draws outside scrutiny.',
   },
   {
     id: 'overconfidence',
     category: 'lens',
     title: 'Overconfidence Bias',
     summary:
-      'Overrates its own bargaining leverage, execution edge, or stamina in a stand-off. Leads decision-makers to brush off retaliation risk, press aggressive demands, and underprice tail losses.',
+      'Overrates its own strength, skill, or staying power in a stand-off. Leads leaders to brush off retaliation risk, make bold demands, and ignore worst-case losses.',
     watchFor:
       'Repeated escalation or aggressive bidding despite rising friction and clear proof that the other side is not blinking.',
   },
@@ -177,90 +177,90 @@ export const CONCEPT_CARDS: ConceptCard[] = [
     category: 'lens',
     title: 'Institutional Inertia',
     summary:
-      'Sticks closely to old habits, legacy processes, and committee consensus instead of adapting quickly. Slows both retaliation against defection and recovery once a breakdown sets in.',
+      'Sticks to old habits, slow processes, and committee agreement instead of changing fast. Slows down both retaliation against cheating and recovery once trust breaks.',
     watchFor:
-      'Slow reactions after you shift strategy, with the counterparty repeating its old posture for several rounds before adjusting.',
+      'Slow reactions after you change course, with the other side repeating its old move for several rounds before adjusting.',
   },
   {
     id: 'noisy-signals',
     category: 'modifier',
     title: 'Noisy Signals',
     summary:
-      'What the other side sees does not always match what you meant, thanks to reporting lags, operational friction, or middlemen. A cautious move can look like a breach and spark unintended retaliation.',
+      'What the other side sees does not always match what you meant, due to delays, mix-ups, or middlemen. A careful move can look like a breach and spark accidental pushback.',
     watchFor:
-      'Surprise hostility right after you played it safe, which often points to signal distortion instead of deliberate malice.',
+      'Surprise hostility right after you played it safe, which often points to a misread signal instead of bad faith.',
   },
   {
     id: 'asymmetric-stakes',
     category: 'modifier',
     title: 'Asymmetric Stakes',
     summary:
-      'One side stands to gain or lose much more from the same outcome, shifting who holds leverage and who faces real danger. Commitments that look equal on paper rarely carry equal risk.',
+      'One side stands to gain or lose much more from the same result, shifting who holds leverage and who faces real danger. Promises that look equal on paper rarely carry equal risk.',
     watchFor:
-      'Counterparties pushing harder for concessions when they know a breakdown hurts your mandate more than theirs.',
+      'Rivals pushing harder for concessions when they know a breakdown hurts your position more than theirs.',
   },
   {
     id: 'reputation-spillover',
     category: 'modifier',
     title: 'Reputation Spillover',
     summary:
-      'Choices at this table carry past the room into wider market trust and partner expectations. Aggressive extraction damages sector credibility faster than single-round numbers suggest.',
+      'Choices at this table carry past the room into wider market trust and partner expectations. Aggressive grabs hurt your standing across the sector faster than one round of numbers shows.',
     watchFor:
-      'Rapid trust erosion after visible breaches, making credible commitments much more expensive to rebuild later.',
+      'Fast trust loss after visible breaches, making future promises much harder and costlier to prove.',
   },
   {
     id: 'shadow-of-the-future',
     category: 'modifier',
     title: 'Shadow of the Future',
     summary:
-      'When both sides expect to deal with each other for a long time, ongoing cooperation beats a one-off defection. As the end of the run approaches, that disciplining shadow fades.',
+      'When both sides expect to deal with each other for a long time, steady teamwork beats a one-off betrayal. As the end of the run nears, that check on bad behaviour fades.',
     watchFor:
-      'Late-round opportunistic moves once the remaining runway is too short for retaliation to hurt.',
+      'Late-round selfish moves once too few rounds remain for retaliation to hurt.',
   },
   {
     id: 'exit-option',
     category: 'modifier',
     title: 'Outside Exit Option',
     summary:
-      'Gives a party a credible fallback outside the current deal, raising the floor below which it will walk away. Strong outside options cut patience for lopsided terms and sharpen bargaining power.',
+      'Gives one side a real backup plan outside the current deal, raising the point at which it will walk away. Strong backup options cut patience for unfair terms and boost bargaining power.',
     watchFor:
-      'Firmer red lines and less tolerance for one-sided offers when a counterparty can move its capital elsewhere.',
+      'Firmer red lines and less patience for one-sided offers when a rival can take its business elsewhere.',
   },
   {
     id: 'third-party-audit',
     category: 'modifier',
     title: 'Third-Party Audit',
     summary:
-      'Brings in independent verification that clears up ambiguity and raises the cost of hidden defection or misleading claims. Open scrutiny rewards verifiable commitment and leaves little room for covert opportunism.',
+      'Brings in independent checks that clear up doubt and make hidden cheating or bluffing much costlier. Open scrutiny rewards honest action and leaves little room for quiet tricks.',
     watchFor:
-      'Stiffer reputational and financial penalties for covert defection or bluffing once independent monitors check every round.',
+      'Heavier penalties to trust and budget for hidden cheating or bluffing once independent monitors check every round.',
   },
   {
     id: 'capital-lock-in',
     category: 'modifier',
     title: 'Capital Lock-In',
     summary:
-      'Heavy upfront spending and sunk infrastructure make switching costly once paths split. Early commitments cast a long shadow across later rounds.',
+      'Heavy upfront spending makes changing course expensive once both sides commit. Early choices carry a long shadow across later rounds.',
     watchFor:
-      'Steeper penalties for late course changes and sharper exposure if a partner walks away from a shared build.',
+      'Steeper costs for late changes of direction and sharper losses if a partner walks away from a shared project.',
   },
   {
     id: 'winner-takes-most',
     category: 'modifier',
     title: 'Winner-Takes-Most Dynamics',
     summary:
-      'Network effects, scale advantages, or exclusive rights funnel most of the reward to the leader instead of splitting it evenly. That raises both the prize for moving early and the risk of runaway market concentration.',
+      'Scale advantages or exclusive rights hand most of the prize to the leader instead of splitting it evenly. That raises both the reward for moving first and the risk of a monopoly.',
     watchFor:
-      'Fierce early races for share that push concentration gauges up and raise the danger of monopoly capture.',
+      'Fierce early races for market share that push concentration up and raise the danger of one side taking over.',
   },
   {
     id: 'principal-agent',
     category: 'framework',
     title: 'Principal-Agent Tension',
     summary:
-      'Decision-makers rarely act purely for themselves; they answer to boards, shareholders, ministries, or committees whose priorities can clash with a stable deal. Even a cooperative counterpart can be overruled when its principal runs out of patience.',
+      'Leaders rarely act purely for themselves; they answer to boards, voters, ministries, or committees with their own goals. Even a willing partner can be overruled when its bosses lose patience.',
     watchFor:
-      'Mandate pressure building behind the scenes on both sides, turning a workable truce into a forced escalation.',
+      'Pressure building behind the scenes on both sides, turning a workable truce into a forced clash.',
   },
 ];
 
