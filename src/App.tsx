@@ -22,6 +22,7 @@ import {
   FieldGuideView,
   FieldNotebookView,
   Header,
+  IntroView,
   PolicyEncoreView,
 } from './ui';
 
@@ -49,7 +50,11 @@ export function App() {
         ? parseSeedFromSearch(window.location.search)
         : null;
     const initialSeed = fromUrl ?? dailySeed;
-    return createInitialAppState(initialSeed, initialSeed === dailySeed);
+    return createInitialAppState(
+      initialSeed,
+      initialSeed === dailySeed,
+      fromUrl ? 'play' : 'intro',
+    );
   });
 
   const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
@@ -133,6 +138,20 @@ export function App() {
   };
 
   const renderMainContent = () => {
+    if (state.view === 'intro') {
+      return (
+        <IntroView
+          run={state.run}
+          hasNotebookEntries={notebook.entries.length > 0}
+          onStartDaily={handleLoadDaily}
+          onStartRandom={handleLoadRandom}
+          onSelectScenario={handleSelectScenario}
+          onOpenGuide={() => dispatch({ type: 'SET_VIEW', view: 'guide' })}
+          onOpenNotebook={() => dispatch({ type: 'SET_VIEW', view: 'notebook' })}
+        />
+      );
+    }
+
     if (state.view === 'guide') {
       return (
         <FieldGuideView

@@ -17,7 +17,7 @@ import type {
   RunState,
 } from '../engine';
 
-export type AppView = 'play' | 'notebook' | 'guide';
+export type AppView = 'intro' | 'play' | 'notebook' | 'guide';
 
 export interface AppState {
   view: AppView;
@@ -44,9 +44,10 @@ export type RunAction =
 export function createInitialAppState(
   seed: string,
   isDailySeed: boolean,
+  initialView: AppView = 'play',
 ): AppState {
   return {
-    view: 'play',
+    view: initialView,
     run: createRunFromSeed(seed, { isDailySeed }),
     commitment: null,
   };
