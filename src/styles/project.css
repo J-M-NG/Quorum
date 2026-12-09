@@ -461,6 +461,9 @@ div.jm-payoff-matrix {
 }
 
 .jm-header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: var(--jm-space-4);
 }
 
@@ -476,3 +479,198 @@ div.jm-payoff-matrix {
   }
 }
 
+/* Counterfactual simulator */
+.jm-cf-sim {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--jm-space-4);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.jm-cf-sim__presets {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--jm-space-2);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.jm-cf-sim__presets button,
+.jm-cf-sim__presets .jm-button {
+  box-sizing: border-box;
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+  transition:
+    background-color var(--jm-duration-fast) var(--jm-ease-standard),
+    border-color var(--jm-duration-fast) var(--jm-ease-standard),
+    color var(--jm-duration-fast) var(--jm-ease-standard);
+}
+
+.jm-cf-sim__presets button:hover:not(:disabled):not([aria-disabled="true"]),
+.jm-cf-sim__presets .jm-button:hover:not(:disabled):not([aria-disabled="true"]),
+.jm-cf-sim__presets button:active:not(:disabled):not([aria-disabled="true"]),
+.jm-cf-sim__presets .jm-button:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: none;
+}
+
+.jm-cf-sim__presets button:focus-visible,
+.jm-cf-sim__presets .jm-button:focus-visible {
+  outline: var(--jm-focus-width) solid var(--jm-colour-focus);
+  outline-offset: var(--jm-focus-gap);
+}
+
+.jm-cf-sim__presets button[aria-pressed="true"],
+.jm-cf-sim__presets .jm-button[aria-pressed="true"],
+.jm-cf-sim__presets button[data-selected="true"],
+.jm-cf-sim__presets .jm-button[data-selected="true"],
+.jm-cf-sim__presets .jm-cf-sim__preset--selected,
+.jm-cf-sim__presets .jm-cf-sim__presets--selected,
+.jm-cf-sim__presets .jm-button--selected,
+.jm-cf-sim__presets .is-selected {
+  background-color: var(--jm-colour-accent-container);
+  color: var(--jm-colour-on-accent-container);
+  border: 2px solid var(--jm-colour-accent);
+}
+
+.jm-cf-sim__presets button[aria-pressed="true"]:hover:not(:disabled):not([aria-disabled="true"]),
+.jm-cf-sim__presets .jm-button[aria-pressed="true"]:hover:not(:disabled):not([aria-disabled="true"]),
+.jm-cf-sim__presets button[data-selected="true"]:hover:not(:disabled):not([aria-disabled="true"]),
+.jm-cf-sim__presets .jm-button[data-selected="true"]:hover:not(:disabled):not([aria-disabled="true"]),
+.jm-cf-sim__presets .jm-cf-sim__preset--selected:hover:not(:disabled):not([aria-disabled="true"]),
+.jm-cf-sim__presets .jm-cf-sim__presets--selected:hover:not(:disabled):not([aria-disabled="true"]),
+.jm-cf-sim__presets .jm-button--selected:hover:not(:disabled):not([aria-disabled="true"]),
+.jm-cf-sim__presets .is-selected:hover:not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--jm-colour-accent-container);
+  color: var(--jm-colour-on-accent-container);
+  border-color: var(--jm-colour-accent-hover);
+  transform: none;
+}
+
+.jm-cf-sim__presets button:disabled,
+.jm-cf-sim__presets button[aria-disabled="true"],
+.jm-cf-sim__presets .jm-button:disabled,
+.jm-cf-sim__presets .jm-button[aria-disabled="true"] {
+  background-color: var(--jm-colour-disabled-background);
+  color: var(--jm-colour-disabled-text);
+  border-color: var(--jm-colour-border);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.jm-cf-sim__grid {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--jm-space-3);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.jm-cf-sim__round {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--jm-space-1);
+  min-width: 0;
+}
+
+.jm-cf-sim__round .jm-select,
+.jm-cf-sim__round select {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.jm-cf-sim__round .jm-select:focus-visible,
+.jm-cf-sim__round select:focus-visible {
+  outline: var(--jm-focus-width) solid var(--jm-colour-focus);
+  outline-offset: var(--jm-focus-gap);
+}
+
+.jm-cf-sim__round .jm-select:disabled,
+.jm-cf-sim__round .jm-select[aria-disabled="true"],
+.jm-cf-sim__round select:disabled,
+.jm-cf-sim__round select[aria-disabled="true"] {
+  background-color: var(--jm-colour-disabled-background);
+  color: var(--jm-colour-disabled-text);
+  border-color: var(--jm-colour-border);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* Briefing scenario picker */
+.jm-scenario-picker {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--jm-space-3);
+  width: 100%;
+  max-width: 34rem;
+  min-width: 0;
+}
+
+.jm-scenario-picker .jm-field {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.jm-scenario-picker .jm-select,
+.jm-scenario-picker select {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.jm-scenario-picker .jm-select:focus-visible,
+.jm-scenario-picker select:focus-visible {
+  outline: var(--jm-focus-width) solid var(--jm-colour-focus);
+  outline-offset: var(--jm-focus-gap);
+}
+
+.jm-scenario-picker .jm-select:disabled,
+.jm-scenario-picker .jm-select[aria-disabled="true"],
+.jm-scenario-picker select:disabled,
+.jm-scenario-picker select[aria-disabled="true"] {
+  background-color: var(--jm-colour-disabled-background);
+  color: var(--jm-colour-disabled-text);
+  border-color: var(--jm-colour-border);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+@media (max-width: 639px) {
+  .jm-scenario-picker {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 479px) {
+  .jm-cf-sim__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jm-cf-sim__presets button,
+  .jm-cf-sim__presets .jm-button,
+  .jm-cf-sim__round .jm-select,
+  .jm-cf-sim__round select,
+  .jm-scenario-picker .jm-select,
+  .jm-scenario-picker select {
+    transition: none;
+  }
+}

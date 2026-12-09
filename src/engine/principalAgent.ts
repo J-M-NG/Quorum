@@ -148,7 +148,8 @@ export function evaluatePlayerMandateStep(
     delta += biasDelta;
   }
 
-  if (playerPayoff <= 1 && opponentPayoff >= 6) {
+  const unilateralExploitation = playerPayoff <= 1 && opponentPayoff >= 6;
+  if (unilateralExploitation) {
     delta -= 8;
     reasons.push('unilateral exploitation drag (-8)');
   }
@@ -176,6 +177,41 @@ export function evaluatePlayerMandateStep(
   if (modifiers.includes('reputation-spillover') && macroDelta.trust <= -5) {
     delta -= 1;
     reasons.push('reputation spillover (-1)');
+  }
+
+  if (modifiers.includes('exit-option') && unilateralExploitation) {
+    delta += 4;
+    reasons.push('exit-option walk-away relief (+4)');
+  }
+
+  if (modifiers.includes('third-party-audit')) {
+    if (playerCategory === 'defective') {
+      delta -= 2;
+      reasons.push('third-party audit compliance penalty (-2)');
+    } else if (playerCategory === 'cooperative') {
+      delta += 1;
+      reasons.push('third-party audit verification credit (+1)');
+    }
+  }
+
+  if (modifiers.includes('capital-lock-in')) {
+    if (playerPayoff >= 4) {
+      delta += 1;
+      reasons.push('capital lock-in stability credit (+1)');
+    } else if (playerPayoff <= 1) {
+      delta -= 1;
+      reasons.push('capital lock-in stranded-asset drag (-1)');
+    }
+  }
+
+  if (modifiers.includes('winner-takes-most')) {
+    if (opponentPayoff - playerPayoff >= 2) {
+      delta -= 2;
+      reasons.push('winner-takes-most trailing drag (-2)');
+    } else if (playerPayoff - opponentPayoff >= 2) {
+      delta += 2;
+      reasons.push('winner-takes-most lead credit (+2)');
+    }
   }
 
   if (activeRegimes.includes('systemic-fragility')) {

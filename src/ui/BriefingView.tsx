@@ -1,7 +1,8 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { SCENARIOS } from '../content/scenarios';
 import { getArchetype } from '../engine/archetypes';
 import { MODIFIER_DEFINITIONS } from '../engine/modifiers';
-import type { PrincipalBias, RunState } from '../engine/types';
+import type { DomainId, PrincipalBias, RunState } from '../engine/types';
 
 export interface BriefingViewProps {
   run: RunState;
@@ -9,6 +10,7 @@ export interface BriefingViewProps {
   onLoadDaily: () => void;
   onRandomSeed: () => void;
   onLoadCustomSeed: (seed: string) => void;
+  onSelectScenario?: (scenarioId: string) => void;
 }
 
 const PRINCIPAL_BIAS_LABELS: Record<PrincipalBias, string> = {
@@ -17,19 +19,34 @@ const PRINCIPAL_BIAS_LABELS: Record<PrincipalBias, string> = {
   'market-share': 'Market share',
 };
 
+const SCENARIO_DOMAIN_GROUPS: ReadonlyArray<{
+  domain: DomainId;
+  label: string;
+}> = [
+  { domain: 'corporate', label: 'Corporate Strategy & Markets' },
+  { domain: 'policy', label: 'Public Policy & Macro' },
+  { domain: 'frontier', label: 'Frontier Tech & Capital Allocation' },
+];
+
 export function BriefingView({
   run,
   onStart,
   onLoadDaily,
   onRandomSeed,
   onLoadCustomSeed,
+  onSelectScenario,
 }: BriefingViewProps) {
-  const [seedInput, setSeedInput] = useState('');
-  const [seedError, setSeedError] = useState<string | null>(null);
-
   const { config, mandate, diligence } = run;
   const { scenario } = config;
   const archetype = getArchetype(scenario.archetype);
+
+  const [seedInput, setSeedInput] = useState('');
+  const [seedError, setSeedError] = useState<string | null>(null);
+  const [selectedScenarioId, setSelectedScenarioId] = useState(scenario.id);
+
+  useEffect(() => {
+    setSelectedScenarioId(scenario.id);
+  }, [scenario.id]);
 
   const handleCustomSeedSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -150,8 +167,8 @@ export function BriefingView({
         </div>
 
         <details className="jm-details">
-          <summary>Load a custom seed</summary>
-          <div className="jm-details__text">
+          <summary>Load custom seed or pick a scenario</summary>
+          <div className="jm-details__text jm-stack">
             <form onSubmit={handleCustomSeedSubmit} noValidate>
               <div className={seedError ? 'jm-field jm-field--error' : 'jm-field'}>
                 <label className="jm-label" htmlFor="briefing-custom-seed">
@@ -195,6 +212,44 @@ export function BriefingView({
                 </div>
               </div>
             </form>
+
+            <div className="jm-scenario-picker">
+              <div className="jm-field">
+                <label className="jm-label" htmlFor="scenario-picker-select">
+                  Browse 21 Balanced Triad scenarios
+                </label>
+                <select
+                  id="scenario-picker-select"
+                  className="jm-select"
+                  value={selectedScenarioId}
+                  onChange={(event) => setSelectedScenarioId(event.target.value)}
+                >
+                  {SCENARIO_DOMAIN_GROUPS.map((group) => (
+                    <optgroup key={group.domain} label={group.label}>
+                      {SCENARIOS.filter((item) => item.domain === group.domain).map(
+                        (item) => {
+                          const itemArchetype = getArchetype(item.archetype);
+                          return (
+                            <option key={item.id} value={item.id}>
+                              {item.title} ({itemArchetype.name})
+                            </option>
+                          );
+                        },
+                      )}
+                    </optgroup>
+                  ))}
+                </select>
+              </div>
+              <div className="jm-cluster">
+                <button
+                  type="button"
+                  className="jm-button jm-button--secondary"
+                  onClick={() => onSelectScenario?.(selectedScenarioId)}
+                >
+                  Load scenario
+                </button>
+              </div>
+            </div>
           </div>
         </details>
       </section>

@@ -134,16 +134,227 @@ const PUBLIC_GOODS: ArchetypeDefinition = {
   },
 };
 
+const ULTIMATUM: ArchetypeDefinition = {
+  id: 'ultimatum',
+  name: 'Ultimatum Bargaining',
+  summary:
+    'Balanced terms preserve joint surplus, whereas aggressive ultimatums squeeze concessions at the risk of mutual breakdown when countered.',
+  actions: [
+    { id: 'fair-split', category: 'cooperative', defaultLabel: 'Fair Split' },
+    { id: 'firm-offer', category: 'mixed', defaultLabel: 'Firm Offer' },
+    {
+      id: 'hardball-ultimatum',
+      category: 'defective',
+      defaultLabel: 'Hardball Ultimatum',
+    },
+  ],
+  payoffMatrix: {
+    'fair-split': {
+      'fair-split': { player: 5, opponent: 5 },
+      'firm-offer': { player: 3, opponent: 6 },
+      'hardball-ultimatum': { player: 2, opponent: 7 },
+    },
+    'firm-offer': {
+      'fair-split': { player: 6, opponent: 3 },
+      'firm-offer': { player: 4, opponent: 4 },
+      'hardball-ultimatum': { player: 1, opponent: 1 },
+    },
+    'hardball-ultimatum': {
+      'fair-split': { player: 7, opponent: 2 },
+      'firm-offer': { player: 1, opponent: 1 },
+      'hardball-ultimatum': { player: 0, opponent: 0 },
+    },
+  },
+  macroImpact(playerAction: ActionId, opponentAction: ActionId): MacroDelta {
+    assertValidAction(this, playerAction, 'player');
+    assertValidAction(this, opponentAction, 'opponent');
+
+    if (playerAction === 'fair-split' && opponentAction === 'fair-split') {
+      return { trust: 7, stability: 5, concentration: -2 };
+    }
+    if (
+      (playerAction === 'fair-split' && opponentAction === 'firm-offer') ||
+      (playerAction === 'firm-offer' && opponentAction === 'fair-split')
+    ) {
+      return { trust: 1, stability: 1, concentration: 2 };
+    }
+    if (playerAction === 'firm-offer' && opponentAction === 'firm-offer') {
+      return { trust: -2, stability: -1, concentration: 2 };
+    }
+    if (
+      (playerAction === 'hardball-ultimatum' && opponentAction === 'fair-split') ||
+      (playerAction === 'fair-split' && opponentAction === 'hardball-ultimatum')
+    ) {
+      return { trust: -7, stability: -3, concentration: 6 };
+    }
+    return { trust: -10, stability: -8, concentration: 4 };
+  },
+};
+
+const HAWK_DOVE: ArchetypeDefinition = {
+  id: 'hawk-dove',
+  name: 'Hawk-Dove Brinkmanship',
+  summary:
+    'Mutual restraint averts collision and preserves standing, while unilateral escalation claims the field at the risk of a ruinous crash.',
+  actions: [
+    { id: 'yield-dove', category: 'cooperative', defaultLabel: 'Yield Dove' },
+    { id: 'escalate-hawk', category: 'defective', defaultLabel: 'Escalate Hawk' },
+  ],
+  payoffMatrix: {
+    'yield-dove': {
+      'yield-dove': { player: 4, opponent: 4 },
+      'escalate-hawk': { player: 1, opponent: 7 },
+    },
+    'escalate-hawk': {
+      'yield-dove': { player: 7, opponent: 1 },
+      'escalate-hawk': { player: 0, opponent: 0 },
+    },
+  },
+  macroImpact(playerAction: ActionId, opponentAction: ActionId): MacroDelta {
+    assertValidAction(this, playerAction, 'player');
+    assertValidAction(this, opponentAction, 'opponent');
+
+    if (playerAction === 'yield-dove' && opponentAction === 'yield-dove') {
+      return { trust: 5, stability: 5, concentration: -2 };
+    }
+    if (playerAction === 'escalate-hawk' && opponentAction === 'escalate-hawk') {
+      return { trust: -12, stability: -11, concentration: 3 };
+    }
+    return { trust: -5, stability: -3, concentration: 6 };
+  },
+};
+
+const SIGNALLING: ArchetypeDefinition = {
+  id: 'signalling',
+  name: 'Costly Signalling',
+  summary:
+    'Verifiable commitments build durable trust and expose bluffs, whereas unbacked talk invites exploitation and mutual deception erodes credibility.',
+  actions: [
+    { id: 'costly-signal', category: 'cooperative', defaultLabel: 'Costly Signal' },
+    { id: 'cheap-talk', category: 'mixed', defaultLabel: 'Cheap Talk' },
+    { id: 'bluff-conceal', category: 'defective', defaultLabel: 'Bluff Conceal' },
+  ],
+  payoffMatrix: {
+    'costly-signal': {
+      'costly-signal': { player: 5, opponent: 5 },
+      'cheap-talk': { player: 4, opponent: 4 },
+      'bluff-conceal': { player: 3, opponent: 2 },
+    },
+    'cheap-talk': {
+      'costly-signal': { player: 4, opponent: 4 },
+      'cheap-talk': { player: 3, opponent: 3 },
+      'bluff-conceal': { player: 1, opponent: 7 },
+    },
+    'bluff-conceal': {
+      'costly-signal': { player: 2, opponent: 3 },
+      'cheap-talk': { player: 7, opponent: 1 },
+      'bluff-conceal': { player: 1, opponent: 1 },
+    },
+  },
+  macroImpact(playerAction: ActionId, opponentAction: ActionId): MacroDelta {
+    assertValidAction(this, playerAction, 'player');
+    assertValidAction(this, opponentAction, 'opponent');
+
+    if (playerAction === 'costly-signal' && opponentAction === 'costly-signal') {
+      return { trust: 8, stability: 6, concentration: -3 };
+    }
+    if (
+      (playerAction === 'costly-signal' && opponentAction === 'cheap-talk') ||
+      (playerAction === 'cheap-talk' && opponentAction === 'costly-signal')
+    ) {
+      return { trust: 4, stability: 3, concentration: -1 };
+    }
+    if (
+      (playerAction === 'costly-signal' && opponentAction === 'bluff-conceal') ||
+      (playerAction === 'bluff-conceal' && opponentAction === 'costly-signal')
+    ) {
+      return { trust: -2, stability: -1, concentration: 2 };
+    }
+    if (playerAction === 'cheap-talk' && opponentAction === 'cheap-talk') {
+      return { trust: -1, stability: -1, concentration: 1 };
+    }
+    if (
+      (playerAction === 'cheap-talk' && opponentAction === 'bluff-conceal') ||
+      (playerAction === 'bluff-conceal' && opponentAction === 'cheap-talk')
+    ) {
+      return { trust: -8, stability: -5, concentration: 5 };
+    }
+    return { trust: -10, stability: -8, concentration: 5 };
+  },
+};
+
+const SEALED_BID_AUCTION: ArchetypeDefinition = {
+  id: 'sealed-bid-auction',
+  name: 'Sealed-Bid Auction',
+  summary:
+    "Disciplined bidding preserves healthy margins and market balance, whereas aggressive overbidding seizes share while risking a mutual winner's curse.",
+  actions: [
+    {
+      id: 'disciplined-bid',
+      category: 'cooperative',
+      defaultLabel: 'Disciplined Bid',
+    },
+    { id: 'market-bid', category: 'mixed', defaultLabel: 'Market Bid' },
+    { id: 'overbid-blitz', category: 'defective', defaultLabel: 'Overbid Blitz' },
+  ],
+  payoffMatrix: {
+    'disciplined-bid': {
+      'disciplined-bid': { player: 5, opponent: 5 },
+      'market-bid': { player: 3, opponent: 6 },
+      'overbid-blitz': { player: 1, opponent: 6 },
+    },
+    'market-bid': {
+      'disciplined-bid': { player: 6, opponent: 3 },
+      'market-bid': { player: 4, opponent: 4 },
+      'overbid-blitz': { player: 2, opponent: 5 },
+    },
+    'overbid-blitz': {
+      'disciplined-bid': { player: 6, opponent: 1 },
+      'market-bid': { player: 5, opponent: 2 },
+      'overbid-blitz': { player: 1, opponent: 1 },
+    },
+  },
+  macroImpact(playerAction: ActionId, opponentAction: ActionId): MacroDelta {
+    assertValidAction(this, playerAction, 'player');
+    assertValidAction(this, opponentAction, 'opponent');
+
+    if (playerAction === 'disciplined-bid' && opponentAction === 'disciplined-bid') {
+      return { trust: 6, stability: 6, concentration: -2 };
+    }
+    if (
+      (playerAction === 'disciplined-bid' && opponentAction === 'market-bid') ||
+      (playerAction === 'market-bid' && opponentAction === 'disciplined-bid')
+    ) {
+      return { trust: 2, stability: 2, concentration: 1 };
+    }
+    if (playerAction === 'market-bid' && opponentAction === 'market-bid') {
+      return { trust: 0, stability: 0, concentration: 2 };
+    }
+    if (playerAction === 'overbid-blitz' && opponentAction === 'overbid-blitz') {
+      return { trust: -9, stability: -10, concentration: 5 };
+    }
+    return { trust: -6, stability: -5, concentration: 6 };
+  },
+};
+
 export const ARCHETYPES: Record<ArchetypeId, ArchetypeDefinition> = {
   'prisoners-dilemma': PRISONERS_DILEMMA,
   'stag-hunt': STAG_HUNT,
   'public-goods': PUBLIC_GOODS,
+  ultimatum: ULTIMATUM,
+  'hawk-dove': HAWK_DOVE,
+  signalling: SIGNALLING,
+  'sealed-bid-auction': SEALED_BID_AUCTION,
 };
 
 export const ARCHETYPE_LIST: ArchetypeDefinition[] = [
   PRISONERS_DILEMMA,
   STAG_HUNT,
   PUBLIC_GOODS,
+  ULTIMATUM,
+  HAWK_DOVE,
+  SIGNALLING,
+  SEALED_BID_AUCTION,
 ];
 
 /**

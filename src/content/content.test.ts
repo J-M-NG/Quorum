@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import type {
   ArchetypeId,
+  ConceptCard,
   DiligenceKind,
   DomainId,
   LensId,
   ModifierId,
   ObjectiveId,
   OutcomeTag,
+  PrincipalBias,
 } from '../engine/types';
 import {
   CONCEPT_CARDS,
@@ -21,10 +23,27 @@ const EXPECTED_ACTION_IDS: Record<ArchetypeId, string[]> = {
   'prisoners-dilemma': ['cooperate', 'defect'],
   'stag-hunt': ['hunt-stag', 'hunt-hare'],
   'public-goods': ['contribute-full', 'contribute-half', 'free-ride'],
+  ultimatum: ['fair-split', 'firm-offer', 'hardball-ultimatum'],
+  'hawk-dove': ['yield-dove', 'escalate-hawk'],
+  signalling: ['costly-signal', 'cheap-talk', 'bluff-conceal'],
+  'sealed-bid-auction': ['disciplined-bid', 'market-bid', 'overbid-blitz'],
 };
 
 const ALL_DOMAINS: DomainId[] = ['corporate', 'policy', 'frontier'];
-const ALL_ARCHETYPES: ArchetypeId[] = ['prisoners-dilemma', 'stag-hunt', 'public-goods'];
+const EXPECTED_DOMAIN_LABELS: Record<DomainId, string> = {
+  corporate: 'Corporate Strategy & Markets',
+  policy: 'Public Policy & Macro',
+  frontier: 'Frontier Tech & Capital Allocation',
+};
+const ALL_ARCHETYPES: ArchetypeId[] = [
+  'prisoners-dilemma',
+  'stag-hunt',
+  'public-goods',
+  'ultimatum',
+  'hawk-dove',
+  'signalling',
+  'sealed-bid-auction',
+];
 const ALL_OBJECTIVES: ObjectiveId[] = [
   'utilitarian',
   'realist',
@@ -32,13 +51,25 @@ const ALL_OBJECTIVES: ObjectiveId[] = [
   'reciprocator',
   'rawlsian',
   'egoist',
+  'virtue-steward',
+  'opportunist',
 ];
-const ALL_LENSES: LensId[] = ['quarterly-board', 'loss-aversion', 'regulatory-capture'];
+const ALL_LENSES: LensId[] = [
+  'quarterly-board',
+  'loss-aversion',
+  'regulatory-capture',
+  'overconfidence',
+  'institutional-inertia',
+];
 const ALL_MODIFIERS: ModifierId[] = [
   'noisy-signals',
   'asymmetric-stakes',
   'reputation-spillover',
   'shadow-of-the-future',
+  'exit-option',
+  'third-party-audit',
+  'capital-lock-in',
+  'winner-takes-most',
 ];
 const ALL_DILIGENCE_KINDS: DiligenceKind[] = [
   'filings-check',
@@ -51,6 +82,11 @@ const ALL_OUTCOME_TAGS: OutcomeTag[] = [
   'mandate-revoked',
   'regime-collapse',
   'capture',
+];
+const ALL_PRINCIPAL_BIASES: PrincipalBias[] = [
+  'short-term-returns',
+  'stability-first',
+  'market-share',
 ];
 
 function collectStrings(value: unknown): string[] {
@@ -66,19 +102,41 @@ function collectStrings(value: unknown): string[] {
   return [];
 }
 
-describe('Wave 1 content validation', () => {
-  it('defines all 3 Balanced Triad scenarios across domains and archetypes', () => {
-    expect(SCENARIOS).toHaveLength(3);
+describe('Wave 2 Balanced Triad content validation', () => {
+  it('defines exactly 21 scenarios: 7 per domain, 3 per archetype, and unique (domain, archetype) pairs', () => {
+    expect(SCENARIOS).toHaveLength(21);
 
-    const domains = SCENARIOS.map((scenario) => scenario.domain);
-    const archetypes = SCENARIOS.map((scenario) => scenario.archetype);
+    const uniqueIds = new Set(SCENARIOS.map((scenario) => scenario.id));
+    expect(uniqueIds.size).toBe(21);
+
+    const uniquePairs = new Set(
+      SCENARIOS.map((scenario) => `${scenario.domain}:${scenario.archetype}`),
+    );
+    expect(uniquePairs.size).toBe(21);
 
     for (const domain of ALL_DOMAINS) {
-      expect(domains).toContain(domain);
+      const domainScenarios = SCENARIOS.filter((scenario) => scenario.domain === domain);
+      expect(domainScenarios).toHaveLength(7);
+      for (const scenario of domainScenarios) {
+        expect(scenario.domainLabel).toBe(EXPECTED_DOMAIN_LABELS[domain]);
+      }
+      const domainArchetypes = domainScenarios.map((scenario) => scenario.archetype);
+      expect([...domainArchetypes].sort()).toEqual([...ALL_ARCHETYPES].sort());
     }
+
     for (const archetype of ALL_ARCHETYPES) {
-      expect(archetypes).toContain(archetype);
+      const archetypeScenarios = SCENARIOS.filter(
+        (scenario) => scenario.archetype === archetype,
+      );
+      expect(archetypeScenarios).toHaveLength(3);
+      const archetypeDomains = archetypeScenarios.map((scenario) => scenario.domain);
+      expect([...archetypeDomains].sort()).toEqual([...ALL_DOMAINS].sort());
     }
+
+    const representedBiases = new Set(
+      SCENARIOS.map((scenario) => scenario.playerPrincipalBias),
+    );
+    expect([...representedBiases].sort()).toEqual([...ALL_PRINCIPAL_BIASES].sort());
 
     expect(getScenarioById('corp-cloud-truce')?.playerPrincipalBias).toBe('short-term-returns');
     expect(getScenarioById('policy-grid-compact')?.playerPrincipalBias).toBe('stability-first');
@@ -108,6 +166,8 @@ describe('Wave 1 content validation', () => {
         expect(prompt.scope.trim().length).toBeGreaterThan(0);
       }
 
+      expect(scenario.title.trim().length).toBeGreaterThan(0);
+      expect(scenario.framing.trim().length).toBeGreaterThan(0);
       expect(scenario.playerRole.trim().length).toBeGreaterThan(0);
       expect(scenario.counterpartyName.trim().length).toBeGreaterThan(0);
       expect(scenario.counterpartyPublicBrief.trim().length).toBeGreaterThan(0);
@@ -116,8 +176,11 @@ describe('Wave 1 content validation', () => {
     }
   });
 
-  it('provides 6 grounded historical cases and matchHistoricalCase always returns a valid case', () => {
-    expect(HISTORICAL_CASES).toHaveLength(6);
+  it('provides 14 grounded historical cases covering all 7 archetypes and 3 domains', () => {
+    expect(HISTORICAL_CASES).toHaveLength(14);
+
+    const uniqueIds = new Set(HISTORICAL_CASES.map((item) => item.id));
+    expect(uniqueIds.size).toBe(14);
 
     const caseDomains = new Set(HISTORICAL_CASES.map((item) => item.domain));
     const caseArchetypes = new Set(HISTORICAL_CASES.map((item) => item.archetype));
@@ -140,19 +203,26 @@ describe('Wave 1 content validation', () => {
     }
   });
 
-  it('covers all archetypes, objectives, lenses, modifiers, and principal-agent in concept cards', () => {
-    const expectedIds = [
-      ...ALL_ARCHETYPES,
-      ...ALL_OBJECTIVES,
-      ...ALL_LENSES,
-      ...ALL_MODIFIERS,
-      'principal-agent',
-    ];
+  it('provides 29 unique concept cards covering every archetype, objective, lens, modifier, and principal-agent', () => {
+    const expectedCategoryById: Record<string, ConceptCard['category']> = {
+      ...Object.fromEntries(ALL_ARCHETYPES.map((id) => [id, 'archetype' as const])),
+      ...Object.fromEntries(ALL_OBJECTIVES.map((id) => [id, 'objective' as const])),
+      ...Object.fromEntries(ALL_LENSES.map((id) => [id, 'lens' as const])),
+      ...Object.fromEntries(ALL_MODIFIERS.map((id) => [id, 'modifier' as const])),
+      'principal-agent': 'framework',
+    };
+    const expectedIds = Object.keys(expectedCategoryById);
 
-    expect(CONCEPT_CARDS).toHaveLength(expectedIds.length);
+    expect(expectedIds).toHaveLength(29);
+    expect(CONCEPT_CARDS).toHaveLength(29);
+
+    const uniqueIds = new Set(CONCEPT_CARDS.map((card) => card.id));
+    expect(uniqueIds.size).toBe(29);
+
     for (const id of expectedIds) {
       const card = getConceptCard(id);
       expect(card.id).toBe(id);
+      expect(card.category).toBe(expectedCategoryById[id]);
       expect(card.title.trim().length).toBeGreaterThan(0);
       expect(card.summary.trim().length).toBeGreaterThan(0);
       expect(card.watchFor.trim().length).toBeGreaterThan(0);
@@ -162,7 +232,7 @@ describe('Wave 1 content validation', () => {
     expect(CONCEPT_CARDS).toContain(fallback);
   });
 
-  it('contains zero em dashes and zero emojis across all scenario, case, and concept copy', () => {
+  it('contains zero em dashes, zero en dashes, and zero emojis across all scenario, case, and concept copy', () => {
     const allStrings = [
       ...collectStrings(SCENARIOS),
       ...collectStrings(HISTORICAL_CASES),

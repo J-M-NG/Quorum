@@ -131,6 +131,7 @@ function getRoundParetoPlayerPayoff(
   totalRounds: number,
   macro: MacroGauges,
   activeRegimes: RegimeShiftId[],
+  previousRound?: RoundRecord,
 ): number {
   let bestJoint = Number.NEGATIVE_INFINITY;
   let bestPlayer = Number.NEGATIVE_INFINITY;
@@ -147,6 +148,8 @@ function getRoundParetoPlayerPayoff(
         round,
         totalRounds,
         macro,
+        previousPlayerAction: previousRound?.playerAction,
+        previousOpponentAction: previousRound?.opponentAction,
       });
       const regimeAdj = getRegimePayoffAdjustment(
         activeRegimes,
@@ -217,6 +220,9 @@ export function resolveRoundStep(
     rng: roundRng,
   });
 
+  const previousRound =
+    rounds.length > 0 ? rounds[rounds.length - 1] : undefined;
+
   const basePayoff = getPayoff(archetype.id, playerAction, opponentAction);
   const modifiedPayoff = applyModifierPayoffs({
     basePayoff,
@@ -227,6 +233,8 @@ export function resolveRoundStep(
     round,
     totalRounds: config.totalRounds,
     macro,
+    previousPlayerAction: previousRound?.playerAction,
+    previousOpponentAction: previousRound?.opponentAction,
   });
   const regimeAdj = getRegimePayoffAdjustment(
     activeRegimes,
@@ -244,6 +252,7 @@ export function resolveRoundStep(
     config.totalRounds,
     macro,
     activeRegimes,
+    previousRound,
   );
 
   const baseDelta = archetype.macroImpact(playerAction, opponentAction);
@@ -519,6 +528,7 @@ export function buildDebriefPyramid(state: RunState): DebriefPyramid {
           config.totalRounds,
           coopReplay.finalMacro,
           coopReplay.finalRegimes,
+          coopReplay.rounds[coopReplay.rounds.length - 1],
         );
     const actualRoundPareto = state.rounds[round - 1]?.paretoOptimalPlayerPayoff ?? 0;
     paretoFrontierTotal += Math.max(coopPareto, actualRoundPareto);

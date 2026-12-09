@@ -28,6 +28,8 @@ export interface ApplyModifierPayoffsParams {
   round?: number;
   totalRounds?: number;
   macro?: MacroGauges;
+  previousPlayerAction?: ActionId;
+  previousOpponentAction?: ActionId;
 }
 
 export interface ApplyModifierMacroDeltaParams {
@@ -54,6 +56,7 @@ export interface ModifierObservationResult {
 }
 
 export const NOISY_SIGNALS_FLIP_PROBABILITY = 0.25;
+export const AUDITED_NOISY_SIGNALS_FLIP_PROBABILITY = 0.125;
 
 const DEFAULT_MACRO: MacroGauges = {
   trust: 50,
@@ -98,6 +101,42 @@ export const MODIFIER_DEFINITIONS: Record<ModifierId, ModifierDefinition> = {
     mechanicalNote:
       'Early cooperative moves earn a continuation bonus; endgame rounds remove it and boost defection temptation.',
   },
+  'exit-option': {
+    id: 'exit-option',
+    name: 'Exit Option',
+    shortLabel: 'Exit Option',
+    summary:
+      'A credible walk-away option limits losses when the counterpart defects and dampens the resulting trust shock.',
+    mechanicalNote:
+      'Cooperative or mixed payoffs floor at 2 against defection, unilateral defection loses 1 point, and negative trust deltas soften by +2.',
+  },
+  'third-party-audit': {
+    id: 'third-party-audit',
+    name: 'Third-Party Audit',
+    shortLabel: 'Third-Party Audit',
+    summary:
+      'Independent verification penalises defection, reinforces mutual cooperation, and cuts signal noise in half.',
+    mechanicalNote:
+      'Defective moves lose 1 payoff, mutual cooperation adds +2 trust and +1 stability, and noisy-signals flip rate halves to 12.5%.',
+  },
+  'capital-lock-in': {
+    id: 'capital-lock-in',
+    name: 'Capital Lock-In',
+    shortLabel: 'Capital Lock-In',
+    summary:
+      'Sunk commitments reward staying the course from round two onwards while making strategic pivots costly.',
+    mechanicalNote:
+      'From round 2, repeating the prior action category adds +1 payoff while switching category costs -1 payoff.',
+  },
+  'winner-takes-most': {
+    id: 'winner-takes-most',
+    name: 'Winner-Takes-Most',
+    shortLabel: 'Winner-Takes-Most',
+    summary:
+      'Scale advantages compound any decisive round lead into larger returns while accelerating market concentration.',
+    mechanicalNote:
+      'A payoff lead of 2 or more adds +2 to the leader and -1 to the trailer; decisive leads or unilateral defection add +3 concentration.',
+  },
 };
 
 export const MODIFIER_LIST: ModifierDefinition[] = [
@@ -105,6 +144,10 @@ export const MODIFIER_LIST: ModifierDefinition[] = [
   MODIFIER_DEFINITIONS['asymmetric-stakes'],
   MODIFIER_DEFINITIONS['reputation-spillover'],
   MODIFIER_DEFINITIONS['shadow-of-the-future'],
+  MODIFIER_DEFINITIONS['exit-option'],
+  MODIFIER_DEFINITIONS['third-party-audit'],
+  MODIFIER_DEFINITIONS['capital-lock-in'],
+  MODIFIER_DEFINITIONS['winner-takes-most'],
 ];
 
 function resolveArchetype(archetype: ArchetypeDefinition | ArchetypeId): ArchetypeDefinition {
@@ -213,6 +256,58 @@ export function applyModifierPayoffs(params: ApplyModifierPayoffsParams): Payoff
     }
   }
 
+  if (active.has('exit-option')) {
+    if (playerMeta.category !== 'defective' && opponentMeta.category === 'defective') {
+      player = Math.max(player, 2);
+      opponent -= 1;
+    } else if (
+      opponentMeta.category !== 'defective' &&
+      playerMeta.category === 'defective'
+    ) {
+      opponent = Math.max(opponent, 2);
+      player -= 1;
+    }
+  }
+
+  if (active.has('third-party-audit')) {
+    if (playerMeta.category === 'defective') {
+      player -= 1;
+    }
+    if (opponentMeta.category === 'defective') {
+      opponent -= 1;
+    }
+  }
+
+  if (active.has('capital-lock-in') && round >= 2) {
+    if (params.previousPlayerAction !== undefined) {
+      const previousPlayerMeta = getActionMeta(
+        archetypeDef,
+        params.previousPlayerAction,
+        'player',
+      );
+      player += previousPlayerMeta.category === playerMeta.category ? 1 : -1;
+    }
+    if (params.previousOpponentAction !== undefined) {
+      const previousOpponentMeta = getActionMeta(
+        archetypeDef,
+        params.previousOpponentAction,
+        'opponent',
+      );
+      opponent += previousOpponentMeta.category === opponentMeta.category ? 1 : -1;
+    }
+  }
+
+  if (active.has('winner-takes-most')) {
+    const lead = Math.max(0, player) - Math.max(0, opponent);
+    if (lead >= 2) {
+      player += 2;
+      opponent -= 1;
+    } else if (lead <= -2) {
+      opponent += 2;
+      player -= 1;
+    }
+  }
+
   return {
     player: normalizeZero(Math.max(0, player)),
     opponent: normalizeZero(Math.max(0, opponent)),
@@ -229,6 +324,25 @@ export function applyModifierMacroDelta(params: ApplyModifierMacroDeltaParams): 
   const round = params.round ?? 1;
   const totalRounds = params.totalRounds ?? 10;
   const remainingRatio = computeRemainingRatio(round, totalRounds);
+
+  const actionContext =
+    params.archetype && params.playerAction && params.opponentAction
+      ? (() => {
+          const archetypeDef = resolveArchetype(params.archetype);
+          const playerMeta = getActionMeta(archetypeDef, params.playerAction, 'player');
+          const opponentMeta = getActionMeta(
+            archetypeDef,
+            params.opponentAction,
+            'opponent',
+          );
+          const basePayoff = getPayoff(
+            archetypeDef.id,
+            params.playerAction,
+            params.opponentAction,
+          );
+          return { playerMeta, opponentMeta, basePayoff };
+        })()
+      : null;
 
   if (active.has('asymmetric-stakes')) {
     trust -= 1;
@@ -249,6 +363,33 @@ export function applyModifierMacroDelta(params: ApplyModifierMacroDeltaParams): 
     }
   }
 
+  if (active.has('exit-option')) {
+    if (trust < 0) {
+      trust = Math.min(0, trust + 2);
+    }
+  }
+
+  if (active.has('third-party-audit') && actionContext) {
+    if (
+      actionContext.playerMeta.category === 'cooperative' &&
+      actionContext.opponentMeta.category === 'cooperative'
+    ) {
+      trust += 2;
+      stability += 1;
+    }
+  }
+
+  if (active.has('winner-takes-most') && actionContext) {
+    const hasPayoffLead =
+      Math.abs(actionContext.basePayoff.player - actionContext.basePayoff.opponent) >= 2;
+    const isUnilateralDefection =
+      (actionContext.playerMeta.category === 'defective') !==
+      (actionContext.opponentMeta.category === 'defective');
+    if (hasPayoffLead || isUnilateralDefection) {
+      concentration += 3;
+    }
+  }
+
   return {
     trust: normalizeZero(trust),
     stability: normalizeZero(stability),
@@ -257,7 +398,8 @@ export function applyModifierMacroDelta(params: ApplyModifierMacroDeltaParams): 
 }
 
 /**
- * Resolves the observed counterpart action, flipping with 25% probability when noisy-signals is active.
+ * Resolves the observed counterpart action, flipping with 25% probability when noisy-signals is active
+ * (or 12.5% when damped by third-party-audit).
  */
 export function applyModifierObservation({
   actualOpponentAction,
@@ -275,7 +417,11 @@ export function applyModifierObservation({
     };
   }
 
-  if (rng.next() >= NOISY_SIGNALS_FLIP_PROBABILITY) {
+  const flipProbability = modifiers.includes('third-party-audit')
+    ? AUDITED_NOISY_SIGNALS_FLIP_PROBABILITY
+    : NOISY_SIGNALS_FLIP_PROBABILITY;
+
+  if (rng.next() >= flipProbability) {
     return {
       observedOpponentAction: actualOpponentAction,
       signalNoisy: false,

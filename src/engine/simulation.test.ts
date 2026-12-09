@@ -7,6 +7,7 @@ import {
   ARCHETYPES,
   buildDebriefPyramid,
   createRunFromSeed,
+  findSeedForScenario,
   getArchetype,
   resolveRoundStep,
   scoreCalibration,
@@ -17,8 +18,12 @@ import {
 } from './index';
 import type {
   ActionId,
+  ArchetypeId,
   DiligenceKind,
+  LensId,
   MidRunHypothesis,
+  ModifierId,
+  ObjectiveId,
   RunState,
 } from './index';
 
@@ -102,7 +107,7 @@ describe('simulation engine', () => {
     expect(first.debrief).not.toBeNull();
   });
 
-  it('completes the full 6-round flow across all 3 scenarios', () => {
+  it('completes the full 6-round flow across all 21 scenarios', () => {
     for (const scenario of SCENARIOS) {
       let state = createRunFromSeed('QRM-20261209', {
         scenarioId: scenario.id,
@@ -235,7 +240,7 @@ describe('simulation engine', () => {
     state = spendDiligence(state, 'channel-check');
     expect(state.diligence.tokensRemaining).toBe(0);
     expect(state.diligence.findings).toHaveLength(2);
-    expect(state.diligence.findings[1].eliminatedObjectives).toHaveLength(3);
+    expect(state.diligence.findings[1].eliminatedObjectives).toHaveLength(4);
     expect(state.diligence.findings[1].eliminatedObjectives).not.toContain(
       state.config.opponentProfile.objective,
     );
@@ -433,13 +438,138 @@ describe('simulation engine', () => {
     expect(app.run.config.seed).toBe('QRM-20261209');
   });
 
+  it('runs all 21 Balanced Triad scenarios across all 7 archetypes cleanly to debrief', () => {
+    expect(SCENARIOS).toHaveLength(21);
+
+    const archetypesSeen = new Set<ArchetypeId>();
+    const domainCounts: Record<string, number> = {};
+
+    for (const scenario of SCENARIOS) {
+      archetypesSeen.add(scenario.archetype);
+      domainCounts[scenario.domain] = (domainCounts[scenario.domain] ?? 0) + 1;
+
+      let state = createRunFromSeed(`wave2-flow-${scenario.id}`, {
+        scenarioId: scenario.id,
+      });
+      state = startPlay(state);
+
+      while (state.phase === 'playing' || state.phase === 'checkpoint') {
+        if (state.phase === 'checkpoint') {
+          const archetype = getArchetype(scenario.archetype);
+          state = submitCheckpoint(state, {
+            submittedAfterRound: state.rounds.length,
+            suspectedObjective: state.config.opponentProfile.objective,
+            suspectedLens: state.config.opponentProfile.lens,
+            predictedNextMove: archetype.actions[0].id,
+            confidence: 75,
+          });
+        } else {
+          state = stepRound(state, pickMirroredAction(state));
+        }
+      }
+
+      expect(state.phase).toBe('debrief');
+      expect(state.rounds.length).toBeGreaterThanOrEqual(1);
+      expect(state.rounds.length).toBeLessThanOrEqual(6);
+      expect(state.debrief).not.toBeNull();
+      expect(state.debrief?.valueLeakage.counterfactuals).toHaveLength(3);
+      expect(state.debrief?.philosophicalLens.archetypeCard.id).toBe(
+        scenario.archetype,
+      );
+      expect(state.debrief?.philosophicalLens.objectiveCard.id).toBe(
+        state.config.opponentProfile.objective,
+      );
+      expect(state.debrief?.philosophicalLens.lensCard.id).toBe(
+        state.config.opponentProfile.lens,
+      );
+      expect(state.debrief?.governingThought).not.toContain('\u2014');
+      expect(state.debrief?.framingSummary).not.toContain('\u2014');
+    }
+
+    expect(archetypesSeen.size).toBe(7);
+    expect(domainCounts).toEqual({
+      corporate: 7,
+      policy: 7,
+      frontier: 7,
+    });
+  });
+
+  it('resolves a deterministic seed via findSeedForScenario for every scenario', () => {
+    for (const scenario of SCENARIOS) {
+      const seedA = findSeedForScenario(scenario.id);
+      const seedB = findSeedForScenario(scenario.id);
+      expect(seedA).toBe(seedB);
+      expect(seedA).toMatch(/^QRM-S-\d+$/);
+
+      const run = createRunFromSeed(seedA);
+      expect(run.config.scenario.id).toBe(scenario.id);
+
+      const nextSeed = findSeedForScenario(scenario.id, 100);
+      expect(nextSeed).toMatch(/^QRM-S-\d+$/);
+      expect(Number(nextSeed.replace('QRM-S-', ''))).toBeGreaterThanOrEqual(100);
+      expect(createRunFromSeed(nextSeed).config.scenario.id).toBe(scenario.id);
+    }
+
+    expect(() => findSeedForScenario('unknown-scenario-id')).toThrow();
+  });
+
+  it('rolls all 8 objectives, 5 lenses, and 8 modifiers cleanly across seeds', () => {
+    const seenObjectives = new Set<ObjectiveId>();
+    const seenLenses = new Set<LensId>();
+    const seenModifiers = new Set<ModifierId>();
+
+    for (let i = 1; i <= 250; i += 1) {
+      const run = createRunFromSeed(`QRM-ROSTER-${i}`);
+      seenObjectives.add(run.config.opponentProfile.objective);
+      seenLenses.add(run.config.opponentProfile.lens);
+      for (const modifier of run.config.modifiers) {
+        seenModifiers.add(modifier);
+      }
+    }
+
+    expect(seenObjectives).toEqual(
+      new Set<ObjectiveId>([
+        'utilitarian',
+        'realist',
+        'deontologist',
+        'reciprocator',
+        'rawlsian',
+        'egoist',
+        'virtue-steward',
+        'opportunist',
+      ]),
+    );
+    expect(seenLenses).toEqual(
+      new Set<LensId>([
+        'quarterly-board',
+        'loss-aversion',
+        'regulatory-capture',
+        'overconfidence',
+        'institutional-inertia',
+      ]),
+    );
+    expect(seenModifiers).toEqual(
+      new Set<ModifierId>([
+        'noisy-signals',
+        'asymmetric-stakes',
+        'reputation-spillover',
+        'shadow-of-the-future',
+        'exit-option',
+        'third-party-audit',
+        'capital-lock-in',
+        'winner-takes-most',
+      ]),
+    );
+  });
+
   it('enforces static fs guard: zero Math.random or React/DOM imports in non-test src/engine/*.ts', () => {
     const engineDir = resolve(process.cwd(), 'src/engine');
     const files = readdirSync(engineDir).filter(
       (file) => file.endsWith('.ts') && !file.endsWith('.test.ts'),
     );
 
-    expect(files.length).toBeGreaterThanOrEqual(11);
+    expect(files.length).toBeGreaterThanOrEqual(12);
+    expect(files).toContain('counterfactual.ts');
 
     for (const file of files) {
       const content = readFileSync(join(engineDir, file), 'utf8');
