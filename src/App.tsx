@@ -1,10 +1,164 @@
+import { useEffect, useReducer, useRef, useState } from 'react';
+import {
+  buildSeedUrl,
+  formatDailySeed,
+  generateRandomSeed,
+  parseSeedFromSearch,
+  todayUtcIso,
+} from './engine';
+import { appReducer, createInitialAppState } from './state/runReducer';
+import {
+  BriefingView,
+  CheckpointView,
+  DebriefView,
+  FieldGuideView,
+  Header,
+  PlayView,
+} from './ui';
+
+function getInitialTheme(): 'light' | 'dark' {
+  if (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-color-scheme: dark)').matches
+  ) {
+    return 'dark';
+  }
+  return 'light';
+}
+
 export function App() {
+  const randomNonceRef = useRef(1);
+
+  const [state, dispatch] = useReducer(appReducer, undefined, () => {
+    const dailySeed = formatDailySeed(todayUtcIso());
+    const fromUrl =
+      typeof window !== 'undefined'
+        ? parseSeedFromSearch(window.location.search)
+        : null;
+    const initialSeed = fromUrl ?? dailySeed;
+    return createInitialAppState(initialSeed, initialSeed === dailySeed);
+  });
+
+  const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') {
+      return;
+    }
+    const nextUrl = buildSeedUrl(window.location.href, state.run.config.seed);
+    if (nextUrl !== window.location.href) {
+      window.history.replaceState(null, '', nextUrl);
+    }
+  }, [state.run.config.seed]);
+
+  const handleLoadDaily = () => {
+    const dailySeed = formatDailySeed(todayUtcIso());
+    dispatch({ type: 'LOAD_SEED', seed: dailySeed, isDailySeed: true });
+  };
+
+  const handleLoadRandom = () => {
+    const nextSeed = generateRandomSeed(Date.now() + randomNonceRef.current++);
+    dispatch({ type: 'LOAD_SEED', seed: nextSeed, isDailySeed: false });
+  };
+
+  const handleLoadCustomSeed = (seed: string) => {
+    const dailySeed = formatDailySeed(todayUtcIso());
+    dispatch({
+      type: 'LOAD_SEED',
+      seed,
+      isDailySeed: seed === dailySeed,
+    });
+  };
+
+  const handleToggleTheme = () => {
+    setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
+  };
+
+  const renderMainContent = () => {
+    if (state.view === 'guide') {
+      return (
+        <FieldGuideView
+          onBackToPlay={() => dispatch({ type: 'SET_VIEW', view: 'play' })}
+        />
+      );
+    }
+
+    switch (state.run.phase) {
+      case 'briefing':
+        return (
+          <BriefingView
+            run={state.run}
+            onStart={() => dispatch({ type: 'START_PLAY' })}
+            onLoadDaily={handleLoadDaily}
+            onRandomSeed={handleLoadRandom}
+            onLoadCustomSeed={handleLoadCustomSeed}
+          />
+        );
+
+      case 'playing':
+        return (
+          <PlayView
+            run={state.run}
+            onPlayRound={(action) => dispatch({ type: 'PLAY_ROUND', action })}
+            onUseDiligence={(kind) => dispatch({ type: 'USE_DILIGENCE', kind })}
+          />
+        );
+
+      case 'checkpoint':
+        return (
+          <CheckpointView
+            run={state.run}
+            onSubmit={(hypothesis) =>
+              dispatch({
+                type: 'SUBMIT_CHECKPOINT',
+                hypothesis: {
+                  ...hypothesis,
+                  submittedAfterRound: state.run.config.checkpointAfterRound,
+                },
+              })
+            }
+          />
+        );
+
+      case 'debrief':
+        return (
+          <DebriefView
+            run={state.run}
+            onNextRandomSeed={handleLoadRandom}
+            onReplaySeed={() => dispatch({ type: 'RESTART_SEED' })}
+            onLoadDaily={handleLoadDaily}
+          />
+        );
+    }
+  };
+
   return (
     <div className="jm-page">
-      <main className="jm-container jm-stack">
-        <h1>Quorum</h1>
-        <p>Wave 0 scaffold ready.</p>
+      <a className="jm-skip-link" href="#main-content">
+        Skip to main content
+      </a>
+      <Header
+        activeView={state.view}
+        onSelectView={(view) => dispatch({ type: 'SET_VIEW', view })}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
+      />
+      <main id="main-content" className="jm-container jm-stack jm-stack--loose">
+        {renderMainContent()}
       </main>
+      <footer className="jm-footer">
+        <div className="jm-footer__inner">
+          <span>Quorum strategic dilemma laboratory</span>
+          <span>
+            Seed <code className="jm-seed-code">{state.run.config.seed}</code>
+          </span>
+        </div>
+      </footer>
     </div>
   );
 }
