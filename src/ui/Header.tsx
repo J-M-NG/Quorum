@@ -26,7 +26,7 @@ export function Header({
               onSelectView('play');
             }}
           >
-            Play
+            Dispatches
           </a>
           <a
             href="#notebook"
@@ -36,7 +36,7 @@ export function Header({
               onSelectView('notebook');
             }}
           >
-            Notebook
+            Commonplace Book
           </a>
           <a
             href="#guide"
@@ -46,7 +46,7 @@ export function Header({
               onSelectView('guide');
             }}
           >
-            Field guide
+            Philosophers
           </a>
         </nav>
         <button

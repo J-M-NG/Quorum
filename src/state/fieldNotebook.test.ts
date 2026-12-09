@@ -159,6 +159,8 @@ describe('fieldNotebook', () => {
       totalModifiers: 8,
       historicalCases: 0,
       totalHistoricalCases: 14,
+      philosophers: 0,
+      totalPhilosophers: 9,
     });
 
     const newest = makeEntry({
@@ -238,6 +240,8 @@ describe('fieldNotebook', () => {
       totalModifiers: 8,
       historicalCases: 2,
       totalHistoricalCases: 14,
+      philosophers: 0,
+      totalPhilosophers: 9,
     });
   });
 

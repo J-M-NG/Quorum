@@ -1,4 +1,6 @@
 import {
+  advanceEditorialChapter1,
+  advanceEditorialChapter2,
   canUseDiligence,
   createRunFromSeed,
   spendDiligence,
@@ -10,6 +12,8 @@ import type {
   ActionId,
   DiligenceKind,
   MidRunHypothesis,
+  PrincipleCommitment,
+  PrincipleId,
   RunState,
 } from '../engine';
 
@@ -18,6 +22,7 @@ export type AppView = 'play' | 'notebook' | 'guide';
 export interface AppState {
   view: AppView;
   run: RunState;
+  commitment: PrincipleCommitment | null;
 }
 
 export type RunAction =
@@ -29,7 +34,9 @@ export type RunAction =
   | { type: 'SUBMIT_CHECKPOINT'; hypothesis: MidRunHypothesis }
   | { type: 'ENTER_ENCORE' }
   | { type: 'RETURN_TO_DEBRIEF' }
-  | { type: 'RESTART_SEED'; seed?: string; isDailySeed?: boolean; scenarioId?: string };
+  | { type: 'RESTART_SEED'; seed?: string; isDailySeed?: boolean; scenarioId?: string }
+  | { type: 'COMMIT_CHAPTER_1'; action: ActionId; principleId: PrincipleId; marginNote: string }
+  | { type: 'COMMIT_CHAPTER_2'; action: ActionId; socraticStance: 'held' | 'revised'; marginNote?: string };
 
 /**
  * Builds the initial application state for a given seed.
@@ -41,6 +48,7 @@ export function createInitialAppState(
   return {
     view: 'play',
     run: createRunFromSeed(seed, { isDailySeed }),
+    commitment: null,
   };
 }
 
@@ -62,6 +70,7 @@ export function appReducer(state: AppState, action: RunAction): AppState {
           isDailySeed: action.isDailySeed ?? false,
           scenarioId: action.scenarioId,
         }),
+        commitment: null,
       };
 
     case 'START_PLAY':
@@ -145,6 +154,45 @@ export function appReducer(state: AppState, action: RunAction): AppState {
           isDailySeed: nextDaily,
           scenarioId: nextScenarioId,
         }),
+        commitment: null,
+      };
+    }
+
+    case 'COMMIT_CHAPTER_1':
+      if (state.run.phase !== 'briefing' && state.run.phase !== 'playing') {
+        return state;
+      }
+      return {
+        ...state,
+        run: advanceEditorialChapter1(state.run, action.action),
+        commitment: {
+          principleId: action.principleId,
+          openingAction: action.action,
+          socraticStance: null,
+          decisiveAction: null,
+          marginNote: action.marginNote.trim(),
+        },
+      };
+
+    case 'COMMIT_CHAPTER_2': {
+      if (state.run.phase === 'debrief' || state.run.phase === 'encore') {
+        return state;
+      }
+      const nextCommitment: PrincipleCommitment | null = state.commitment
+        ? {
+            ...state.commitment,
+            socraticStance: action.socraticStance,
+            decisiveAction: action.action,
+            marginNote:
+              action.marginNote !== undefined
+                ? action.marginNote.trim()
+                : state.commitment.marginNote,
+          }
+        : null;
+      return {
+        ...state,
+        run: advanceEditorialChapter2(state.run, action.action),
+        commitment: nextCommitment,
       };
     }
   }

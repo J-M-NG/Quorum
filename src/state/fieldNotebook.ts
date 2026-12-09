@@ -1,10 +1,20 @@
+import { getEditorialDispatch } from '../content/editorialDispatches';
+import { getArchetype } from '../engine/archetypes';
+import {
+  evaluateEditorialConsistency,
+  OBJECTIVE_TO_PHILOSOPHER,
+} from '../engine/editorial';
 import type {
   ArchetypeId,
   DomainId,
+  EditorialConsistencyResult,
   LensId,
   MacroEquilibriumLabel,
   ModifierId,
   ObjectiveId,
+  PhilosopherId,
+  PrincipleCommitment,
+  PrincipleId,
   RunState,
 } from '../engine/types';
 
@@ -18,6 +28,7 @@ const TOTAL_OBJECTIVES = 8;
 const TOTAL_LENSES = 5;
 const TOTAL_MODIFIERS = 8;
 const TOTAL_HISTORICAL_CASES = 14;
+const TOTAL_PHILOSOPHERS = 9;
 
 const VALID_DOMAINS: ReadonlySet<string> = new Set<DomainId>([
   'corporate',
@@ -73,6 +84,31 @@ const VALID_EQUILIBRIUM_LABELS: ReadonlySet<string> =
     'Captured concentration',
   ]);
 
+const VALID_PRINCIPLES: ReadonlySet<string> = new Set<PrincipleId>([
+  'duty-before-outcome',
+  'greatest-shared-good',
+  'protect-the-vulnerable',
+  'practical-prudence',
+  'relational-harmony',
+  'institutional-responsibility',
+]);
+
+const VALID_PHILOSOPHERS: ReadonlySet<string> = new Set<PhilosopherId>([
+  'aristotle',
+  'kant',
+  'mill',
+  'rawls',
+  'machiavelli',
+  'arendt',
+  'confucius',
+  'zhuangzi',
+  'sen',
+]);
+
+const VALID_CONSISTENCY_VERDICTS: ReadonlySet<string> = new Set<
+  EditorialConsistencyResult['verdict']
+>(['Steadfast', 'Pragmatic shift', 'Principled tension']);
+
 export interface NotebookRunEntry {
   id: string;
   seed: string;
@@ -92,6 +128,11 @@ export interface NotebookRunEntry {
   historicalCaseId: string;
   historicalCaseTitle: string;
   equilibriumLabel: MacroEquilibriumLabel;
+  principleId?: PrincipleId;
+  principleLabel?: string;
+  consistencyVerdict?: EditorialConsistencyResult['verdict'];
+  marginNote?: string;
+  philosophersEncountered?: PhilosopherId[];
 }
 
 export interface FieldNotebookState {
@@ -123,6 +164,8 @@ export interface NotebookSummary {
     totalModifiers: number;
     historicalCases: number;
     totalHistoricalCases: number;
+    philosophers: number;
+    totalPhilosophers: number;
   };
 }
 
@@ -209,6 +252,60 @@ function parseNotebookEntry(value: unknown): NotebookRunEntry | null {
     modifiers.push(mod as ModifierId);
   }
 
+  let principleId: PrincipleId | undefined;
+  if (value.principleId !== undefined) {
+    if (
+      typeof value.principleId !== 'string' ||
+      !VALID_PRINCIPLES.has(value.principleId)
+    ) {
+      return null;
+    }
+    principleId = value.principleId as PrincipleId;
+  }
+
+  let principleLabel: string | undefined;
+  if (value.principleLabel !== undefined) {
+    if (!isNonEmptyString(value.principleLabel)) {
+      return null;
+    }
+    principleLabel = value.principleLabel;
+  }
+
+  let consistencyVerdict: EditorialConsistencyResult['verdict'] | undefined;
+  if (value.consistencyVerdict !== undefined) {
+    if (
+      typeof value.consistencyVerdict !== 'string' ||
+      !VALID_CONSISTENCY_VERDICTS.has(value.consistencyVerdict)
+    ) {
+      return null;
+    }
+    consistencyVerdict =
+      value.consistencyVerdict as EditorialConsistencyResult['verdict'];
+  }
+
+  let marginNote: string | undefined;
+  if (value.marginNote !== undefined) {
+    if (typeof value.marginNote !== 'string') {
+      return null;
+    }
+    marginNote = value.marginNote;
+  }
+
+  let philosophersEncountered: PhilosopherId[] | undefined;
+  if (value.philosophersEncountered !== undefined) {
+    if (!Array.isArray(value.philosophersEncountered)) {
+      return null;
+    }
+    const parsedPhilosophers: PhilosopherId[] = [];
+    for (const item of value.philosophersEncountered) {
+      if (typeof item !== 'string' || !VALID_PHILOSOPHERS.has(item)) {
+        return null;
+      }
+      parsedPhilosophers.push(item as PhilosopherId);
+    }
+    philosophersEncountered = parsedPhilosophers;
+  }
+
   return {
     id: value.id,
     seed: value.seed,
@@ -228,6 +325,13 @@ function parseNotebookEntry(value: unknown): NotebookRunEntry | null {
     historicalCaseId: value.historicalCaseId,
     historicalCaseTitle: value.historicalCaseTitle,
     equilibriumLabel: value.equilibriumLabel as MacroEquilibriumLabel,
+    ...(principleId !== undefined ? { principleId } : {}),
+    ...(principleLabel !== undefined ? { principleLabel } : {}),
+    ...(consistencyVerdict !== undefined ? { consistencyVerdict } : {}),
+    ...(marginNote !== undefined ? { marginNote } : {}),
+    ...(philosophersEncountered !== undefined
+      ? { philosophersEncountered }
+      : {}),
   };
 }
 
@@ -262,6 +366,7 @@ export function recordRunToNotebook(
   notebook: FieldNotebookState,
   run: RunState,
   recordedAtIso: string,
+  commitment?: PrincipleCommitment | null,
 ): FieldNotebookState {
   if (!run.debrief) {
     return notebook;
@@ -283,6 +388,38 @@ export function recordRunToNotebook(
     return notebook;
   }
 
+  let editorialFields: Pick<
+    NotebookRunEntry,
+    | 'principleId'
+    | 'principleLabel'
+    | 'consistencyVerdict'
+    | 'marginNote'
+    | 'philosophersEncountered'
+  > = {};
+
+  if (commitment) {
+    const consistency = evaluateEditorialConsistency(
+      commitment,
+      getArchetype(run.config.scenario.archetype),
+    );
+    const dispatch = getEditorialDispatch(run.config.scenario);
+    const opponentPhilosopher =
+      OBJECTIVE_TO_PHILOSOPHER[run.config.opponentProfile.objective];
+    const philosophersEncountered = Array.from(
+      new Set<PhilosopherId>([
+        ...dispatch.leadPhilosophers,
+        opponentPhilosopher,
+      ]),
+    );
+    editorialFields = {
+      principleId: consistency.principleId,
+      principleLabel: consistency.principleLabel,
+      consistencyVerdict: consistency.verdict,
+      marginNote: commitment.marginNote,
+      philosophersEncountered,
+    };
+  }
+
   const entry: NotebookRunEntry = {
     id: `${run.config.seed}|${recordedAtIso}|${run.playerTotal}|${run.opponentTotal}|${run.mandate.score}`,
     seed: run.config.seed,
@@ -302,6 +439,7 @@ export function recordRunToNotebook(
     historicalCaseId: run.debrief.philosophicalLens.historicalCase.id,
     historicalCaseTitle: run.debrief.philosophicalLens.historicalCase.title,
     equilibriumLabel: run.debrief.macroProjection.equilibriumLabel,
+    ...editorialFields,
   };
 
   return {
@@ -322,6 +460,7 @@ export function computeNotebookSummary(
   const lenses = new Set<LensId>();
   const modifiers = new Set<ModifierId>();
   const historicalCases = new Set<string>();
+  const philosophers = new Set<PhilosopherId>();
 
   for (const entry of notebook.entries) {
     if (entry.mandateHeld) {
@@ -335,6 +474,11 @@ export function computeNotebookSummary(
       modifiers.add(mod);
     }
     historicalCases.add(entry.historicalCaseId);
+    if (entry.philosophersEncountered) {
+      for (const philosopher of entry.philosophersEncountered) {
+        philosophers.add(philosopher);
+      }
+    }
   }
 
   const mandateSurvivalPct =
@@ -380,6 +524,8 @@ export function computeNotebookSummary(
       totalModifiers: TOTAL_MODIFIERS,
       historicalCases: historicalCases.size,
       totalHistoricalCases: TOTAL_HISTORICAL_CASES,
+      philosophers: philosophers.size,
+      totalPhilosophers: TOTAL_PHILOSOPHERS,
     },
   };
 }

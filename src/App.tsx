@@ -16,13 +16,12 @@ import {
 } from './state/fieldNotebook';
 import { appReducer, createInitialAppState } from './state/runReducer';
 import {
-  BriefingView,
   CheckpointView,
-  DebriefView,
+  ClosingEssayView,
+  EditorialChapterView,
   FieldGuideView,
   FieldNotebookView,
   Header,
-  PlayView,
   PolicyEncoreView,
 } from './ui';
 
@@ -88,9 +87,14 @@ export function App() {
     lastRecordedDebriefRef.current = debrief;
     const recordedAtIso = new Date().toISOString();
     setNotebook((current) =>
-      recordRunToNotebook(current, state.run, recordedAtIso),
+      recordRunToNotebook(
+        current,
+        state.run,
+        recordedAtIso,
+        state.commitment ?? undefined,
+      ),
     );
-  }, [state.run]);
+  }, [state.run, state.commitment]);
 
   useEffect(() => {
     if (!hasMountedRef.current) {
@@ -151,23 +155,32 @@ export function App() {
 
     switch (state.run.phase) {
       case 'briefing':
+      case 'playing':
         return (
-          <BriefingView
+          <EditorialChapterView
             run={state.run}
-            onStart={() => dispatch({ type: 'START_PLAY' })}
+            commitment={state.commitment}
+            onCommitChapter1={({ action, principleId, marginNote }) =>
+              dispatch({
+                type: 'COMMIT_CHAPTER_1',
+                action,
+                principleId,
+                marginNote,
+              })
+            }
+            onCommitChapter2={({ action, socraticStance, marginNote }) =>
+              dispatch({
+                type: 'COMMIT_CHAPTER_2',
+                action,
+                socraticStance,
+                marginNote,
+              })
+            }
+            onUseDiligence={(kind) => dispatch({ type: 'USE_DILIGENCE', kind })}
             onLoadDaily={handleLoadDaily}
             onRandomSeed={handleLoadRandom}
             onLoadCustomSeed={handleLoadCustomSeed}
             onSelectScenario={handleSelectScenario}
-          />
-        );
-
-      case 'playing':
-        return (
-          <PlayView
-            run={state.run}
-            onPlayRound={(action) => dispatch({ type: 'PLAY_ROUND', action })}
-            onUseDiligence={(kind) => dispatch({ type: 'USE_DILIGENCE', kind })}
           />
         );
 
@@ -189,8 +202,9 @@ export function App() {
 
       case 'debrief':
         return (
-          <DebriefView
+          <ClosingEssayView
             run={state.run}
+            commitment={state.commitment}
             onNextRandomSeed={handleLoadRandom}
             onReplaySeed={() => dispatch({ type: 'RESTART_SEED' })}
             onLoadDaily={handleLoadDaily}
@@ -231,9 +245,9 @@ export function App() {
       </main>
       <footer className="jm-footer">
         <div className="jm-footer__inner">
-          <span>Quorum strategic dilemma laboratory</span>
+          <span>Quorum editorial philosophy and systems laboratory</span>
           <span>
-            Seed <code className="jm-seed-code">{state.run.config.seed}</code>
+            Dispatch <code className="jm-seed-code">{state.run.config.seed}</code>
           </span>
         </div>
       </footer>

@@ -13,3 +13,4 @@ export * from './counterfactual';
 export * from './macroProjection';
 export * from './policyEncore';
 export * from './simulation';
+export * from './editorial';
