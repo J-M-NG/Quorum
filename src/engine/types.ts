@@ -443,7 +443,21 @@ export type IllustrationMotifId =
   | 'audit-prism'
   | 'spectrum-arch'
   | 'civic-forum'
-  | 'frontier-loom';
+  | 'frontier-loom'
+  | 'carbon-border'
+  | 'grid-pylons'
+  | 'vaccine-vault'
+  | 'sovereign-ledger'
+  | 'maritime-strait'
+  | 'anchor-pendulum'
+  | 'offshore-turbines'
+  | 'talent-atelier'
+  | 'protocol-rings'
+  | 'compute-cluster'
+  | 'wafer-lattice'
+  | 'metro-avenue'
+  | 'benchmark-caliper'
+  | 'baseload-dome';
 
 export interface PhilosopherProfile {
   id: PhilosopherId;
